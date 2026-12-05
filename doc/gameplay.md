@@ -1,4 +1,4 @@
-# Gameplay — v0.6
+# Gameplay — v0.7
 Status: concept baseline, subject to playtesting. Audience: ages 7–10, especially Oscar and Basile. Mobile portrait, no real-time pressure.
 ## Core loop
 1. At ZDA headquarters, choose one of six detectives (cosmetic differences only in V1).
@@ -44,10 +44,22 @@ Automatically record every discovered clue in the chronological notebook with so
 Geographic deductions combine structured city properties; optional assistance depends on difficulty. Filter using player-selected assumptions, not all testimony indiscriminately. Never mix clues about different route stages, subjects or times. Indicate objectively incompatible claims without revealing which source lied; a unique compatible candidate is a hypothesis, not proof of guilt. Contradiction detection must use only discovered information, not hidden truth.
 Engine clues carry structured predicates, subject/route-stage scope, source and localization template; truth status remains private to the engine. Indirect clues must not be represented as logical certainties unless their wording supports that inference. True statements may be partial; deliberate lies must have accessible means of contradiction. No accidental misinformation (G4).
 Provide multiple viable resolution paths for each main stage wherever feasible, avoiding mandatory exhaustive searches. Headquarters offers progressive contextual hints in every mode, without immediately revealing the solution. Hints cost zero turns and are recorded for final scoring; exact score impact and hint progression remain open. Assistance and clue complexity vary by difficulty.
+## G7: Evidence and witnesses (approved 2026-12-05)
+Distinguish clues (direction or suspicion), material evidence (a demonstrable link to the crime), confirmed witness statements and the recovered stolen object. Evidence types include photographs, pawprints, fabric fragments, documents and personal objects. Mere presence or ownership is not necessarily proof of theft; relevance and identity must be established.
+Some evidence is usable immediately; other evidence requires analysis, comparison or reconstruction. Provide simple age-appropriate mini-games (matching pawprints, fabric, fragments or photographs), with an accessible equivalent for essential visual tasks. Analysis is available on site without returning to headquarters. Exact action costs and retry handling remain open.
+Witness cooperation may be obtained through trust, dialogue, services or presentation of evidence. An informant who only provides a travel clue is not automatically a confirmed crime witness. Record a willing witness's relevant statement; no physical escort is required. Preserve its source and scope.
+| Mandatory objective | Junior | Detective | Expert |
+|---|---|---|---|
+| Arrest correct culprit | Yes | Yes | Yes |
+| Recover authentic stolen object | Yes | Yes | Yes |
+| Obtain relevant material evidence | Bonus | Yes | Yes |
+| Secure confirmed witness | Bonus | Bonus | Yes |
+The stolen object may be carried by the culprit or hidden independently in the world, including with an accomplice or in a locked location. Recovery and arrest may occur in either order. After a successful arrest, investigation can continue to complete remaining objectives; the arrested culprit no longer follows the escape itinerary. Required evidence and witnesses must remain obtainable.
+Evidence and recovered objects are automatically recorded and protected in the separate case file, outside ordinary inventory. Track discovered, analysis pending and usable status as appropriate. Expert cases may contain deliberately fabricated evidence, always with an accessible verification or contradiction path; no fabricated evidence in Junior or Detective. Genuine but inconclusive objects may occur in any mode. Never count fabricated or inconclusive evidence as valid proof merely because it was collected.
 ## Case generation
 Generate ground truth first: crime, victim, stolen item, culprit, route with timing, hideout, material proof, witness, optional accomplice. Then place clues, evidence, objects and NPC interactions, plus plausible distractions. Use a reproducible seed. Validate temporal consistency, reachability, enough independent information to deduce a unique solution, achievable arrest and mandatory evidence within turn budget. Reject invalid cases. Verify with automated solver and playtests; a solver that knows the hidden answer is not sufficient by itself.
 ## Victory and failure
-Full success: correct culprit located and arrested, stolen object recovered, material evidence (e.g. photograph or pawprint) and willing witness obtained. Lower difficulties may waive some requirements. Exact arrest prerequisites, incorrect accusation penalties, extension mechanics and partial-success scoring are TBD. Arrest may occur in any city while the culprit is present; extensions are available in every mode. Keep feedback encouraging and explain missed clues after the case. No real-world policing simulation needed.
+Full success requires the difficulty-specific mandatory objectives in G7. Investigation may continue after arrest to recover the object or obtain remaining evidence or witnesses. Exact arrest prerequisites, incorrect accusation penalties, extension mechanics and partial-success scoring are TBD. Arrest may occur in any city while the culprit is present; extensions are available in every mode. Keep feedback encouraging and explain missed clues after the case. No real-world policing simulation needed.
 ## Notebook
 Automatically record turns, cities, places, people, exact dialogue, gifts, items, clues and evidence. Filter by category and city. Preserve source and time of each clue. Reading is free. Case file shows objective progress without spoiling hidden information.
 ## Difficulty (initial tuning targets)
@@ -58,4 +70,4 @@ Automatically record turns, cities, places, people, exact dialogue, gifts, items
 | Expert | 5–7 | 45 | 4 | 25–40 min |
 Route stages include the initial crime city; exact conventions to finalize. Junior: direct clues, rare lies, assisted deductions. Detective: indirect clues, some lies, optional help. Expert: subtle clues, more contradictions, help optional. Test with children and adjust rather than treating these numbers as fixed.
 ## Open design questions
-G1–G2: core decisions approved; exact travel cost formula, turn-boundary ordering and overtime/scoring details remain open. G3 exploration, G4 characters/dialogue, G5 inventory and G6 deduction: approved. Next: G7 evidence; G8 arrest; G9 generation and validation; G10 difficulty. Iterate in that order before locking the rules.
+G1–G2: core decisions approved; exact travel cost formula, turn-boundary ordering and overtime/scoring details remain open. G3 exploration, G4 characters/dialogue, G5 inventory, G6 deduction and G7 evidence: approved. Next: G8 arrest; G9 generation and validation; G10 difficulty. Iterate in that order before locking the rules.
