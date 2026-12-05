@@ -1,4 +1,4 @@
-# Gameplay — v0.2
+# Gameplay — v0.3
 Status: concept baseline, subject to playtesting. Audience: ages 7–10, especially Oscar and Basile. Mobile portrait, no real-time pressure.
 ## Core loop
 1. At ZDA headquarters, choose one of six detectives (cosmetic differences only in V1).
@@ -16,8 +16,14 @@ The thief has a fixed secret itinerary of N city changes and a predetermined tur
 | Read map, atlas, notebook, inventory, case file | 0 |
 Any city can be selected, even without a clue. Travel costs vary from 1 to 3 turns; proposed distance bands are near, medium and far. The precise formula and transport routing are still open. Proposed automatic transport selection: automobile, train, boat or airship as appropriate. Show the cost before confirmation; avoid charging twice for one action.
 The initial turn budget may be extended in every difficulty mode. Proposed implementation: at the original deadline, offer a choice to continue or finish with the current result; preserve the fixed route and keep the culprit reachable in the final hideout during overtime. Record overtime separately from on-time completion. Exact extension length, repeatability and scoring remain to be decided.
-## Exploration and characters
-Each city has 3–6 locations, with characters and inspectable objects. Offer binary choices, multiple choices and open destination or inventory selections rather than requiring typed answers. Each NPC has independent attitude (cooperative/neutral/hostile), honesty, knowledge, relationship to the thief, preferences, possessions and memory. These traits are hidden. A friendly NPC can lie; an unfriendly NPC can tell the truth. Some give objects instead of clues, others respond to a suitable gift or trade. Repeated interactions must remain consistent. No violence or frightening punishments.
+## G3: Exploration (approved 2026-12-05)
+Each city has 3–6 locations. Select a location either on its interactive illustrated city map or from an equivalent list. Entering/leaving locations and observing scenery are free. Each location has 0–3 characters present simultaneously, interactive scenery objects and contextual action buttons; all essential interactions must also be accessible through buttons, without pixel hunting.
+Permanent city geography, buildings and resident characters are separate from case-specific visitors, objects, clues, evidence and involvement in the crime. Residents retain their familiar identities; visitors vary between cases. The thief follows the fixed schedule; other dynamic visitors are a possible later extension.
+Conditional access can be unlocked through suitable items or character interactions (e.g. a key or permission from a guard). Every required location or clue must remain reachable through a valid solution path.
+Cities outside the thief's itinerary still support exploration, useful objects, exchanges and secondary events; absence of the thief does not imply an empty city. These activities must not invent false evidence of the thief's presence.
+A first search of an object costs one turn. Its result is remembered and free to reread; reopening an unchanged object does not charge another turn or duplicate rewards. A new action enabled by a tool or changed state is distinct from rereading and may cost one turn. Log the original result in the notebook.
+## Characters (G4 pending)
+Offer binary choices, multiple choices and open destination or inventory selections rather than requiring typed answers. Each NPC has independent attitude (cooperative/neutral/hostile), honesty, knowledge, relationship to the thief, preferences, possessions and memory. These traits are hidden. A friendly NPC can lie; an unfriendly NPC can tell the truth. Some give objects instead of clues, others respond to a suitable gift or trade. Repeated interactions must remain consistent. No violence or frightening punishments.
 ## Inventory
 Start with around ten random items (fruit, gifts, tools, oddities). Items can be collected, offered, exchanged or applied to a location or object. Example: eucalyptus for a koala, bananas for a monkey, honey for a bear. Species preferences are not absolute. Gifts may be consumed; tools generally persist. Proposed capacity 16; never make essential evidence impossible to collect because the bag is full. Every required object must be available through a reachable path, including after recoverable mistakes.
 ## Clues and deduction
@@ -36,4 +42,4 @@ Automatically record turns, cities, places, people, exact dialogue, gifts, items
 | Expert | 5–7 | 45 | 4 | 25–40 min |
 Route stages include the initial crime city; exact conventions to finalize. Junior: direct clues, rare lies, assisted deductions. Detective: indirect clues, some lies, optional help. Expert: subtle clues, more contradictions, help optional. Test with children and adjust rather than treating these numbers as fixed.
 ## Open design questions
-G1–G2: core decisions approved; exact travel cost formula, turn-boundary ordering and overtime/scoring details remain open. Next: G3 location exploration; G4 dialogue/attitude; G5 inventory; G6 deduction; G7 evidence; G8 arrest; G9 generation and validation; G10 difficulty. Iterate in that order before locking the rules.
+G1–G2: core decisions approved; exact travel cost formula, turn-boundary ordering and overtime/scoring details remain open. G3 exploration: approved. Next: G4 dialogue/attitude; G5 inventory; G6 deduction; G7 evidence; G8 arrest; G9 generation and validation; G10 difficulty. Iterate in that order before locking the rules.
