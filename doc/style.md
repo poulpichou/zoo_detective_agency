@@ -1,0 +1,14 @@
+# Art direction — v0.1
+The user supplied six visual references on 2026-12-05: two character references, a city reference, two interior references (inn and warehouse), and a world map reference. They establish the mood, not assets to copy or publish. Original game art only. The references remain in the conversation; no third-party images are bundled.
+## Visual identity
+Anthropomorphic animals with distinctive exaggerated silhouettes, expressive faces, detailed clothes and humorous accessories. Illustrated adventure rather than preschool educational graphics. Proposed reinvented Victorian/early twentieth-century setting: steam trains, ships, airships, telegrams, cameras, notebooks and magnifying glasses. Warm natural colors, painted textures, cinematic lighting. Prefer consistent painted 2D environments over mixed 2D/3D. Era and precise rendering choices remain provisional.
+## Regional architecture
+Tropical Jungle: suspended bamboo houses and rope bridges. Bamboo Mountains: temples, waterfalls and distinctive roofs. Eucalyptus Lands: treehouses and walkways. Northern Ice: snow-covered chalets and warm lanterns. Great Forest: wood, hollow trees and mushrooms. Golden Desert: sandstone, oasis markets. Green Meadows: mills, burrows and gardens. Great Swamp: stilt houses and docks. Dragon Mountains: fortresses, volcanoes and glowing crystals. Coconut Islands: beach huts and harbors. Central Kingdom: Victorian plazas and stations.
+## Interiors
+Market lively and colorful; inn warm and welcoming; warehouse mysterious with dramatic lighting; library quiet; station busy; museum elegant; harbor adventurous; cave mysterious but not scary; headquarters comfortable; workshop full of inventions. Use consistent perspective and character scale, leaving readable dialogue/UI space in portrait layouts.
+## Map
+Original illustrated overview, slightly isometric, distinct biomes, visible mountains, forests, rivers, towns and transport routes. Background art must not bake in labels or interactive markers. Separate layers: terrain, region boundaries, city/transport markers, investigation state and UI. Map geometry must match city metadata.
+## Production pipeline
+First approve seven original reference illustrations: six detectives together on one lineup sheet; headquarters; Banana Bay; Honeywood; inn; warehouse; world map. Lock palettes, proportions, brush style, contours, lighting, camera angles and asset formats after approval. Use these as references for subsequent batches. Characters should have transparent backgrounds, consistent scale and expressions. Keep original masters and optimized WebP runtime assets; SVG for map overlays and icons. No final artwork is generated yet.
+## Target inventory
+1 world map, 11 region scenes, 30 city scenes, 120–150 location scenes, 6 detectives, 60–100 NPCs, 80–100 items, 30–50 UI assets. Approximate planning estimate 338–448 illustrations/icons; reuse assets where appropriate.

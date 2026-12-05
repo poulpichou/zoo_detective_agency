@@ -1,0 +1,23 @@
+# AI collaboration conventions
+## Delivery workflow
+Repository: https://github.com/poulpichou/zoo_detective_agency
+The user works on Windows with VS Code, PowerShell and a local Git checkout. Discuss design in French; write code, identifiers, commits and project documentation in English unless requested otherwise.
+- Deliver every file/code change as a downloadable ZIP; no standalone file links or snippets as substitutes for complete files.
+- Never push directly to GitHub or edit its remote contents. The user applies the ZIP locally and runs Git commands.
+- Each ZIP has a unique versioned name and matching root directory. Include complete changed files at their intended repository-relative paths and an apply_patch.ps1 script at the archive root.
+- Provide a ready-to-copy PowerShell block using $HOME\Downloads, Expand-Archive, apply_patch.ps1 -Repo (Get-Location).Path, an explicit exit-code check, git add with exact paths, git commit, and git push.
+- Patch scripts validate the target repository and payload, do not delete unrelated files, and must not silently overwrite unrelated local edits. Explicit removals need agreement. Fail nonzero on error.
+- Keep code/doc formatting compact: avoid unnecessary blank lines; inline simple expressions where readable. Provide full files rather than fragments.
+- Before preparing an update, inspect the latest available repository state or user-supplied version; do not assume the previous ZIP was applied. Preserve accepted features and unrelated changes.
+- Describe changes, tests actually performed, limitations and any assumptions. Keep specs updated when a design decision is accepted.
+## Example
+Run from the local repository root after downloading:
+```powershell
+$dest = "$HOME\Downloads\zda_docs_v01"
+Expand-Archive "$HOME\Downloads\zda_docs_v01.zip" "$HOME\Downloads" -Force
+& "$dest\apply_patch.ps1" -Repo (Get-Location).Path
+if ($LASTEXITCODE -ne 0) { throw "Patch failed" }
+git add -- doc/gameplay.md doc/world.md doc/style.md doc/architecture.md doc/frontend.md doc/roadmap.md doc/ai_interactions.md
+git commit -m "Document initial ZDA design and collaboration workflow"
+git push -u origin HEAD
+```
