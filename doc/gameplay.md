@@ -1,8 +1,8 @@
-# Gameplay — v0.4
+# Gameplay — v0.5
 Status: concept baseline, subject to playtesting. Audience: ages 7–10, especially Oscar and Basile. Mobile portrait, no real-time pressure.
 ## Core loop
 1. At ZDA headquarters, choose one of six detectives (cosmetic differences only in V1).
-2. Receive a case briefing and a randomized backpack of roughly ten items.
+2. Receive a case briefing and a backpack of ten randomized items plus permanent ZDA equipment.
 3. Investigate the crime scene, interview residents, inspect locations and follow clues across the world.
 4. Identify and locate the offender, recover the stolen object, collect material evidence and secure a witness.
 5. Attempt an arrest and receive a mission report.
@@ -30,8 +30,13 @@ Testimony consists of truthful statements (precise or partial) or deliberate lie
 NPCs remember interactions throughout the case, including questions, answers, gifts, trades, services, promises, access permissions and rewards. Replaying unchanged dialogue cannot reroll answers or duplicate rewards; new information or state changes may unlock new responses. Keep the original testimony in the notebook even if later corrected.
 Interactions may yield clues, material evidence, items, access, witness cooperation or amusing dialogue without useful information. Multi-step interaction chains are allowed, with complexity scaled to difficulty; suggested Junior mandatory chains of two or three interactions, subject to playtesting. The case validator must ensure all required dependencies are reachable.
 Use predefined modular dialogue templates and deterministic state-dependent selection, fully offline; no live AI generation. Keep dialogue short, localized, age-appropriate and nonviolent.
-## Inventory
-Start with around ten random items (fruit, gifts, tools, oddities). Items can be collected, offered, exchanged or applied to a location or object. Example: eucalyptus for a koala, bananas for a monkey, honey for a bear. Species preferences are not absolute. Gifts may be consumed; tools generally persist. Proposed capacity 16; never make essential evidence impossible to collect because the bag is full. Every required object must be available through a reachable path, including after recoverable mistakes.
+## G5: Inventory (approved 2026-12-05)
+Start with exactly ten randomized ordinary items plus permanent ZDA equipment (proposed: badge, notebook, map, atlas and magnifying glass). Permanent equipment cannot be lost, gifted or traded. Ordinary inventory has unlimited capacity; duplicate items are allowed and grouped visually with quantities. Evidence and the recovered stolen object are stored separately in the case file and cannot accidentally be gifted, traded or discarded.
+No currency or purchases: gifts, barter and services are the exchange mechanisms. Gifts and traded items leave the player's inventory; reusable tools persist after normal use. No tool wear or food expiration in V1. Items may be collected, offered, exchanged, used on relevant targets or deposited in a location. Deposited items remain there and can be recovered later. Record ownership and location to prevent duplication.
+For a relevant target, allow attempts with every ordinary inventory item, rather than revealing the correct solution through compatibility filtering. Incorrect attempts may give humorous or informative feedback. Proposed action costs: one turn per new gift, trade, tool use, presentation, standalone pickup or deposit; no extra charge for collecting a reward from a paid interaction. Reading descriptions and selecting items are free. Repeated unchanged results may be reread for free.
+Preferences combine species-typical tastes with individual passions, discoverable through dialogue, scenery or the atlas. Repeated identical gifts must not allow unlimited trust gains. Exact trust effects are tuning parameters.
+Allow a small number of predefined contextual combinations (e.g. rope plus magnet, map fragments); no general crafting system. The generator must guarantee access to every required item, either initially or through reachable acquisition paths, and recovery alternatives after foreseeable consumption, trades or deposits. Validate dependencies and solvability within the initial turn budget.
+Proposed catalogue target: 100 types across fruits (20), food (20), nature (15), tools (15), utility items (15) and oddities (15). Counts and individual items are not final.
 ## Clues and deduction
 Clues may point to a destination, suspect identity, hideout, object, evidence or witness. Combine independent clues (coastal + snowy = Frostport or another matching city). Use world metadata for valid deductions: climate, terrain, plants, local products, transport, appearance, accessories. Keep fact, testimony and inference distinct. Lies must have a reason and a way to be disproved; wrong clues must not lead to an unavoidable failure. A built-in illustrated atlas provides relevant facts without requiring outside knowledge. Optional assisted filtering highlights possible cities/suspects; contradictions prompt reconsideration, not automatic certainty.
 ## Case generation
@@ -48,4 +53,4 @@ Automatically record turns, cities, places, people, exact dialogue, gifts, items
 | Expert | 5–7 | 45 | 4 | 25–40 min |
 Route stages include the initial crime city; exact conventions to finalize. Junior: direct clues, rare lies, assisted deductions. Detective: indirect clues, some lies, optional help. Expert: subtle clues, more contradictions, help optional. Test with children and adjust rather than treating these numbers as fixed.
 ## Open design questions
-G1–G2: core decisions approved; exact travel cost formula, turn-boundary ordering and overtime/scoring details remain open. G3 exploration and G4 characters/dialogue: approved. Next: G5 inventory; G6 deduction; G7 evidence; G8 arrest; G9 generation and validation; G10 difficulty. Iterate in that order before locking the rules.
+G1–G2: core decisions approved; exact travel cost formula, turn-boundary ordering and overtime/scoring details remain open. G3 exploration, G4 characters/dialogue and G5 inventory: approved. Next: G6 deduction; G7 evidence; G8 arrest; G9 generation and validation; G10 difficulty. Iterate in that order before locking the rules.
