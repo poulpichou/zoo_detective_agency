@@ -1,4 +1,4 @@
-# World — v0.4
+# World — v0.5
 ## W1: World geography (approved 2026-12-05)
 A wholly fictional animal world inspired by Earth's geography, with exactly 11 regions and 30 cities across several continents and archipelagos. Geography, climate, landscapes and city properties remain fixed between cases. No seasonal landscape changes in V1. All cities are accessible from the first case. Species have typical regional habitats, but individuals may live or travel anywhere; species alone never determines location or guilt.
 One large central city houses ZDA headquarters. Region and city names are short, evocative and playful English names. The illustrated adventure map shows recognizable landscapes and city miniatures; navigation has only two map levels: world and city. Regions are visible on the world map, not separate mandatory map screens. The city list is an accessible alternative.
@@ -95,7 +95,19 @@ Exact tally: 135 locations across 30 cities (approximately 135). Names are the a
 | Carrot Town | Cooperative Farm, Carrot Market, Rabbit Burrows, Farm Shop |
 | Honey Hollow | Colorful Apiary, Honey Shop, Bear's Inn, Flower Meadow |
 | Zootown | ZDA HQ, Central Station, Grand Museum, City Market, Inventors' District, Grand Hotel |
-## Detectives
-Turtle (observant), Badger (stubborn), Dragon (adventurous), Duck (sociable), Mole (explorer), Raccoon (resourceful). Six selectable agents with identical gameplay abilities in V1; names and final designs remain open.
+## W4: Playable detectives (approved 2026-12-06)
+All six agents are available from the start; select one at the beginning of each case. Differences are exclusively cosmetic and narrative. Identical action options, costs, investigative capabilities, permanent ZDA kit and randomized initial inventory rules for every agent. No species-specific shortcuts or gameplay bonuses. Personalized dialogue and humorous reactions must not change clues, choices, trust mechanics or outcomes.
+Each agent has a distinct personality, motto, humorous quirks, clothing and accessories, with a common ZDA badge. Alternative outfits and cosmetic badges may be earned as rewards; no functional effects. During play, show the agent portrait in dialogue and a small map icon.
+Create a canonical character reference sheet in a common original art style before generating variant assets. Include full-body views (front, three-quarter and back), portrait, consistent proportions, colors, clothing and accessories. Required expressions: neutral, happy, thoughtful, surprised and puzzled. Derive all variants from the reference; exact wardrobe and palette are provisional until artwork approval.
+### Approved roster
+| Agent | Species | Personality | Motto | Humorous trait | Proposed visual identity |
+|---|---|---|---|---|---|
+| Sherlock Shell | Turtle | Patient, observant | Slow but smart! | Never rushes; notices tiny details | Brown coat, round glasses |
+| Bertie Badger | Badger | Persistent, methodical | There's always a clue! | Lovably grumpy; never gives up | Tweed jacket, flat cap, green scarf |
+| Dexter Dragon | Dragon | Brave, enthusiastic | Let's fire up the case! | Occasionally sneezes tiny flames | Green scales, aviator goggles, orange scarf |
+| Inspector Bao | Panda | Calm, thoughtful, foodie | Think, snack, solve! | Loves snacks and thinking breaks | Waistcoat, satchel |
+| Foxy Fox | Fox | Mischievous, clever, quick-witted | Follow the trail! | Gets excited when following a new trail | Short jacket, green scarf |
+| Pip Platypus | Platypus | Curious, eccentric | The stranger, the better! | Delighted by peculiar mysteries | Fedora, explorer waistcoat, satchel |
+Character traits and mottos retain the W4 concepts; minor visual details remain proposals for W8 reference production. Stable agent IDs and localized dialogue strings are separate from display names and art assets.
 ## Example cases
 The Golden Banana, the missing Lion King's Diamond, the Great Chocolate Factory burglary. Nonviolent mysteries and humorous motives.
