@@ -1,4 +1,4 @@
-# World — v0.5
+# World — v0.6
 ## W1: World geography (approved 2026-12-05)
 A wholly fictional animal world inspired by Earth's geography, with exactly 11 regions and 30 cities across several continents and archipelagos. Geography, climate, landscapes and city properties remain fixed between cases. No seasonal landscape changes in V1. All cities are accessible from the first case. Species have typical regional habitats, but individuals may live or travel anywhere; species alone never determines location or guilt.
 One large central city houses ZDA headquarters. Region and city names are short, evocative and playful English names. The illustrated adventure map shows recognizable landscapes and city miniatures; navigation has only two map levels: world and city. Regions are visible on the world map, not separate mandatory map screens. The city list is an accessible alternative.
@@ -109,5 +109,19 @@ Create a canonical character reference sheet in a common original art style befo
 | Foxy Fox | Fox | Mischievous, clever, quick-witted | Follow the trail! | Gets excited when following a new trail | Short jacket, green scarf |
 | Pip Platypus | Platypus | Curious, eccentric | The stranger, the better! | Delighted by peculiar mysteries | Fedora, explorer waistcoat, satchel |
 Character traits and mottos retain the W4 concepts; minor visual details remain proposals for W8 reference production. Stable agent IDs and localized dialogue strings are separate from display names and art assets.
+## W5: Residents and travelers (approved 2026-12-06)
+Target approximately 300 individually authored permanent residents, distributed according to city size, and 30 itinerant characters with permanent identities. Suggested resident counts: village 6–8, town 8–12, large city 12–16, Zootown 18–20; calibrate the totals when assigning the full roster. Produce characters progressively by city. Each has a unique name, appearance and identity. Residents have a permanent home and usual location, with occasional narratively justified movement. Travelers can visit different cities in each case, with coherent itineraries and knowledge; retain identity and appearance. Respect the 0–3 visible characters per scene rule.
+Jobs affect plausible knowledge, services and available objects. Examples: merchant, captain, guard, librarian, inventor, farmer, cook, pilot, archaeologist, photographer, stationmaster, artist. Eight primary personality archetypes: friendly, grumpy, shy, scholarly, foodie, prankster, absent-minded, suspicious; combine with individual traits. Preferences combine species-typical tastes with individual passions. Permanent social relationships include friendship, family, colleagues, rivals and neighbors. Use relationships to motivate plausible assistance or deliberate lies, never to imply guilt automatically.
+Case-specific roles, initial trust, knowledge, motives and presence vary according to narrative compatibility; species, profession and personality never determine guilt or honesty. Trust remains hidden and resets for every new case. Memory of interactions persists during a case. Public character profiles unlock at the first encounter and are enriched with discoveries; discovered stable profiles and preferences persist between cases. This is specific to character profiles and does not restrict the city, species or item atlas approved in G6. Suspect cards must still provide the public descriptors necessary to solve the current case, even before first encounter. Do not carry case-specific evidence, trust or guilt into a new case.
+Character records include stable ID, name, species, home city, usual location, occupation, archetype, individual traits, likes/dislikes, passions, social links, body color, clothing, accessories, footprint type and art references. Physical attributes (species, color, clothing and accessories) can serve as identity clues; art and metadata must agree. Provide neutral, cooperative, suspicious, annoyed and surprised expressions. Keep private case truth separate from permanent data and public profiles.
+### Example residents (working concepts)
+| Name | Species | City / location | Job / personality | Preferences |
+|---|---|---|---|---|
+| Professor Gum | Koala | Koala Creek / Tree Library | Librarian; scholarly, sleepy | Eucalyptus, old maps; dislikes noise |
+| Mr. Peanut | Panda | Panda Village / Peanut Butter Factory | Food maker; foodie, experimental | Peanuts, chocolate |
+| Captain Wally | Walrus | Iceberg Bay / Seal Harbor | Captain; storyteller | Shells, fish |
+| Camille Chameleon | Chameleon | Zootown / Inventors' District (provisional) | Artist; imaginative | Paint, flowers |
+| Sir Bubble | Seahorse | Coral Cove / Pearl Shop | Pearl merchant; curious | Pearls, rare seaweed |
+These are proposed seed characters, not the complete roster. Develop resident assignments, relationships and assets progressively.
 ## Example cases
 The Golden Banana, the missing Lion King's Diamond, the Great Chocolate Factory burglary. Nonviolent mysteries and humorous motives.
