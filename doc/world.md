@@ -1,4 +1,4 @@
-# World — v0.3
+# World — v0.4
 ## W1: World geography (approved 2026-12-05)
 A wholly fictional animal world inspired by Earth's geography, with exactly 11 regions and 30 cities across several continents and archipelagos. Geography, climate, landscapes and city properties remain fixed between cases. No seasonal landscape changes in V1. All cities are accessible from the first case. Species have typical regional habitats, but individuals may live or travel anywhere; species alone never determines location or guilt.
 One large central city houses ZDA headquarters. Region and city names are short, evocative and playful English names. The illustrated adventure map shows recognizable landscapes and city miniatures; navigation has only two map levels: world and city. Regions are visible on the world map, not separate mandatory map screens. The city list is an accessible alternative.
@@ -57,8 +57,44 @@ The following concepts preserve the W2 proposals; exact values for remaining fie
 
 ## World schema
 Regions contain cities. Cities have stable IDs, localized names, map coordinates, climate, terrain, coastal/island flags, local flora/products, typical species, monuments, transport and location IDs. Actual map geometry and metadata must agree. Locations have stable IDs, type, city, residents, objects, inspection points and artwork. Character records include personality, occupation, likes/dislikes and appearance; case-specific secrets are separate.
-## Location types
-Market, railway station, inn, warehouse, harbor, library, museum, cave, workshop, ZDA headquarters. Target 3–6 places per city, approximately 120–150 overall. Each city should have a distinct identity.
+## W3: Locations and buildings (approved 2026-12-06)
+Nine categories: commerce, transport, food and lodging, culture, crafts and industry, nature, homes, secret places, institutions. Include unusual places. Each city has 3–6 locations according to size, approximately 135 overall. One interactive scene per location, indoor or outdoor; no room-by-room navigation in V1. All locations are selectable from the city map and equivalent list without intermediate movement cost. Conditional entrance may still require keys, tools, trust or services; guarantee recovery paths and alternatives where required (G3–G9).
+Each location has original artwork in the shared visual style: permanent background and furnishings, dynamic character sprites and variable item/evidence overlays. Use 0–3 visible characters integrated into the scene and accessible through a list. Provide approximately 3–6 interactive objects per location, including permanent inspection points and case-specific items. Support direct taps and accessible list/buttons; no mandatory pixel hunting. Small state-dependent visual changes are supported (e.g. an opened door), without regenerating whole scenes. Permanent architecture, names, functions and resident identities are separate from case-specific presence, trust, clues, evidence, access and objects. All locations, including those outside the case route, remain explorable and can offer secondary interactions/discoveries. No required objective may become permanently unreachable.
+Produce backgrounds progressively, starting with pilot cities; do not require the entire art catalogue before engine development. Each scene record needs stable location and city IDs, category, background asset, normalized sprite/object anchors and hit regions, accessible labels, state variants, permanent objects and resident references. Exact coordinates and assets are later production work.
+### Approved initial catalogue
+Exact tally: 135 locations across 30 cities (approximately 135). Names are the approved starting catalogue; repeated labels in different cities have distinct stable IDs.
+| City | Locations |
+|---|---|
+| Acorn Town | Grand Mill, Nut Market, Acorn Inn, Forest Trail |
+| Foxbridge | Red Bridge, Riverside Market, Ferry Dock, Fox Café |
+| Mossville | Root Houses, Mushroom Shop, Mossy Cave |
+| Mangoville | Grand Fruit Market, Mango Café, Jungle Station, Fruit Warehouse, Monkey Workshop, Chocolate Factory |
+| Banana Falls | Giant Waterfall, Banana Plantation, Rope Bridge, Waterfall Cave |
+| Canopy City | Treetop Market, Canopy Library, Jungle Airfield, Treehouse Inn, Observation Tower |
+| Baobab Town | Ancient Baobab, Savannah Market, Watering Hole, Safari Station, Savannah Inn |
+| Lion's Rock | Rock Fortress, Melon Market, Royal Museum, Lion's Café |
+| Sun Plains | Plains Station, Watermelon Farm, Windmill, Safari Camp |
+| Snowpeak | Observatory, Crystal Cave, Mountain Hotel, Cable Car Station, Eagle Lookout, Ice Dragon Cave |
+| Pine Valley | Mountain Lake, Pine Forest, Train Station, Berry Bakery |
+| Marmot Hill | Marmot Tunnels, Cheese Shop, Mountain Farm |
+| Panda Village | Panda Temple, Bamboo Forest, Tea House, Lantern Workshop, Peanut Butter Factory |
+| Bamboo Bay | Lantern Harbor, Bamboo Market, Tea Warehouse, Floating Restaurant, Lantern Square |
+| Redleaf | Redleaf Garden, Lychee Market, Mountain Shrine, Red Panda Inn |
+| Oasis Town | Great Oasis, Desert Market, Camel Station, Oasis Inn, Juice Shop |
+| Date Palm | Palm Grove, Date Market, Desert Workshop, Caravan Camp |
+| Sandstone | Ancient Ruins, Archaeology Museum, Crystal Shop, Hidden Chamber |
+| Penguin Port | Icebreaker Harbor, Fish Market, Polar Café, Shipping Warehouse, Research Station |
+| Snowflake | Ice Palace, Ice Sculpture Workshop, Snow Hotel, Frozen Lake |
+| Iceberg Bay | Iceberg Lookout, Shell Museum, Seal Harbor, Coastal Cave |
+| Coconut Bay | Shell Lighthouse, Coconut Market, Ferry Dock, Beach Café, Fisherman's Hut |
+| Turtle Island | Turtle Sanctuary, Pineapple Farm, Sandy Beach, Island Village |
+| Coral Cove | Underwater Aquarium, Pearl Shop, Diving Center, Coral Harbor, Seahorse Palace |
+| Koala Creek | Tree Library, Eucalyptus Forest, Koala Café, Creek Bridge |
+| Kangaroo Springs | Hot Springs, Macadamia Farm, Outback Station, Kangaroo Workshop, Red Rock Trail |
+| Berryville | Jam Factory, Strawberry Farm, Berry Market, Bakery, Village Square, Giant Strawberry Maze |
+| Carrot Town | Cooperative Farm, Carrot Market, Rabbit Burrows, Farm Shop |
+| Honey Hollow | Colorful Apiary, Honey Shop, Bear's Inn, Flower Meadow |
+| Zootown | ZDA HQ, Central Station, Grand Museum, City Market, Inventors' District, Grand Hotel |
 ## Detectives
 Turtle (observant), Badger (stubborn), Dragon (adventurous), Duck (sociable), Mole (explorer), Raccoon (resourceful). Six selectable agents with identical gameplay abilities in V1; names and final designs remain open.
 ## Example cases
