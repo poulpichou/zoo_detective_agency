@@ -1,4 +1,4 @@
-# Gameplay — v0.11
+# Gameplay — v1.0
 Status: concept baseline, subject to playtesting. Audience: ages 7–10, especially Oscar and Basile. Mobile portrait, no real-time pressure.
 ## Core loop
 1. At ZDA headquarters, choose one of nine family-selected detectives (cosmetic differences only in V1).
@@ -14,7 +14,7 @@ The thief has a fixed secret itinerary of N city changes and a predetermined tur
 | Travel between cities | 1–3 |
 | Enter/leave a location in the same city, observe visible scenery | 0 |
 | Read map, atlas, notebook, inventory, case file | 0 |
-Any city can be selected, even without a clue. Travel costs vary from 1 to 3 turns; proposed distance bands are near, medium and far. The precise formula and transport routing are still open. Proposed automatic transport selection: fantastical medieval/steampunk vehicles appropriate to land, sea or air; no modern buses, trains or aircraft. Show the cost before confirmation; avoid charging twice for one action.
+Any city can be selected, even without a clue. Travel costs vary from 1 to 3 turns; proposed distance bands are near, medium and far. The precise formula and transport routing are still open. Approved automatic transport selection: fantastical medieval vehicles with occasional steampunk inventions appropriate to land, sea or air; no modern buses, trains or aircraft. Show the cost before confirmation; avoid charging twice for one action.
 The initial turn budget is a performance target, never a failure deadline. At each deadline grant or offer a further ten turns, renewable without limit in every difficulty mode. The player can never lose; unfinished cases remain playable and resumable. Preserve the fixed route and keep the culprit reachable in the final hideout during overtime. Record total turns and extensions for victory quality.
 ## G3: Exploration (approved 2026-12-05)
 Each city has 3–6 locations. Select a location either on its interactive illustrated city map or from an equivalent list. Entering/leaving locations and observing scenery are free. Each location has 0–3 characters present simultaneously, interactive scenery objects and contextual action buttons; all essential interactions must also be accessible through buttons, without pixel hunting.
@@ -83,3 +83,6 @@ Victory quality depends solely on final total turns relative to the fixed initia
 All cases must remain solvable without a turn limit in both modes. After the last scheduled move the culprit stays in the final location until arrested. Renewable ten-turn extensions; no real-time countdown, game over or forced restart. Headquarters hints are free, progressive and unpenalized, eventually giving a concrete actionable instruction if requested. Ensure recovery paths remain valid after arbitrary allowed mistakes.
 ## Open design questions
 G1–G10 gameplay decisions approved. Remaining implementation/tuning questions include travel cost formula, turn-boundary ordering, action and analysis costs, score formula calibration, case length selection and generator validation performance. Next: world design, starting with geography and map (W1).
+
+## Final world integration (W6–W10)
+Use ordinary item catalogue and required treasures from items.md, city/transport and culture definitions from world.md. The Giant Pickle monument is not the Golden Pickle stolen treasure. Food, festivals, hockey and unusual city landmarks are usable as clue properties, gifts and case settings; never introduce new mechanics or penalties merely because an object is magical. The five-city prototype uses the same no-loss rules and deterministic engine as the full world.

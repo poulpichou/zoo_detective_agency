@@ -23,3 +23,6 @@ git add -- doc/gameplay.md doc/world.md doc/style.md doc/architecture.md doc/fro
 git commit -m "Document initial ZDA design and collaboration workflow"
 git push -u origin HEAD
 ```
+
+## Generation phase
+Start a fresh session by reading doc/project_status.md and all linked docs from the current GitHub branch. Do not rely on chat memory. Use small, reviewable batches; approve graphic references before generating each large series. Record actual generated assets, prompts, decisions and outstanding work in the repository. Never claim a ZIP has been pushed until the user confirms or GitHub verifies it.

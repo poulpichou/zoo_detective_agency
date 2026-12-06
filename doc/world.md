@@ -1,63 +1,63 @@
-# World — v0.7
+# World — v1.0
 ## Family creative charter (approved 2026-12-06; overrides earlier conflicting decisions)
-Zoo Detective Agency belongs to Oscar, Basile and their father. Family ideas are primary, not merely suggestions to fit an AI-generated catalogue. The setting is whimsical anthropomorphic medieval fantasy crossed with playful steampunk: animal towns, castles, taverns, workshops, wooden ships, brass gears and absurd inventions. No goblins, orcs, modern buses, trains or aircraft. Mammoths and dinosaurs coexist naturally with other animals. Magic and impossible inventions are welcome, but mysteries remain child-friendly and logically solvable.
+Zoo Detective Agency belongs to Oscar, Basile and their father. Family ideas are primary, not merely suggestions to fit an AI-generated catalogue. The setting is whimsical anthropomorphic medieval fantasy with occasional playful steampunk: animal towns, castles, taverns, workshops, wooden ships, brass gears and absurd inventions. No goblins, orcs, modern buses, trains or aircraft. Mammoths and dinosaurs coexist naturally with other animals. Magic and impossible inventions are welcome, but mysteries remain child-friendly and logically solvable.
 Required playable species: panda, monkey, bear, mammoth, dinosaur, Scottish Highland cow, red panda, donkey and hippopotamus. Include all nine; names, dinosaur type, costumes and personalities are family decisions, not finalized by the assistant. Inspector Bao is a previous panda name option only. The earlier six-agent roster is superseded. Include ice hockey, hot dogs, pasta pesto and pickles as recognizable activities, foods, gifts, locations or case material. Preserve the family's treasure names: The Golden Pickle, The Golden Corn, The Golden Flying Harmonica, The Golden Banana and The Magic Guitar. Golden Hockey Stick is an optional assistant suggestion, not approved. Additional ideas proposed for review: mammoth ice hockey tournament, hot-dog tavern, pesto kitchen, pickle workshop; wind-up carriage, mechanical walking machine, fish-shaped submarine, flying bicycle, propeller airship and paddle-wheel ship.
-Creative ownership: preserve prior G1–G10 mechanics. Treat existing city, location and NPC catalogues as adaptable starting material rather than fixed production commitments; family can rename, replace or invent entries. Never silently lock assistant suggestions. Build pilot content before expanding. See W6–W10 for remaining design decisions.
+Creative ownership: preserve prior G1–G10 mechanics. Treat existing city, location and NPC catalogues as adaptable starting material rather than fixed production commitments; family can rename, replace or invent entries. Never silently lock assistant suggestions. Build pilot content before expanding. W6–W10 are approved below.
 ## W1: World geography (approved 2026-12-05)
 A wholly fictional animal world inspired by Earth's geography, with exactly 11 regions and 30 cities across several continents and archipelagos. Geography, climate, landscapes and city properties remain fixed between cases. No seasonal landscape changes in V1. All cities are accessible from the first case. Species have typical regional habitats, but individuals may live or travel anywhere; species alone never determines location or guilt.
 One large central city houses ZDA headquarters. Region and city names are short, evocative and playful English names. The illustrated adventure map shows recognizable landscapes and city miniatures; navigation has only two map levels: world and city. Regions are visible on the world map, not separate mandatory map screens. The city list is an accessible alternative.
-Travel uses fantastical period-compatible land, sea and air inventions, selected automatically; no modern buses, trains or planes. Exact vehicle catalogue awaits W7. Display travel cost before confirmation (1–3 turns per G2). Exact network, coordinates and cost calculation remain open. Map and metadata must agree.
+Travel uses fantastical period-compatible land, sea and air inventions, selected automatically; no modern buses, trains or planes. See W7 for the approved transport direction. Display travel cost before confirmation (1–3 turns per G2). Exact network, coordinates and cost calculation remain open. Map and metadata must agree.
 Permanent structured city properties drive clue generation: climate, terrain, water/coast/island, flora, local products, typical species, landmarks, transport, architecture, symbols and traditions. Keep factual world data separate from case-specific events and testimony.
 ## W2: City catalogue (approved 2026-12-05)
-The following 11 regions and 30 city names are approved. Zootown is the capital and ZDA headquarters.
+The following 11 regions and 30 cities form the revised working catalogue. Outnet-ville and freiroom are family-specified names; their placement and the assignment of other new themes are proposed production defaults, editable by the family. Zootown is the capital and ZDA headquarters.
 | Region | Cities |
 |---|---|
 | Oakwood | Acorn Town, Foxbridge, Mossville |
 | Mango Jungle | Mangoville, Banana Falls, Canopy City |
 | Golden Savannah | Baobab Town, Lion's Rock, Sun Plains |
 | Silver Peaks | Snowpeak, Pine Valley, Marmot Hill |
-| Bamboo Valley | Panda Village, Bamboo Bay, Redleaf |
+| Bamboo Valley | Panda Village, Bamboo Bay, Outnet-ville |
 | Sandy Dunes | Oasis Town, Date Palm, Sandstone |
 | Frostlands | Penguin Port, Snowflake, Iceberg Bay |
 | Coconut Islands | Coconut Bay, Turtle Island, Coral Cove |
 | Eucalyptus Coast | Koala Creek, Kangaroo Springs |
-| Berry Meadows | Berryville, Carrot Town, Honey Hollow |
+| Berry Meadows | freiroom, Carrot Town, Honey Hollow |
 | Grand Central | Zootown |
 Every city has a full illustrated atlas entry accessible from the start. Record climate, terrain, vegetation, water, typical species, local products, architecture, transport, landmark, traditions, size, symbol and flag, plus map coordinates and stable IDs. Assign 2–4 typical species (nonexclusive), 1–3 specialties (possibly shared), at least one unique iconic landmark, a city symbol and small flag, and at least one local tradition or festival. Village, town and metropolis sizes vary. Each city has its own architecture and palette within a shared art style. Shared properties enable clues to narrow candidates incrementally; unique landmarks may provide precise clues. Festival timing and other case-specific events must be consistent with the fixed world and case chronology.
 ### City identity baseline
-The following concepts preserve the W2 proposals; exact values for remaining fields (including flags, festivals, transport, coordinates and water) are to be developed with the map and W3–W7. Do not treat unspecified metadata as negative evidence.
+The following concepts update the W2 proposals; exact values for remaining fields (including flags, festivals, transport, coordinates and water) are to be developed with the map and content generation. Do not treat unspecified metadata as negative evidence.
 | City | Typical species | Specialties | Landmark |
 |---|---|---|---|
 | Acorn Town | Squirrel, badger | Hazelnuts, acorns | Giant mill |
 | Foxbridge | Fox, otter | Apples, blackberries | Great red bridge |
-| Mossville | Hedgehog, mouse | Mushrooms | Root houses |
+| Mossville | Hedgehog, mouse | Mushrooms | Forest river and root houses |
 | Mangoville | Monkey, toucan | Mangoes | Grand fruit market |
-| Banana Falls | Gorilla, frog | Bananas | Giant waterfall |
-| Canopy City | Sloth, parrot | Papayas | Treetop city |
+| Banana Falls | Gorilla, frog | Bananas | Ancient jungle temples by the waterfall |
+| Canopy City | Sloth, parrot | Papayas | Floating city above a luminous spring |
 | Baobab Town | Elephant, giraffe | Baobab fruit | Ancient baobab |
-| Lion's Rock | Lion, zebra | Melons | Rock fortress |
-| Sun Plains | Ostrich, gazelle | Watermelons | Plains mechanical carriage depot |
+| Lion's Rock | Lion, zebra | Melons | Prestigious palace and elegant boulevards (Paris-inspired) |
+| Sun Plains | Ostrich, gazelle, cheetah | Watermelons, comfortable high-top sneakers | Great running track |
 | Snowpeak | Ibex, eagle | Crystals | Astronomical observatory |
-| Pine Valley | Marmot, hare | Blueberries | Mountain lake |
+| Pine Valley | Highland cow, hare | Blueberries | Ancient Scottish-inspired castle |
 | Marmot Hill | Marmot, chamois | Cheese | Tunnel network |
-| Panda Village | Panda, red panda | Bamboo, tea | Panda temple |
+| Panda Village | Panda, red panda | Bamboo, tea, crunchy sushi and ramen | Panda temple |
 | Bamboo Bay | Crane, panda | Tea, bamboo | Lantern harbor |
-| Redleaf | Red panda, macaque | Lychees | Red-leaf garden |
+| Outnet-ville | Donkey, red panda | Pickles, lychees | Giant Pickle monument |
 | Oasis Town | Fennec, camel | Pomegranates | Great oasis |
-| Date Palm | Meerkat, lizard | Dates | Palm grove |
+| Date Palm | Meerkat, lizard | Dates | Ancient sanctuary and peaceful eccentric order |
 | Sandstone | Scorpion, jerboa | Figs | Ancient ruins |
 | Penguin Port | Penguin, seal | Fish | Icebreaker harbor |
-| Snowflake | Arctic fox, polar bear | Ice crafts | Ice palace |
+| Snowflake | Arctic fox, polar bear, mammoth | Ice crafts, hockey | Hockey arena on a permanently frozen lake |
 | Iceberg Bay | Walrus, puffin | Shells | Giant icebergs |
-| Coconut Bay | Parrot, crab | Coconuts, pineapples | Shell lighthouse |
-| Turtle Island | Turtle, iguana | Pineapples | Turtle sanctuary |
-| Coral Cove | Seahorse, otter | Pearls | Underwater aquarium |
+| Coconut Bay | Parrot, crab | Coconuts, pineapples | Beach and sandcastle promenade |
+| Turtle Island | Turtle, iguana | Pineapples | Pirate harbor and old sailing ship |
+| Coral Cove | Seahorse, otter | Pearls | Underwater city inside a giant bubble |
 | Koala Creek | Koala, wombat | Eucalyptus | Tree library |
-| Kangaroo Springs | Kangaroo, emu | Macadamias | Hot springs |
-| Berryville | Rabbit, hedgehog | Strawberries, raspberries | Jam factory |
-| Carrot Town | Rabbit, sheep | Carrots | Cooperative farm |
+| Kangaroo Springs | Kangaroo, emu | Macadamias, inventions | Engineering guild and clockwork robot workshop |
+| freiroom | Rabbit, hedgehog | Street food, strawberries | Great Food Court |
+| Carrot Town | Rabbit, sheep | Carrots, illustrated comics | Comic artists guild |
 | Honey Hollow | Bear, bee | Honey | Colorful apiary |
-| Zootown | Mixed; provisional raccoon, pigeon, dog, turtle | Trade, inventions | ZDA headquarters |
+| Zootown | Mixed; provisional raccoon, pigeon, dog, turtle | Trade, hot dogs | ZDA headquarters in dense New York-inspired fantasy metropolis |
 
 ## World schema
 Regions contain cities. Cities have stable IDs, localized names, map coordinates, climate, terrain, coastal/island flags, local flora/products, typical species, monuments, transport and location IDs. Actual map geometry and metadata must agree. Locations have stable IDs, type, city, residents, objects, inspection points and artwork. Character records include personality, occupation, likes/dislikes and appearance; case-specific secrets are separate.
@@ -66,39 +66,39 @@ Nine categories: commerce, transport, food and lodging, culture, crafts and indu
 Each location has original artwork in the shared visual style: permanent background and furnishings, dynamic character sprites and variable item/evidence overlays. Use 0–3 visible characters integrated into the scene and accessible through a list. Provide approximately 3–6 interactive objects per location, including permanent inspection points and case-specific items. Support direct taps and accessible list/buttons; no mandatory pixel hunting. Small state-dependent visual changes are supported (e.g. an opened door), without regenerating whole scenes. Permanent architecture, names, functions and resident identities are separate from case-specific presence, trust, clues, evidence, access and objects. All locations, including those outside the case route, remain explorable and can offer secondary interactions/discoveries. No required objective may become permanently unreachable.
 Produce backgrounds progressively, starting with pilot cities; do not require the entire art catalogue before engine development. Each scene record needs stable location and city IDs, category, background asset, normalized sprite/object anchors and hit regions, accessible labels, state variants, permanent objects and resident references. Exact coordinates and assets are later production work.
 ### Approved initial catalogue
-Exact tally: 135 candidate locations across 30 cities. Names are the former approved starting catalogue, adapted provisionally to the new setting; repeated labels in different cities have distinct stable IDs.
+Planning target: approximately 135 candidate locations across 30 cities. Names are the former approved starting catalogue, adapted provisionally to the new setting; repeated labels in different cities have distinct stable IDs.
 | City | Locations |
 |---|---|
 | Acorn Town | Grand Mill, Nut Market, Acorn Inn, Forest Trail |
 | Foxbridge | Red Bridge, Riverside Market, Ferry Dock, Fox Café |
-| Mossville | Root Houses, Mushroom Shop, Mossy Cave |
+| Mossville | Root Houses, Mushroom Shop, Mossy Cave, Forest Stream |
 | Mangoville | Grand Fruit Market, Mango Café, Jungle Carriage Depot, Fruit Warehouse, Monkey Workshop, Chocolate Factory |
-| Banana Falls | Giant Waterfall, Banana Plantation, Rope Bridge, Waterfall Cave |
-| Canopy City | Treetop Market, Canopy Library, Jungle Skyport, Treehouse Inn, Observation Tower |
+| Banana Falls | Giant Waterfall, Banana Plantation, Rope Bridge, Jungle Temple, Archaeologists Camp |
+| Canopy City | Floating Market, Canopy Library, Skyport, Treehouse Inn, Luminous Spring Observatory |
 | Baobab Town | Ancient Baobab, Savannah Market, Watering Hole, Safari Carriage Depot, Savannah Inn |
-| Lion's Rock | Rock Fortress, Melon Market, Royal Museum, Lion's Café |
-| Sun Plains | Plains Carriage Depot, Watermelon Farm, Windmill, Safari Camp |
+| Lion's Rock | Royal Palace, Elegant Market, Royal Museum, Lion's Café |
+| Sun Plains | Running Track, High-top Sneaker Workshop, Watermelon Farm, Safari Camp |
 | Snowpeak | Observatory, Crystal Cave, Mountain Hotel, Clockwork Lift, Eagle Lookout, Ice Mammoth Cave |
-| Pine Valley | Mountain Lake, Pine Forest, Clockwork Carriage Depot, Berry Bakery |
+| Pine Valley | Mountain Lake, Pine Forest, Highland Castle, Berry Bakery |
 | Marmot Hill | Marmot Tunnels, Cheese Shop, Mountain Farm |
-| Panda Village | Panda Temple, Bamboo Forest, Tea House, Lantern Workshop, Peanut Butter Factory |
+| Panda Village | Panda Temple, Bamboo Forest, Sushi and Ramen Restaurant, Lantern Workshop, Peanut Butter Factory |
 | Bamboo Bay | Lantern Harbor, Bamboo Market, Tea Warehouse, Floating Restaurant, Lantern Square |
-| Redleaf | Redleaf Garden, Lychee Market, Mountain Shrine, Red Panda Inn |
+| Outnet-ville | Giant Pickle Square, Pickle Workshop, Mountain Shrine, Red Panda Inn |
 | Oasis Town | Great Oasis, Desert Market, Camel Station, Oasis Inn, Juice Shop |
-| Date Palm | Palm Grove, Date Market, Desert Workshop, Caravan Camp |
+| Date Palm | Palm Grove, Date Market, Ancient Sanctuary, Order Guesthouse |
 | Sandstone | Ancient Ruins, Archaeology Museum, Crystal Shop, Hidden Chamber |
 | Penguin Port | Icebreaker Harbor, Fish Market, Polar Café, Shipping Warehouse, Polar Inventors' Workshop |
-| Snowflake | Ice Palace, Ice Sculpture Workshop, Snow Hotel, Frozen Lake |
+| Snowflake | Ice Palace, Ice Sculpture Workshop, Snow Inn, Frozen Lake Hockey Arena |
 | Iceberg Bay | Iceberg Lookout, Shell Museum, Seal Harbor, Coastal Cave |
-| Coconut Bay | Shell Lighthouse, Coconut Market, Ferry Dock, Beach Café, Fisherman's Hut |
-| Turtle Island | Turtle Sanctuary, Pineapple Farm, Sandy Beach, Island Village |
-| Coral Cove | Underwater Aquarium, Pearl Shop, Diving Center, Coral Harbor, Seahorse Palace |
+| Coconut Bay | Shell Lighthouse, Coconut Market, Ferry Dock, Beach Food Stand, Sandcastle and Swimming Beach |
+| Turtle Island | Pirate Harbor, Pineapple Farm, Old Pirate Ship, Island Tavern |
+| Coral Cove | Bubble Plaza, Pearl Shop, Diving Center, Coral Harbor, Seahorse Palace |
 | Koala Creek | Tree Library, Eucalyptus Forest, Koala Café, Creek Bridge |
-| Kangaroo Springs | Hot Springs, Macadamia Farm, Outback Carriage Depot, Kangaroo Workshop, Red Rock Trail |
-| Berryville | Jam Factory, Strawberry Farm, Berry Market, Bakery, Village Square, Giant Strawberry Maze |
-| Carrot Town | Cooperative Farm, Carrot Market, Rabbit Burrows, Farm Shop |
+| Kangaroo Springs | Hot Springs, Macadamia Farm, Engineering Laboratory, Clockwork Robot Foundry, Red Rock Trail |
+| freiroom | Great Food Court, Strawberry Farm, Berry Market, Bakery, Village Square, Giant Strawberry Maze |
+| Carrot Town | Comic Artists Studio, Carrot Market, Illustrated Library, Printing Workshop |
 | Honey Hollow | Colorful Apiary, Honey Shop, Bear's Inn, Flower Meadow |
-| Zootown | ZDA HQ, Grand Travel Hall, Grand Museum, City Market, Inventors' District, Grand Hotel |
+| Zootown | ZDA HQ, Grand Travel Hall, Grand Museum, City Market, City Hospital, Grand Inn |
 ## W4: Playable detectives (approved 2026-12-06)
 All nine agents are available from the start; select one at the beginning of each case. Differences are exclusively cosmetic and narrative. Identical action options, costs, investigative capabilities, permanent ZDA kit and randomized initial inventory rules for every agent. No species-specific shortcuts or gameplay bonuses. Personalized dialogue and humorous reactions must not change clues, choices, trust mechanics or outcomes.
 Each agent has a distinct personality, motto, humorous quirks, clothing and accessories, with a common ZDA badge. Alternative outfits and cosmetic badges may be earned as rewards; no functional effects. During play, show the agent portrait in dialogue and a small map icon.
@@ -127,8 +127,32 @@ Character records include stable ID, name, species, home city, usual location, o
 | Professor Gum | Koala | Koala Creek / Tree Library | Librarian; scholarly, sleepy | Eucalyptus, old maps; dislikes noise |
 | Mr. Peanut | Panda | Panda Village / Peanut Butter Factory | Food maker; foodie, experimental | Peanuts, chocolate |
 | Captain Wally | Walrus | Iceberg Bay / Seal Harbor | Captain; storyteller | Shells, fish |
-| Camille Chameleon | Chameleon | Zootown / Inventors' District (provisional) | Artist; imaginative | Paint, flowers |
+| Camille Chameleon | Chameleon | Carrot Town / Comic Artists Studio (provisional) | Artist; imaginative | Paint, flowers |
 | Sir Bubble | Seahorse | Coral Cove / Pearl Shop | Pearl merchant; curious | Pearls, rare seaweed |
 These are proposed seed characters, not the complete roster. Develop resident assignments, relationships and assets progressively.
 ## Example cases
 The Golden Pickle, The Golden Corn, The Golden Flying Harmonica, The Golden Banana, The Magic Guitar. Other previous example cases are optional. Nonviolent mysteries and humorous motives.
+
+## W6: Items and treasures (approved 2026-12-06)
+100 ordinary objects as an extensible starting catalogue, separate from permanent ZDA equipment and stolen treasures. See items.md for the working catalogue. Items are data-driven with localized labels, visual IDs, gift preferences, compatible targets, tool/consumable behavior and predefined combinations. Guarantee availability and recovery according to G5/G9. Treasures may be magical, precious or humorous; no fixed number per city. Required treasures: Golden Pickle, Golden Corn, Golden Flying Harmonica, Golden Banana, Magic Guitar. Their powers, owners and locations are not predetermined; case logic must remain verifiable. Golden Pickle treasure is distinct from the permanent Giant Pickle monument.
+## W7: Transport and culture (approved 2026-12-06)
+Automatically select period-compatible transport according to route and terrain: walking paths, horse-free animal-operated carts, wooden sailing ships, ferries, occasional clockwork carriages, whimsical skyships or fish-shaped submarines. Exact routes and costs to implement; 1–3 turns, no real-time pressure. Steampunk is an accent, concentrated in engineering and select transport, not the dominant look everywhere. No modern buses, trains or aircraft.
+Required cultural motifs: ice hockey tournaments, hot dogs, pasta pesto, pickles, music, festivals and invention contests. Proposed recurring events: Mammoth Hockey Cup (Snowflake), Great Pickle Festival (Outnet-ville), Flying Machine Race (Canopy City), Golden Banana Day (Mangoville), Pesto Championship (freiroom), Musical Castle Festival (Pine Valley), invention fair (Kangaroo Springs). Dates and clue facts must agree with the case calendar.
+## Family city requirements and regional coherence
+The two family-named cities replace Redleaf and Berryville respectively to retain 30 cities. Other themes map to existing cities as editable production defaults:
+- Oakwood: Mossville is a forest town with a little river.
+- Mango Jungle: Banana Falls has forest temples inspired by Maya architecture, without copying sacred artifacts; Canopy City floats above an energy source, with treehouse architecture.
+- Golden Savannah: Lion's Rock is prestigious, Paris-inspired in silhouette, not modern; Sun Plains has fast animals who always wear comfortable high-top sneakers.
+- Silver Peaks: Pine Valley has old Scotland-inspired castles and Highland cows.
+- Bamboo Valley: Outnet-ville has donkeys, red pandas and the Giant Pickle landmark. Panda Village has an outstanding sushi restaurant serving the best ramen in town and delicious crunchy sushi.
+- Sandy Dunes: Date Palm houses a spiritual community, an eccentric fictional religious order with a period sanctuary and rituals; non-threatening, no real-world religion caricature, coercion or automatic suspicion.
+- Frostlands: Snowflake has a permanently frozen lake with a hockey arena and tournaments.
+- Coconut Islands: Turtle Island is playful pirate-themed (no violent piracy); Coconut Bay has a food stand, sandcastles and swimming area; Coral Cove is a city under water inside a bubble.
+- Eucalyptus Coast: Kangaroo Springs is an engineering town with invention labs, construction and whimsical not-too-modern robots.
+- Berry Meadows: freiroom has a food court with separate momos, sushi, pizza, fries, ice cream, crêpes and ramen stalls; Carrot Town has comic-book artists and printing workshops.
+- Grand Central: Zootown is dense and urban, inspired by New York's scale and street life but built from fantasy-period materials, not modern skyscrapers or traffic.
+Food court stalls are hotspots inside one scene, not seven extra locations. Local architecture, culture and visual symbols must support consistent geographic clues. Include laboratories, inns, hospitals, factories, ships, warehouses, libraries, stadiums, observatories, period religious buildings, caves, treehouses and varied open spaces. The assignments above are a coherent starting layout, not a constraint on future family edits.
+## W8–W10: Art, production and prototype (approved 2026-12-06)
+W8: Warm painted 2D original animal medieval fantasy with occasional steampunk, no ubiquitous gears or machines. See style.md.
+W9: Approve visual references before each major asset series; retain prompts, references, approval status and stable asset IDs. Generate progressively.
+W10: Five pilot cities: Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown. Mobile installable, bilingual French/English, entirely offline. Prototype only restricts the available world to pilot content; final V1 exposes all 30 cities. See roadmap.md and project_status.md.

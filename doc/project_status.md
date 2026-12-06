@@ -1,0 +1,19 @@
+# Zoo Detective Agency — project handoff (2026-12-06)
+## Start here
+Design phase complete: G1–G10 and W1–W10 approved. Generation phase is next. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows workflow: downloadable ZIP, apply_patch.ps1, local git commit/push by the user only. Speak French with the family; English source code and docs. Read all documents below before generating. Do not reopen accepted design questions without a concrete reason.
+## Source of truth
+- [gameplay.md](gameplay.md): engine rules, investigation, guaranteed resolution, difficulty and victory.
+- [world.md](world.md): family charter, full 11-region/30-city working catalogue, locations, detectives, characters, W6–W10, all family-requested city themes.
+- [items.md](items.md): proposed 100-item baseline, five required treasures.
+- [style.md](style.md): approved visual direction and reference approval process.
+- [architecture.md](architecture.md): proposed technical stack and approved offline requirements.
+- [frontend.md](frontend.md): mobile UI and navigation.
+- [roadmap.md](roadmap.md): ordered generation and implementation milestones.
+- [ai_interactions.md](ai_interactions.md): mandatory ZIP workflow and creative ownership.
+## Non-negotiable requirements
+Family game for Oscar and Basile (ages 7–10 target). Nine playable species: panda, monkey, bear, mammoth, dinosaur, Scottish Highland cow, red panda, donkey, hippopotamus. Identical capabilities. Warm painted 2D medieval animal fantasy, occasional steampunk only. No goblins/orcs or modern buses/trains/aircraft. Include hockey, hot dogs, pasta pesto, pickles, family city ideas and the five exact treasure names.
+Never lose: unlimited turns/extensions, thief waits at final location, recovery guaranteed. Junior requires arrest and stolen object; Expert adds proof and witness. No real-time clock. Victory quality only final turns, gold within budget, silver through twice budget, bronze thereafter. Free progressive hints. Deterministic solution-first generation, secret route, repeatable seed, solver/inspector, no live AI. Travel 1–3 turns; local movement free. Ten random initial items + permanent kit, unlimited bag, protected evidence, hidden evolving trust.
+## Production scope and next action
+Five pilots: Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown. Full V1: 30 cities, 11 regions. Mobile installable, FR/EN, fully offline. No code or final art yet. Start with a small representative art batch and family review, then generate approved references and pilot content; engine work can proceed in parallel with art. Do not generate all assets in one go. Record every batch in GitHub with prompts and approval status. 
+## Open creative/implementation choices
+Family has not approved detective names, dinosaur subtype, individual outfits, exact city-theme assignments except explicit city names/features, map coordinates, flags, most NPCs, individual 100-item choices, precise artwork or transport network. These are working proposals; family can freely edit them, no need for another long design questionnaire. Six earlier style reference files were supplied in chat; not checked into repo, reattach if needed. Technical stack is proposed, verify versions and packaging at implementation. Update this file after each milestone.

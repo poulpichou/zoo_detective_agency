@@ -1,9 +1,9 @@
-# Roadmap — v0.2
-1. G1–G10 gameplay complete; preserve the no-loss invariant, two modes and turn-only victory quality.
-2. W1–W5 documented; family creative charter overrides conflicting earlier content. Complete W6 (items and treasures), W7 (culture and transport), W8 (art style), W9 (pilot content and asset generation), W10 (implementation handoff and acceptance).
-3. Build deterministic offline engine and validation tools independently of UI.
-4. Approve original pilot artwork with family; generate reference sheets for nine family-selected detectives and progressively expand.
-5. Build playable mobile prototype with a small set of family-approved cities, NPCs, items and multiple seeded cases.
-6. Expand toward 30 cities and 11 regions; catalogue sizes are planning targets, not prerequisites.
-7. Test with Oscar and Basile; adjust reading load, controls and balance; package mobile releases.
-Current stage: design documentation. No gameplay engine, frontend or final assets implemented. GitHub documents are the durable source of truth for future sessions. Family decisions take precedence over previous assistant proposals.
+# Roadmap — v1.0
+Design G1–G10 and W1–W10 complete (2026-12-06). See project_status.md for restart context. No engine, frontend or production artwork yet implemented.
+1. Establish versioned world/content schemas, stable IDs, EN/FR localization keys and asset manifest; prepare the five-city pilot catalogue (Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown).
+2. Generate a small art reference batch: one family-selected detective, one city, one location, one treasure, a few ordinary objects and a period vehicle. Review with the family before scaling. No large batch without representative reference approval.
+3. Generate approved references for all nine detectives, ZDA logo/badge, world map layout, pilot city maps and scenes, pilot residents, items/treasures, vehicles and UI. Preserve source prompts, versions, reference IDs and approval state. Keep placeholders distinct.
+4. Build pure deterministic engine, Case Inspector and Case Solver; unit and seeded integration tests, no-loss recovery, replay and save/load. Can proceed independently of final art.
+5. Integrate playable portrait mobile prototype: five cities, multiple seeded cases, both difficulties, French/English, offline installable app. Test with Oscar and Basile.
+6. Expand progressively to 30 cities, 11 regions, roughly 135 locations, 300 residents and 30 travelers; all cities accessible in full V1. Validate every batch and case.
+7. Polish navigation, accessibility, localization, offline packaging and real-device testing. Verify Android/Windows and iOS toolchain constraints when implementation begins.
