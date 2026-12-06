@@ -10,6 +10,8 @@ The user works on Windows with VS Code, PowerShell and a local Git checkout. Dis
 - Keep code/doc formatting compact: avoid unnecessary blank lines; inline simple expressions where readable. Provide full files rather than fragments.
 - Before preparing an update, inspect the latest available repository state or user-supplied version; do not assume the previous ZIP was applied. Preserve accepted features and unrelated changes.
 - Describe changes, tests actually performed, limitations and any assumptions. Keep specs updated when a design decision is accepted.
+## Family creative ownership and handoff
+Oscar, Basile and their father design the universe; the assistant implements and organizes their ideas. Treat spontaneous family input as authoritative over conflicting older proposals. Clearly distinguish approved decisions from optional suggestions and open questions. Invite free-form changes and allow replacing earlier catalogue entries; avoid lengthy questionnaires that only rubber-stamp assistant choices. Record all accepted requirements, examples, names and unresolved decisions in repository documentation, so a fresh session can begin from GitHub without relying on chat memory. Keep a concise decision log and update affected documents together. Never directly push; continue ZIP workflow.
 ## Example
 Run from the local repository root after downloading:
 ```powershell

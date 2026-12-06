@@ -1,7 +1,7 @@
-# Gameplay — v0.10
+# Gameplay — v0.11
 Status: concept baseline, subject to playtesting. Audience: ages 7–10, especially Oscar and Basile. Mobile portrait, no real-time pressure.
 ## Core loop
-1. At ZDA headquarters, choose one of six detectives (cosmetic differences only in V1).
+1. At ZDA headquarters, choose one of nine family-selected detectives (cosmetic differences only in V1).
 2. Receive a case briefing and a backpack of ten randomized items plus permanent ZDA equipment.
 3. Investigate the crime scene, interview residents, inspect locations and follow clues across the world.
 4. Identify and locate the offender, recover the stolen object, collect material evidence and secure a witness.
@@ -14,7 +14,7 @@ The thief has a fixed secret itinerary of N city changes and a predetermined tur
 | Travel between cities | 1–3 |
 | Enter/leave a location in the same city, observe visible scenery | 0 |
 | Read map, atlas, notebook, inventory, case file | 0 |
-Any city can be selected, even without a clue. Travel costs vary from 1 to 3 turns; proposed distance bands are near, medium and far. The precise formula and transport routing are still open. Proposed automatic transport selection: automobile, train, boat or airship as appropriate. Show the cost before confirmation; avoid charging twice for one action.
+Any city can be selected, even without a clue. Travel costs vary from 1 to 3 turns; proposed distance bands are near, medium and far. The precise formula and transport routing are still open. Proposed automatic transport selection: fantastical medieval/steampunk vehicles appropriate to land, sea or air; no modern buses, trains or aircraft. Show the cost before confirmation; avoid charging twice for one action.
 The initial turn budget is a performance target, never a failure deadline. At each deadline grant or offer a further ten turns, renewable without limit in every difficulty mode. The player can never lose; unfinished cases remain playable and resumable. Preserve the fixed route and keep the culprit reachable in the final hideout during overtime. Record total turns and extensions for victory quality.
 ## G3: Exploration (approved 2026-12-05)
 Each city has 3–6 locations. Select a location either on its interactive illustrated city map or from an equivalent list. Entering/leaving locations and observing scenery are free. Each location has 0–3 characters present simultaneously, interactive scenery objects and contextual action buttons; all essential interactions must also be accessible through buttons, without pixel hunting.
@@ -36,7 +36,7 @@ No currency or purchases: gifts, barter and services are the exchange mechanisms
 For a relevant target, allow attempts with every ordinary inventory item, rather than revealing the correct solution through compatibility filtering. Incorrect attempts may give humorous or informative feedback. Proposed action costs: one turn per new gift, trade, tool use, presentation, standalone pickup or deposit; no extra charge for collecting a reward from a paid interaction. Reading descriptions and selecting items are free. Repeated unchanged results may be reread for free.
 Preferences combine species-typical tastes with individual passions, discoverable through dialogue, scenery or the atlas. Repeated identical gifts must not allow unlimited trust gains. Exact trust effects are tuning parameters.
 Allow a small number of predefined contextual combinations (e.g. rope plus magnet, map fragments); no general crafting system. The generator must guarantee access to every required item, either initially or through reachable acquisition paths, and recovery alternatives after foreseeable consumption, trades or deposits. Validate dependencies and solvability within the initial turn budget.
-Proposed catalogue target: 100 types across fruits (20), food (20), nature (15), tools (15), utility items (15) and oddities (15). Counts and individual items are not final.
+Proposed catalogue target: 100 types across fruits (20), food (20), nature (15), tools (15), utility items (15) and oddities (15). Counts and individual items are not final. Include hot dogs, pasta pesto, pickles and hockey-related items in the family-driven catalogue. See world.md for the creative charter and treasure list.
 ## G6: Clues and deduction (approved 2026-12-05)
 Six clue categories: geography (destination), identity (suspect), time (departure/arrival), location (hideout or object), evidence (where/how to obtain proof or witnesses), and social (preferences, trust and access). Clues can be direct, regional, descriptive, cultural, indirect, visual, combined or negative. Every inference must be understandable using the game itself.
 The illustrated atlas is fully available from the start, free to consult, including city, region, species, item and local specialty profiles. City metadata includes climate, terrain, water, vegetation, products, typical inhabitants, transport, landmarks, architecture, symbols and events. Suspect profiles include visible appearance and relevant known attributes. The initial suspect list contains a variable number of candidates (initial tuning range 4–12), independent of difficulty and always includes the culprit without identifying them.
