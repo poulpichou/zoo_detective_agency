@@ -1,4 +1,4 @@
-# World — v1.0
+# World — v1.2
 ## Family creative charter (approved 2026-12-06; overrides earlier conflicting decisions)
 Zoo Detective Agency belongs to Oscar, Basile and their father. Family ideas are primary, not merely suggestions to fit an AI-generated catalogue. The setting is whimsical anthropomorphic medieval fantasy with occasional playful steampunk: animal towns, castles, taverns, workshops, wooden ships, brass gears and absurd inventions. No goblins, orcs, modern buses, trains or aircraft. Mammoths and dinosaurs coexist naturally with other animals. Magic and impossible inventions are welcome, but mysteries remain child-friendly and logically solvable.
 Required playable species: panda, monkey, bear, mammoth, dinosaur, Scottish Highland cow, red panda, donkey and hippopotamus. Include all nine; names, dinosaur type, costumes and personalities are family decisions, not finalized by the assistant. Inspector Bao is a previous panda name option only. The earlier six-agent roster is superseded. Include ice hockey, hot dogs, pasta pesto and pickles as recognizable activities, foods, gifts, locations or case material. Preserve the family's treasure names: The Golden Pickle, The Golden Corn, The Golden Flying Harmonica, The Golden Banana and The Magic Guitar. Golden Hockey Stick is an optional assistant suggestion, not approved. Additional ideas proposed for review: mammoth ice hockey tournament, hot-dog tavern, pesto kitchen, pickle workshop; wind-up carriage, mechanical walking machine, fish-shaped submarine, flying bicycle, propeller airship and paddle-wheel ship.
@@ -37,7 +37,7 @@ The following concepts update the W2 proposals; exact values for remaining field
 | Baobab Town | Elephant, giraffe | Baobab fruit | Ancient baobab |
 | Lion's Rock | Lion, zebra | Melons | Prestigious palace and elegant boulevards (Paris-inspired) |
 | Sun Plains | Ostrich, gazelle, cheetah | Watermelons, comfortable high-top sneakers | Great running track |
-| Snowpeak | Ibex, eagle | Crystals | Astronomical observatory |
+| Snowpeak | Ibex, eagle | Crystals | Grand Mountaintop Academy |
 | Pine Valley | Highland cow, hare | Blueberries | Ancient Scottish-inspired castle |
 | Marmot Hill | Marmot, chamois | Cheese | Tunnel network |
 | Panda Village | Panda, red panda | Bamboo, tea, crunchy sushi and ramen | Panda temple |
@@ -78,7 +78,7 @@ Planning target: approximately 135 candidate locations across 30 cities. Names a
 | Baobab Town | Ancient Baobab, Savannah Market, Watering Hole, Safari Carriage Depot, Savannah Inn |
 | Lion's Rock | Royal Palace, Elegant Market, Royal Museum, Lion's Café |
 | Sun Plains | Running Track, High-top Sneaker Workshop, Watermelon Farm, Safari Camp |
-| Snowpeak | Observatory, Crystal Cave, Mountain Hotel, Clockwork Lift, Eagle Lookout, Ice Mammoth Cave |
+| Snowpeak | Academy Great Hall, Academy Classroom, Academy Library, Academy Observatory, Crystal Cave, Eagle Lookout |
 | Pine Valley | Mountain Lake, Pine Forest, Highland Castle, Berry Bakery |
 | Marmot Hill | Marmot Tunnels, Cheese Shop, Mountain Farm |
 | Panda Village | Panda Temple, Bamboo Forest, Sushi and Ramen Restaurant, Lantern Workshop, Peanut Butter Factory |
@@ -88,7 +88,7 @@ Planning target: approximately 135 candidate locations across 30 cities. Names a
 | Date Palm | Palm Grove, Date Market, Ancient Sanctuary, Order Guesthouse |
 | Sandstone | Ancient Ruins, Archaeology Museum, Crystal Shop, Hidden Chamber |
 | Penguin Port | Icebreaker Harbor, Fish Market, Polar Café, Shipping Warehouse, Polar Inventors' Workshop |
-| Snowflake | Ice Palace, Ice Sculpture Workshop, Snow Inn, Frozen Lake Hockey Arena |
+| Snowflake | Ice Palace, Ice Sculpture Workshop, Snow Inn, Frozen Lake Hockey Arena, Hot Dog Stand, Players’ Locker Room |
 | Iceberg Bay | Iceberg Lookout, Shell Museum, Seal Harbor, Coastal Cave |
 | Coconut Bay | Shell Lighthouse, Coconut Market, Ferry Dock, Beach Food Stand, Sandcastle and Swimming Beach |
 | Turtle Island | Pirate Harbor, Pineapple Farm, Old Pirate Ship, Island Tavern |
@@ -156,3 +156,10 @@ Food court stalls are hotspots inside one scene, not seven extra locations. Loca
 W8: Warm painted 2D original animal medieval fantasy with occasional steampunk, no ubiquitous gears or machines. See style.md.
 W9: Approve visual references before each major asset series; retain prompts, references, approval status and stable asset IDs. Generate progressively.
 W10: Five pilot cities: Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown. Mobile installable, bilingual French/English, entirely offline. Prototype only restricts the available world to pilot content; final V1 exposes all 30 cities. See roadmap.md and project_status.md.
+
+## Family additions (2026-12-07)
+Snowpeak is the proposed assignment for a mountaintop school town. One imposing academy is the only building on the mountain; no other houses, hotels or detached facilities on the summit. All members of the school wear the same polo uniform, including students and staff. The academy contains several individually selectable interior scenes accessible directly from the city map; the cave and lookout are natural sites, not additional buildings. The uniform can be a shared visual clue, never sufficient to identify a suspect alone. Exact polo color and school name await art/content review.
+Snowflake must feature a hot dog vendor at a dedicated stand and a dedicated players’ locker room alongside the frozen-lake hockey arena. Each is independently selectable, with its own scene and possible characters/items/clues. The vendor can be a resident; players and equipment may vary by case. Preserve the existing ice hockey tournament and permanently frozen lake. 
+
+## Optional city districts
+Group locations into named districts within city maps when useful (e.g. Frozen Lake district contains arena, hot dog stand and locker room). Districts are optional visual groupings, not mandatory travel stops, do not consume turns, and do not change the 30-city catalogue. Direct selection of places remains available.

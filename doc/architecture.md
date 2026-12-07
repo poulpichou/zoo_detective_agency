@@ -1,4 +1,4 @@
-# Architecture — v1.0
+# Architecture — v1.2
 Proposed stack: TypeScript, React, Vite, Capacitor (Android/iOS), SVG map, JSON world data, IndexedDB local saves, Vitest. Approved target: installable mobile app, bilingual French/English and fully offline. Offline-first; no server, account, analytics, remote database or live LLM needed for V1. PWA installation is another option. Android builds on Windows; native iOS compilation needs macOS. Verify tooling versions when implementation begins.
 ## Separation
 - src/engine/: pure deterministic state transitions and actions, case generator, validator, timeline, travel, interaction, inventory, investigation, arrest. No React or browser dependencies.
@@ -15,3 +15,8 @@ Validate all data references, five pilot cities in prototype and 30 cities acros
 
 ## Content generation contract
 Use stable IDs independent of display names, locale keys for both English and French, versioned JSON schemas, asset manifests and deterministic case fixtures. Compile/package all required runtime content, language files and art locally; no network dependency after installation. Separate generated/approved art from placeholders and authoring references. Test offline cold launch and resume, and avoid asserting full-world validation on a pilot dataset. Store content/asset generation scripts and prompt manifests in the repository; never bake hidden truth into public UI.
+
+## Persistent UI shell
+Keep gameplay state separate from ephemeral UI selection and presentation state. A shared exploration shell owns world/city/location context, selected target, contextual action panel and auxiliary overlays. Preserve map viewport/selection when closing drawers. UI-only navigation and selection must never dispatch turn-consuming engine actions. Test responsive layout and direct hotspot interaction before committing to final panel geometry.
+
+Model optional district IDs as city-local location groupings. Persist per-NPC dialogue transcript and selected dialogue node separately from UI scroll state; render choices from engine-authorized actions, not invented live text. Keep the two-zone shell responsive and ensure transcript replay never mutates case state.

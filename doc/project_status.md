@@ -1,4 +1,4 @@
-# Zoo Detective Agency — project handoff (2026-12-06)
+# Zoo Detective Agency — project handoff (2026-12-07)
 ## Start here
 Design phase complete: G1–G10 and W1–W10 approved. Generation phase is next. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows workflow: downloadable ZIP, apply_patch.ps1, local git commit/push by the user only. Speak French with the family; English source code and docs. Read all documents below before generating. Do not reopen accepted design questions without a concrete reason.
 ## Source of truth
@@ -17,3 +17,8 @@ Never lose: unlimited turns/extensions, thief waits at final location, recovery 
 Five pilots: Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown. Full V1: 30 cities, 11 regions. Mobile installable, FR/EN, fully offline. No code or final art yet. Start with a small representative art batch and family review, then generate approved references and pilot content; engine work can proceed in parallel with art. Do not generate all assets in one go. Record every batch in GitHub with prompts and approval status. 
 ## Open creative/implementation choices
 Family has not approved detective names, dinosaur subtype, individual outfits, exact city-theme assignments except explicit city names/features, map coordinates, flags, most NPCs, individual 100-item choices, precise artwork or transport network. These are working proposals; family can freely edit them, no need for another long design questionnaire. Six earlier style reference files were supplied in chat; not checked into repo, reattach if needed. Technical stack is proposed, verify versions and packaging at implementation. Update this file after each milestone.
+
+## Latest family additions
+Snowpeak: one imposing mountaintop academy, the only building on the mountain, with a common polo uniform. Snowflake: separate hot dog stand/vendor and players’ locker room. UI: prioritize direct taps on world/city/scene illustrations and a persistent contextual panel, initially around half of the display; test side vs bottom layouts on phones before fixing proportions, and avoid frequent full-screen view changes. See world.md and frontend.md.
+
+Latest UI refinement: simultaneous illustrated scene and dynamic conversation with detective/NPC portraits, scrolling speech bubbles and contextual response choices. World/city/optional district/location hierarchy, clear parent and world shortcuts. No extra travel tier or cost for district navigation. Test adaptive split on mobile before mass artwork.
