@@ -1,4 +1,4 @@
-# Architecture — v1.2
+# Architecture — v1.3
 Proposed stack: TypeScript, React, Vite, Capacitor (Android/iOS), SVG map, JSON world data, IndexedDB local saves, Vitest. Approved target: installable mobile app, bilingual French/English and fully offline. Offline-first; no server, account, analytics, remote database or live LLM needed for V1. PWA installation is another option. Android builds on Windows; native iOS compilation needs macOS. Verify tooling versions when implementation begins.
 ## Separation
 - src/engine/: pure deterministic state transitions and actions, case generator, validator, timeline, travel, interaction, inventory, investigation, arrest. No React or browser dependencies.
@@ -19,4 +19,4 @@ Use stable IDs independent of display names, locale keys for both English and Fr
 ## Persistent UI shell
 Keep gameplay state separate from ephemeral UI selection and presentation state. A shared exploration shell owns world/city/location context, selected target, contextual action panel and auxiliary overlays. Preserve map viewport/selection when closing drawers. UI-only navigation and selection must never dispatch turn-consuming engine actions. Test responsive layout and direct hotspot interaction before committing to final panel geometry.
 
-Model optional district IDs as city-local location groupings. Persist per-NPC dialogue transcript and selected dialogue node separately from UI scroll state; render choices from engine-authorized actions, not invented live text. Keep the two-zone shell responsive and ensure transcript replay never mutates case state.
+Model regions as geographic world metadata only; use exactly world, city and location exploration contexts, with no intermediate navigation level. Persist per-NPC dialogue transcript and selected dialogue node separately from UI scroll state; render choices from engine-authorized actions, not invented live text. Keep the two-zone shell responsive and ensure transcript replay never mutates case state.
