@@ -1,4 +1,4 @@
-# Mobile frontend — v1.3
+# Mobile frontend — v1.4
 Portrait-first, phone-sized touch controls, installable PWA and eventual Capacitor native packaging. Avoid browser chrome when installed. Support French and English from the start, short text, clear icons with labels, optional read-aloud, no real-time pressure. Art is central, not a quiz interface. Visual language follows the family-approved medieval animal fantasy with occasional steampunk accents setting.
 ## Screens
 Home / headquarters: start or resume, select detective, mission briefing. World map: interactive zoom/pan, select any city (regions are visual groupings, not separate screens), show current location, visited cities and travel cost. City: illustrated scene, selectable locations. Location: environment, character portrait, dialogue/actions/inspectable points. Inventory: item grid and contextual use/gift. Notebook: chronological log with filters. Case file: suspects, recovered object, evidence, witness, arrest. Mission report: encouraging outcome and explanation.
@@ -25,3 +25,6 @@ Use distinct illustrated navigation controls with icons and labels: World (compa
 Test one continuous journey from world to city to locker room, select NPC, converse through multiple choices, scroll history, offer a gift, inspect clue, consult notebook and return directly to world. Compare equal split to adaptive sizing. Verify no unnecessary full-screen navigation, no clipped portraits or choices, and no cost for UI-only actions. Use original artwork and validate with the family.
 
 Family-approved immersion: characters visibly appear in the scene and/or interaction zone when encountered, with expressive portraits or sprites and short optional entrance animations. Conversations appear progressively in scrolling speech bubbles on screen; keep the illustrated scene visible and show the detective and interlocutor, with contextual choices beneath the conversation. Respect reduced motion and allow instant text reveal.
+
+## P1.1 approved implementation direction
+Default to full-bleed illustration with character sprites, dialogue and choices overlaid; split layout remains a developer-test alternative, not the default. Use composable Scene, CharacterLayer, DialoguePanel, choices, navigation and auxiliary panels, with centralized styling and layout. Never couple layout to engine state. P1.1 provides preliminary SVG/emoji placeholders, not approved artwork.

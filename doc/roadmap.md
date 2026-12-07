@@ -7,3 +7,5 @@ Design G1–G10 and W1–W10 complete (2026-12-06). See project_status.md for re
 5. First compare two-zone UI layouts with scrolling illustrated conversations and hierarchical navigation on real phone sizes with the family; verify direct map/scene taps and minimal full-screen switches. Integrate playable portrait mobile prototype: five cities, multiple seeded cases, both difficulties, French/English, offline installable app. Test with Oscar and Basile.
 6. Expand progressively to 30 cities, 11 regions, roughly 135 locations, 300 residents and 30 travelers; all cities accessible in full V1. Validate every batch and case.
 7. Polish navigation, accessibility, localization, offline packaging and real-device testing. Verify Android/Windows and iOS toolchain constraints when implementation begins.
+
+P1.1 scaffold: initial Snowflake navigation and conversation demo with modular overlay-first UI. Next P1.2 art reference approval; P1.3 replace placeholders and validate on phones, then complete scripted case before procedural generation.

@@ -1,0 +1,7 @@
+export type Language='fr'|'en';
+export type Copy={fr:string;en:string};
+export const copy=(fr:string,en:string):Copy=>({fr,en});
+export const places=[{id:'arena',name:copy('Arène de hockey','Hockey arena'),icon:'🏒',npc:copy('Boris, joueur','Boris, player'),animal:'🐻‍❄️',x:67,y:36},{id:'stand',name:copy('Stand de hot dogs','Hot dog stand'),icon:'🌭',npc:copy('Morris, vendeur','Morris, vendor'),animal:'🦣',x:28,y:55},{id:'locker',name:copy('Vestiaire','Locker room'),icon:'🧤',npc:copy('Pip, gardien','Pip, caretaker'),animal:'🐧',x:72,y:74}] as const;
+export type PlaceId=typeof places[number]['id'];
+export const choices=[{id:'seen',question:copy('Avez-vous vu quelque chose ?','Did you see anything?')},{id:'look',question:copy('À quoi ressemblait le suspect ?','What did the suspect look like?')},{id:'gift',question:copy('Voulez-vous un cornichon ?','Would you like a pickle?')}];
+export const answer=(place:PlaceId,id:string):Copy=>id==='gift'?copy('Merci ! Voilà un délicieux cornichon.','Thank you! What a delicious pickle.'):id==='seen'?(place==='stand'?copy('Un animal a couru vers le vestiaire avec un sac doré.','An animal ran toward the locker room with a golden bag.'):place==='arena'?copy('Le Golden Pickle a disparu pendant le match !','The Golden Pickle vanished during the match!'):copy('J’ai trouvé une écharpe rouge près du banc.','I found a red scarf near the bench.')):copy('Il portait une écharpe rouge.','They wore a red scarf.');
