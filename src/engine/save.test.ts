@@ -1,0 +1,40 @@
+import {expect,test} from 'vitest';
+import {initial,reduce} from './game';
+import {readSave,writeSave,SAVE_KEY,type Snapshot} from './save';
+import {ordinaryItems,startingBag,kit,quantity,adjustBag} from '../world/items';
+const store=()=>{const m=new Map<string,string>();return {getItem:(k:string)=>m.get(k)||null,setItem:(k:string,v:string)=>{m.set(k,v)}}};
+test('100 ordinary items, repeatable ten starting objects, permanent kit separate',()=>{
+ expect(ordinaryItems).toHaveLength(100);expect(new Set(ordinaryItems.map(i=>i.id)).size).toBe(100);
+ const bag=startingBag(123,{pickle:2});expect(Object.values(bag).reduce((a,b)=>a+b,0)).toBe(10);
+ expect(bag).toEqual(startingBag(123,{pickle:2}));expect(bag).not.toEqual(startingBag(124,{pickle:2}));
+ expect(kit.every(i=>!bag[i.id])).toBe(true);expect(adjustBag(bag,'zda-badge',1)).toBe(bag);
+ expect(adjustBag(bag,'__proto__',1)).toBe(bag);
+});
+test('inventory, dropped objects, conversation, language and open view round trip',()=>{
+ let s=reduce(initial('expert',993),{type:'travel'});
+ s=reduce(s,{type:'visit',place:'stand'});
+ s=reduce(s,{type:'talk',id:'seen'});
+ s=reduce(s,{type:'snack',sauce:'mayo'});
+ s=reduce(s,{type:'drop',item:'pickle'});
+ expect(quantity(s.bag,'pickle')).toBe(1);
+ expect(s.dropped.stand.pickle).toBe(1);
+ const snapshot:Snapshot={state:s,started:true,view:'place',lang:'en',panel:'talk',destination:'snowflake',searchedObject:null,showHint:false};
+ const storage=store();expect(writeSave(storage,snapshot)).toBe(true);
+ const restored=readSave(storage);expect(restored.error).toBe(false);expect(restored.snapshot).toEqual(snapshot);
+ s=restored.snapshot!.state;
+ s=reduce(s,{type:'visit',place:'arena'});
+ expect(reduce(s,{type:'recover',item:'pickle'})).toBe(s);
+ s=reduce(s,{type:'visit',place:'stand'});
+ s=reduce(s,{type:'recover',item:'pickle'});
+ expect(quantity(s.bag,'pickle')).toBe(2);expect(s.dropped.stand.pickle).toBeUndefined();
+ expect(s.messages.morris).toHaveLength(4);expect(s.witness).toBe(true);
+});
+test('missing, corrupt, incompatible and unavailable storage handled safely',()=>{
+ const storage=store();expect(readSave(storage)).toEqual({snapshot:null,error:false});
+ for(const bad of ['oops','{"version":99}', '{"version":1,"snapshot":{"state":{}}}']){
+  storage.setItem(SAVE_KEY,bad);expect(readSave(storage)).toEqual({snapshot:null,error:true});expect(storage.getItem(SAVE_KEY)).toBe(bad);
+ }
+ const failing={getItem:()=>{throw Error('blocked')},setItem:()=>{throw Error('blocked')}};
+ expect(readSave(failing).error).toBe(true);
+ expect(writeSave(failing,{} as Snapshot)).toBe(false);
+});

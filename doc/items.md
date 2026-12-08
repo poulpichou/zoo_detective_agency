@@ -21,3 +21,6 @@ W6 approved: 100 ordinary objects, extensible; the specific list below is a prop
 | Golden Banana | Banane d'or | Golden banana |
 | Magic Guitar | Guitare magique | Enchanted musical instrument |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
+
+## P2.2 runtime catalogue
+src/world/items.ts implements all 100 proposed ordinary items with stable IDs, bilingual labels, categories and temporary emoji icons, plus two hot-dog sauce variants and three permanent ZDA kit entries. Quantities stack in an unlimited bag. Ten initial units are sampled reproducibly from a seed; the authored pilot reserves two pickle units and samples eight other distinct items. Evidence/treasure remain protected outside the bag. Food can be eaten, gifts consume the named item, and ordinary objects can be dropped and recovered at the same location free of turns. Tool/target compatibility, contextual combinations and illustrated item sprites are future work.

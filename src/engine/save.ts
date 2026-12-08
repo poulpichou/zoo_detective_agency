@@ -1,0 +1,35 @@
+import type {State} from './game';
+import {world} from '../world/content';
+import {activeCase} from '../cases/index';
+import {itemById} from '../world/items';
+import type {Language,Copy} from '../world/model';
+export const SAVE_KEY='zda.save';
+export type SavedView='world'|'city'|'place';
+export type SavedPanel='start'|'travel'|'talk'|'detective'|'search'|'accuse'|'settings'|'hq'|null;
+export type Snapshot={state:State;started:boolean;view:SavedView;lang:Language;panel:SavedPanel;destination:string;searchedObject:string|null;showHint:boolean};
+type StorageLike=Pick<Storage,'getItem'|'setItem'>;
+const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const count=(x:unknown):x is number=>Number.isSafeInteger(x)&&Number(x)>=0;
+const text=(x:unknown):x is Copy=>obj(x)&&typeof x.fr==='string'&&typeof x.en==='string';
+const strings=(x:unknown,ids:string[]):boolean=>Array.isArray(x)&&x.every(v=>typeof v==='string'&&ids.includes(v));
+const bag=(x:unknown):boolean=>obj(x)&&Object.entries(x).every(([id,n])=>Object.hasOwn(itemById,id)&&!itemById[id].permanent&&count(n)&&n>0);
+const cities=world.cities.map(x=>x.id),places=world.places.map(x=>x.id),npcs=world.residents.map(x=>x.id),props=world.props.map(x=>x.id);
+export function validSnapshot(x:unknown):x is Snapshot{
+ if(!obj(x)||!obj(x.state))return false;
+ const s=x.state;
+ if(s.caseId!==activeCase.id||!count(s.turn)||!count(s.seed)||!['junior','expert'].includes(String(s.difficulty))||!bag(s.bag)||!obj(s.dropped)||!Object.entries(s.dropped).every(([id,b])=>places.includes(id)&&bag(b)))return false;
+ if(!['arrived','photo','treasure','witness','arrested'].every(k=>typeof s[k]==='boolean')||!strings(s.searched,props)||!strings(s.collected,props)||!(s.feedback===null||text(s.feedback))||!Array.isArray(s.clues)||!s.clues.every(text)||!Array.isArray(s.log)||!s.log.every(l=>obj(l)&&count(l.turn)&&text(l.text)))return false;
+ if(!obj(s.messages)||!obj(s.asked))return false;
+ const messages=s.messages,asked=s.asked;
+ if(!npcs.every(id=>Array.isArray(messages[id])&&(messages[id] as unknown[]).every(m=>obj(m)&&['npc','detective'].includes(String(m.speaker))&&text(m.text))&&strings(asked[id],(activeCase.dialogues[id]||[]).map(d=>d.id))))return false;
+ if(!(s.city===null||cities.includes(String(s.city)))||!(s.place===null||world.places.some(p=>p.id===s.place&&p.city===s.city))||!(s.npc===null||world.places.some(p=>p.id===s.place&&p.residents.includes(String(s.npc))))||s.arrived!==(s.city!==null))return false;
+ return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
+}
+export function readSave(storage:StorageLike):{snapshot:Snapshot|null;error:boolean}{
+ try{const raw=storage.getItem(SAVE_KEY);if(!raw)return {snapshot:null,error:false};const data:unknown=JSON.parse(raw);if(!obj(data)||data.version!==1||!validSnapshot(data.snapshot))return {snapshot:null,error:true};return {snapshot:data.snapshot,error:false}}catch{return {snapshot:null,error:true}}
+}
+export function writeSave(storage:StorageLike,snapshot:Snapshot):boolean{
+ try{storage.setItem(SAVE_KEY,JSON.stringify({version:1,snapshot}));return true}catch{return false}
+}
+export function loadLocal(){try{return readSave(localStorage)}catch{return {snapshot:null,error:true}}}
+export function saveLocal(snapshot:Snapshot){try{return writeSave(localStorage,snapshot)}catch{return false}}

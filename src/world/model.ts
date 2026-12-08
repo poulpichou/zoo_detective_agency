@@ -10,5 +10,5 @@ export type Point={x:number;y:number};
 export type Resident={id:NpcId;name:Copy;species:string;sprite:string;placement:{x:number;width:number};activity?:'hotdog'};
 export type Place={id:PlaceId;city:CityId;name:Copy;map:Point;background:string;residents:NpcId[]};
 export type City={id:CityId;name:Copy;region:string;map:Point;background?:string;travelCost:number;headquarters?:boolean};
-export type Prop={id:ObjectId;place:PlaceId;name:Copy;point:Point;inspection:Copy;collect?:{quantity:number;label:Copy;result:Copy}};
+export type Prop={id:ObjectId;place:PlaceId;name:Copy;point:Point;inspection:Copy;collect?:{itemId:string;quantity:number;label:Copy;result:Copy}};
 export type World={cities:City[];places:Place[];residents:Resident[];props:Prop[]};

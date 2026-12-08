@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
 import {initial,reduce} from './game';
-test('travel costs once, local visit is free, dialogue persists and gift consumes one',()=>{let s=reduce(initial(),{type:'travel'});expect(s.turn).toBe(2);s=reduce(s,{type:'travel'});s=reduce(s,{type:'visit',place:'stand'});expect(s.turn).toBe(2);s=reduce(s,{type:'talk',id:'gift'});expect(s.inventory).toBe(1);expect(s.turn).toBe(3);expect(s.messages.morris).toHaveLength(2);expect(reduce(s,{type:'talk',id:'gift'})).toBe(s);s=reduce(s,{type:'visit',place:'locker'});expect(s.messages.morris).toHaveLength(2)});
+test('travel costs once, local visit is free, dialogue persists and gift consumes one',()=>{let s=reduce(initial(),{type:'travel'});expect(s.turn).toBe(2);s=reduce(s,{type:'travel'});s=reduce(s,{type:'visit',place:'stand'});expect(s.turn).toBe(2);s=reduce(s,{type:'talk',id:'gift'});expect(s.bag.pickle).toBe(1);expect(s.turn).toBe(3);expect(s.messages.morris).toHaveLength(2);expect(reduce(s,{type:'talk',id:'gift'})).toBe(s);s=reduce(s,{type:'visit',place:'locker'});expect(s.messages.morris).toHaveLength(2)});
 
 import {won,medal,hint,type Difficulty} from './game';
 for(const difficulty of ['junior','expert'] as Difficulty[]){
@@ -40,13 +40,13 @@ test('optional food activities are free, collect once, and never provide evidenc
  expect(reduce(s,{type:'collect',id:'barrels'})).toBe(s);
  s=reduce(s,{type:'search',id:'barrels'});
  s=reduce(s,{type:'collect',id:'barrels'});
- expect(s.inventory).toBe(5);
+ expect(s.bag.pickle).toBe(5);
  expect(reduce(s,{type:'collect',id:'barrels'})).toBe(s);
  s=reduce(s,{type:'snack',sauce:'mayo'});
  s=reduce(s,{type:'snack',sauce:'tomato'});
- expect(s.hotdogs).toEqual({mayo:1,tomato:1});
- s=reduce(s,{type:'eat',sauce:'mayo'});
- expect(s.hotdogs).toEqual({mayo:0,tomato:1});
+ expect(s.bag['hotdog-mayo']).toBe(1);expect(s.bag['hotdog-tomato']).toBe(1);
+ s=reduce(s,{type:'eat',item:'hotdog-mayo'});
+ expect(s.bag['hotdog-mayo']).toBeUndefined();expect(s.bag['hotdog-tomato']).toBe(1);
  expect(s.turn).toBe(turn);expect(s.clues).toHaveLength(0);expect(s.photo||s.witness||s.treasure).toBe(false);
 });
 

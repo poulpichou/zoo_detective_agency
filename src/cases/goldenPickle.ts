@@ -1,9 +1,9 @@
 import {copy} from '../world/model';
 import type {CaseDefinition,DialogueRule} from './model';
 const seen=copy('Avez-vous vu quelque chose ?','Did you see anything?'),look=copy('À quoi ressemblait le suspect ?','What did the suspect look like?');
-const gift:DialogueRule={id:'gift',question:copy('Voulez-vous un cornichon ?','Would you like a pickle?'),answer:copy('Merci ! J’adore les cornichons !','Thank you! I love pickles!'),gift:true};
+const gift:DialogueRule={id:'gift',question:copy('Voulez-vous un cornichon ?','Would you like a pickle?'),answer:copy('Merci ! J’adore les cornichons !','Thank you! I love pickles!'),gift:"pickle"};
 export const goldenPickle:CaseDefinition={
- id:'golden-pickle-01',title:copy('Le mystère du Golden Pickle','The Mystery of the Golden Pickle'),briefing:copy('Le Golden Pickle, trophée du tournoi de hockey, a disparu ! Retrouve-le et arrête le voleur.','The Golden Pickle, the hockey tournament trophy, is missing! Find it and arrest the thief.'),treasure:{name:'Golden Pickle',image:'/assets/items/treasures/golden-pickle.webp'},startCity:'snowflake',culprit:'pip',
+ id:'golden-pickle-01',title:copy('Le mystère du Golden Pickle','The Mystery of the Golden Pickle'),briefing:copy('Le Golden Pickle, trophée du tournoi de hockey, a disparu ! Retrouve-le et arrête le voleur.','The Golden Pickle, the hockey tournament trophy, is missing! Find it and arrest the thief.'),treasure:{name:'Golden Pickle',image:'/assets/items/treasures/golden-pickle.webp'},startCity:'snowflake',initialItems:{pickle:2},culprit:'pip',
  dialogues:{
   timus:[{id:'seen',question:seen,answer:copy('Le trophée a disparu pendant le match. J’ai vu un gardien près du banc.','The trophy vanished during the match. I saw a caretaker near the bench.'),clue:true},{id:'look',question:look,answer:copy('Il portait un bonnet rouge et des clés.','They wore a red hat and carried keys.'),clue:true},gift],
   morris:[{id:'seen',question:seen,answer:copy('J’ai vu Pip emporter un sac doré vers le vestiaire.','I saw Pip carry a golden bag toward the locker room.'),grants:'witness',clue:true},{id:'look',question:look,answer:copy('Un pingouin avec un trousseau de clés.','A penguin with a ring of keys.'),clue:true},gift],
