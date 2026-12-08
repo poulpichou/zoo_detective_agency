@@ -41,3 +41,6 @@ Family prefers landscape; use it as the next prototype baseline, while preservin
 
 ## P1.7 family polish
 Keep the approved P1.6 layout. Slightly stronger near-black outline around the small POI dots, vintage illustrated map icon for World and vintage leather backpack icon for the combined personal screen. The parent city tab displays its actual name (Snowflake), not "City"; location follows it. For every location, character placement is authored per scene in image coordinates and remains fixed throughout dialogue. Reserve a separate clear region for each interactive object and its touch target; never hide a prop or its marker behind a character. Characters and marker anchors share the same image frame, so cover and panning transform them together. Validate across device aspect ratios and with 0–3 NPCs before shipping a location.
+
+## P1.8 dialogue height and temporary occlusion
+Dialogue may occupy the entire useful screen height below the compact HUD, with scrollable messages and choices. It remains an overlay; closing it exposes the unchanged scene. Interactive props and markers may lie behind the temporary dialogue overlay. No permanent dialogue exclusion zone is needed in scene composition; only permanent NPC silhouettes must not conceal interactive objects or their touch targets.

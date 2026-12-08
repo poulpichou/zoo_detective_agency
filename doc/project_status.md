@@ -38,3 +38,5 @@ P1.5: Timus is the polar bear hockey player (formerly Boris). First authored Gol
 P1.6: family UI revision: full-bleed scenes, discreet dot markers, single compact HUD with elapsed turns and settings gear, parent-only navigation tabs, fixed NPC sprites without detective, transparent dialogue/search overlays, one personal belongings screen (detective/backpack/notebook), free reasoning hints there, contextual accusations, HQ only as world marker (Zootown placeholder). Future art requires 10–15% safe margins. No engine changes; phone visual test still pending. Refer to frontend.md and style.md.
 
 P1.7: family approved fullscreen interface. Minor polish: stronger POI outlines, vintage SVG backpack and world map icons, actual city name in breadcrumb. Snowflake NPCs now positioned per location within the same art frame as hotspots, away from existing object anchors. No gameplay or artwork changes.
+
+P1.8: dialogue overlay spans full useful height; temporary occlusion of POIs allowed, no dedicated dialogue-safe zone in generated art. Permanent NPC overlap rule unchanged. Cumulative patch also includes P1.7 polish for installations still on P1.6.
