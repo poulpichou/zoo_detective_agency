@@ -1,3 +1,4 @@
+import {dossierCatalog,dialogueId,searchId,type DossierEntry,type ClueMark} from '../cases/dossier';
 import {genericRules,giftReaction,initialTrust,clampTrust,questions} from '../dialogue/library';
 import type {DialogueContext} from '../dialogue/contracts';
 import {adjustBag,quantity,startingBag,itemById,type Bag,type ItemId} from '../world/items';
@@ -7,12 +8,15 @@ import {activeCase} from '../cases/index';
 import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};
 export type Message={speaker:'npc'|'detective';text:Copy};
-export type State={caseId:string;turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy}[]};
-export type Action={type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
+export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy}[]};
+export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
 const record=(s:State,text:Copy,cost=1):State=>({...s,turn:s.turn+cost,feedback:text,log:[...s.log,{turn:s.turn+cost,text}]});
 export function createEngine(w:World,c:CaseDefinition){
- const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,turn:0,arrived:false,city:null,place:null,npc:null,seed,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
- const won=(s:State)=>s.arrested&&c.requirements[s.difficulty].every(e=>s[e]);
+ const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,dossier:[],marks:{},verified:[],turn:0,arrived:false,city:null,place:null,npc:null,seed,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
+ const catalog=dossierCatalog(w,c);
+ const addEntry=(s:State,id:string,cost:number)=>{const entry=catalog.find(e=>e.id===id);return !entry||s.dossier.some(e=>e.id===id)?s.dossier:[...s.dossier,{...entry,city:s.city!,place:s.place!,turn:s.turn+cost}]};
+ const usable=(s:State,e:Evidence)=>s[e]&&(s.difficulty==='junior'||!c.analyses?.[e]||s.verified.includes(e));
+ const won=(s:State)=>s.arrested&&c.requirements[s.difficulty].every(e=>usable(s,e));
  const budget=(s:State)=>c.budgets[s.difficulty];
  const medal=(s:State)=>s.turn<=budget(s)?'gold':s.turn<=budget(s)*2?'silver':'bronze';
  const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
@@ -22,12 +26,19 @@ export function createEngine(w:World,c:CaseDefinition){
   return {language,npc:{id:n.id,name:n.name,personality:n.profile?.personality||'neutral'},city:s.city,place:s.place,history:s.messages[n.id]||[],briefing:c.briefing,knownClues:s.clues,inventory:s.bag,visibleChoices:availableChoices(s).map(q=>({id:q.id,question:q.question}))};
  };
  const currentProp=(s:State,id:ObjectId)=>w.props.find(o=>o.id===id&&o.place===s.place);
- const hint=(s:State):Copy=>c.hints.find(h=>!s[h.needs])?.text||copy('Bravo !','Well done!');
+ const hint=(s:State):Copy=>s.difficulty==='expert'&&s.photo&&!usable(s,'photo')?copy('Examine la photo dans ton dossier, depuis un lieu.','Examine the photo in your case file while at a location.'):c.hints.find(h=>!s[h.needs])?.text||copy('Bravo !','Well done!');
  const append=(s:State,n:NpcId,question:Copy,answer:Copy)=>({...s.messages,[n]:[...(s.messages[n]||[]),{speaker:'detective' as const,text:question},{speaker:'npc' as const,text:answer}]});
  function reduce(s:State,a:Action):State{
   if(a.type==='reset')return initial(a.difficulty,a.seed);
   if(a.type==='dismiss')return {...s,feedback:null};
-  if(won(s)||s.caseId!==c.id)return s;
+  if(s.caseId!==c.id)return s;
+  if(a.type==='mark')return s.dossier.some(e=>e.id===a.id)&&['accepted','uncertain','discarded'].includes(a.mark)?{...s,marks:{...s.marks,[a.id]:a.mark}}:s;
+  if(won(s))return s;
+  if(a.type==='analyse'){
+   const task=c.analyses?.[a.evidence];if(!task||!s[a.evidence]||!s.place||s.verified.includes(a.evidence)||!Number.isInteger(a.option)||!task.options[a.option])return s;
+   if(a.option!==task.correct)return record(s,copy('Pas tout à fait. Observe les détails et réessaie !','Not quite. Look at the details and try again!'),0);
+   return record({...s,verified:[...s.verified,a.evidence]},task.explanation,0);
+  }
   if(a.type==='travel'){
    const city=w.cities.find(x=>x.id===(a.city||c.startCity)&&x.background);
    if(!city||city.id===s.city)return s;
@@ -60,7 +71,7 @@ export function createEngine(w:World,c:CaseDefinition){
    if(!prop)return s;
    const rule=c.searches[a.id],result=rule?.result||prop.inspection;
    if(s.searched.includes(a.id))return {...s,feedback:result};
-   return record({...s,...(rule?{[rule.grants]:true}:{}),searched:[...s.searched,a.id],clues:rule?[...s.clues,result]:s.clues},result,rule?1:0);
+   return record({...s,...(rule?{[rule.grants]:true}:{}),searched:[...s.searched,a.id],dossier:addEntry(s,searchId(a.id),rule?1:0),clues:rule?[...s.clues,result]:s.clues},result,rule?1:0);
   }
   const npc=s.npc,wNpc=w.residents.find(x=>x.id===npc);
   if(!npc||!wNpc)return s;
@@ -88,15 +99,15 @@ export function createEngine(w:World,c:CaseDefinition){
    return record({...s,bag:adjustBag(s.bag,'hotdog-'+a.sauce,1),messages:append(s,npc,question,response)},question,0);
   }
   if(a.type==='accuse'){
-   if(a.suspect!==npc||!s[a.justification]||s.arrested)return s;
+   if(a.suspect!==npc||!usable(s,a.justification)||s.arrested)return s;
    if(npc!==c.culprit||!c.arrestEvidence[s.difficulty].includes(a.justification))return record({...s,trust:trust(-1)},copy('Accusation refusée. Continue ton enquête !','Accusation rejected. Keep investigating!'));
    return record({...s,arrested:true},c.admission);
   }
   const q=availableChoices(s).find(x=>x.id===a.id);
   if(!q)return s;
-  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:q.gift?adjustBag(s.bag,q.gift,-1):s.bag,messages:append(s,npc,q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
+  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:q.gift?adjustBag(s.bag,q.gift,-1):s.bag,messages:append(s,npc,q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
  }
- return {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context};
+ return {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable};
 }
-export const {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context}=createEngine(world,activeCase);
+export const {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable}=createEngine(world,activeCase);
 export const greeting=questions.greeting;

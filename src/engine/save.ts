@@ -1,3 +1,4 @@
+import {dossierCatalog,dialogueId,searchId} from '../cases/dossier';
 import {dialogueRules,type State} from './game';
 import {initialTrust,clampTrust,giftReaction} from '../dialogue/library';
 import {world} from '../world/content';
@@ -18,6 +19,8 @@ const cities=world.cities.map(x=>x.id),places=world.places.map(x=>x.id),npcs=wor
 export function validSnapshot(x:unknown):x is Snapshot{
  if(!obj(x)||!obj(x.state))return false;
  const s=x.state;
+ const catalog=dossierCatalog(world,activeCase);
+ if(!Array.isArray(s.dossier)||!s.dossier.every(e=>obj(e)&&catalog.some(c=>c.id===e.id)&&text(e.text)&&cities.includes(String(e.city))&&places.includes(String(e.place))&&(e.turn===null||count(e.turn)))||!obj(s.marks)||!Object.entries(s.marks).every(([id,m])=>catalog.some(c=>c.id===id)&&['accepted','uncertain','discarded'].includes(String(m)))||!strings(s.verified,['photo','treasure','witness']))return false;
  if(s.caseId!==activeCase.id||!count(s.turn)||!count(s.seed)||!['junior','expert'].includes(String(s.difficulty))||!bag(s.bag)||!obj(s.dropped)||!Object.entries(s.dropped).every(([id,b])=>places.includes(id)&&bag(b)))return false;
  if(!['arrived','photo','treasure','witness','arrested'].every(k=>typeof s[k]==='boolean')||!strings(s.searched,props)||!strings(s.collected,props)||!(s.feedback===null||text(s.feedback))||!Array.isArray(s.clues)||!s.clues.every(text)||!Array.isArray(s.log)||!s.log.every(l=>obj(l)&&count(l.turn)&&text(l.text)))return false;
  if(!obj(s.messages)||!obj(s.asked)||!obj(s.trust)||!obj(s.socialDone))return false;
@@ -32,19 +35,24 @@ export function readSave(storage:StorageLike):{snapshot:Snapshot|null;error:bool
  try{
   const raw=storage.getItem(SAVE_KEY);if(!raw)return {snapshot:null,error:false};
   const data:unknown=JSON.parse(raw);
-  if(!obj(data)||(data.version!==1&&data.version!==2)||!obj(data.snapshot)||!obj(data.snapshot.state))return {snapshot:null,error:true};
+  if(!obj(data)||(data.version!==1&&data.version!==2&&data.version!==3)||!obj(data.snapshot)||!obj(data.snapshot.state))return {snapshot:null,error:true};
   const snapshot=data.snapshot;
   if(data.version===1){
    const s=snapshot.state as Record<string,unknown>,asked=obj(s.asked)?s.asked:{};
    s.trust=Object.fromEntries(world.residents.map(n=>[n.id,clampTrust(initialTrust(n)+(Array.isArray(asked[n.id])&&(asked[n.id] as unknown[]).includes('gift')?giftReaction(n,'pickle').delta:0))]));
    s.socialDone=Object.fromEntries(world.residents.map(n=>[n.id,[]]));
   }
+  if(data.version!==3){
+   const s=snapshot.state as Record<string,unknown>,asked=obj(s.asked)?s.asked:{},searched=Array.isArray(s.searched)?s.searched:[];
+   const ids=new Set([...searched.map(id=>searchId(String(id))),...Object.entries(asked).flatMap(([npc,rules])=>Array.isArray(rules)?rules.map(id=>dialogueId(npc,String(id))):[])]);
+   s.dossier=dossierCatalog(world,activeCase).filter(e=>ids.has(e.id));s.marks={};s.verified=s.photo&&s.arrested?['photo']:[];
+  }
   if(!validSnapshot(snapshot))return {snapshot:null,error:true};
   return {snapshot,error:false};
  }catch{return {snapshot:null,error:true}}
 }
 export function writeSave(storage:StorageLike,snapshot:Snapshot):boolean{
- try{storage.setItem(SAVE_KEY,JSON.stringify({version:2,snapshot}));return true}catch{return false}
+ try{storage.setItem(SAVE_KEY,JSON.stringify({version:3,snapshot}));return true}catch{return false}
 }
 export function loadLocal(){try{return readSave(localStorage)}catch{return {snapshot:null,error:true}}}
 export function saveLocal(snapshot:Snapshot){try{return writeSave(localStorage,snapshot)}catch{return false}}

@@ -8,6 +8,7 @@ for(const difficulty of ['junior','expert'] as Difficulty[]){
   let s=reduce(initial(difficulty),{type:'travel'});
   s=reduce(s,{type:'visit',place:'arena'});
   s=reduce(s,{type:'search',id:'bench'});
+  if(difficulty==='expert')s=reduce(s,{type:'analyse',evidence:'photo',option:1});
   const turn=s.turn;
   s=reduce(s,{type:'search',id:'bench'});expect(s.turn).toBe(turn);
   s=reduce(s,{type:'search',id:'bag'});expect(s.treasure).toBe(false);
@@ -110,3 +111,17 @@ test('trade consumes offered item once, service reuses tool, disliked gift lower
  s=reduce(s,{type:'service'});expect(s.bag.cloth).toBe(1);expect(s.trust.timus).toBe(3);expect(reduce(s,{type:'service'})).toBe(s);
  s=reduce(s,{type:'gift',item:'eucalyptus'});expect(s.trust.timus).toBe(2);
 });
+
+test('dossier records sources once, detects contradictions and preserves evidence when discarded',()=>{
+ let s=reduce(initial('expert'),{type:'travel'});s=reduce(s,{type:'visit',place:'arena'});
+ s=reduce(s,{type:'search',id:'bench'});expect(s.dossier[0]).toMatchObject({id:'search:bench',place:'arena',turn:3});
+ s=reduce(s,{type:'search',id:'bench'});expect(s.dossier).toHaveLength(1);
+ s=reduce(s,{type:'mark',id:'search:bench',mark:'discarded'});expect(s.photo).toBe(true);expect(usable(s,'photo')).toBe(false);
+ const turn=s.turn;s=reduce(s,{type:'analyse',evidence:'photo',option:0});expect(s.verified).toEqual([]);
+ s=reduce(s,{type:'analyse',evidence:'photo',option:1});expect(usable(s,'photo')).toBe(true);expect(s.turn).toBe(turn);
+ s=reduce(s,{type:'visit',place:'locker'});s=reduce(s,{type:'talk',id:'seen'});
+ expect(contradictions(s.dossier)).toEqual([['search:bench','talk:pip:seen']]);
+});
+
+import {usable} from './game';
+import {contradictions} from '../cases/dossier';

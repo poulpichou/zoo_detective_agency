@@ -41,8 +41,16 @@ test('missing, corrupt, incompatible and unavailable storage handled safely',()=
 
 test('P2.2 v1 save migrates without losing bag, evidence or history',()=>{
  let s=reduce(initial(),{type:'travel'});s=reduce(s,{type:'visit',place:'stand'});s=reduce(s,{type:'talk',id:'gift'});
- const {trust,socialDone,...legacy}=s;
+ const {trust,socialDone,dossier,marks,verified,...legacy}=s;
  const storage=store();storage.setItem(SAVE_KEY,JSON.stringify({version:1,snapshot:{state:legacy,started:true,view:'place',lang:'fr',panel:'talk',destination:'snowflake',searchedObject:null,showHint:false}}));
  const restored=readSave(storage);expect(restored.error).toBe(false);expect(restored.snapshot?.state.bag).toEqual(s.bag);expect(restored.snapshot?.state.messages).toEqual(s.messages);expect(restored.snapshot?.state.trust.morris).toBe(3);
- expect(writeSave(storage,restored.snapshot!)).toBe(true);expect(JSON.parse(storage.getItem(SAVE_KEY)!).version).toBe(2);
+ expect(writeSave(storage,restored.snapshot!)).toBe(true);expect(JSON.parse(storage.getItem(SAVE_KEY)!).version).toBe(3);
+});
+
+test('v2 evidence and testimony migrate to protected dossier without fabricated turn numbers',()=>{
+ let s=reduce(initial('expert'),{type:'travel'});s=reduce(s,{type:'visit',place:'arena'});s=reduce(s,{type:'search',id:'bench'});
+ s=reduce(s,{type:'visit',place:'stand'});s=reduce(s,{type:'talk',id:'seen'});
+ const {dossier,marks,verified,...legacy}=s;
+ const storage=store();storage.setItem(SAVE_KEY,JSON.stringify({version:2,snapshot:{state:legacy,started:true,view:'place',lang:'fr',panel:'talk',destination:'snowflake',searchedObject:null,showHint:false}}));
+ const restored=readSave(storage);expect(restored.error).toBe(false);expect(restored.snapshot?.state.dossier.map(e=>e.id)).toEqual(['search:bench','talk:morris:seen']);expect(restored.snapshot?.state.dossier.every(e=>e.turn===null)).toBe(true);
 });
