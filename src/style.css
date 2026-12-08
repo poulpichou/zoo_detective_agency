@@ -7,3 +7,6 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (orientation:landscape) and (max-aspect-ratio: 3/2){.scene.city,.scene.place{overflow-x:auto;overflow-y:hidden}.map-art-frame,.location-art-frame{left:0;transform:translateY(-50%)}}
 @media (min-aspect-ratio: 12/5){.scene.city,.scene.place{overflow-y:auto;overflow-x:hidden}.map-art-frame,.location-art-frame{top:0;transform:translateX(-50%)}}
+
+/* Discreet vintage tabs and stronger, still small hotspot outlines. */
+.dot{border:3px solid #211c17;width:15px;height:15px}.dot.checked{border-color:#211c17}.tabs button{display:inline-flex;align-items:center;gap:3px}.tab-icon{width:22px;height:22px;object-fit:contain}.personal-tab{padding:3px 7px}.backpack-icon{width:31px;height:31px;object-fit:contain}.location-art-frame .sprite-character{bottom:5%;height:76%;left:45%;width:20%;transform:translateX(-50%)}
