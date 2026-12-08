@@ -1,9 +1,10 @@
 import {useState} from 'react';
 import {contradictions,type ClueMark} from '../cases/dossier';
-import {activeCase} from '../cases/index';
+import {activeCase as authoredCase,resolveCase} from '../cases/index';
 import {world,type Language} from '../world/content';
 import {usable,type State,type Action} from '../engine/game';
 export function CaseFile({state,lang,onAction,atLocation}:{state:State;lang:Language;atLocation:boolean;onAction:(a:Action)=>void}){
+ const activeCase=resolveCase(state.caseId)||authoredCase;
  const [tab,setTab]=useState<'file'|'log'>('file');
  const t=(fr:string,en:string)=>lang==='fr'?fr:en;
  const conflicts=contradictions(state.dossier);
@@ -16,6 +17,7 @@ export function CaseFile({state,lang,onAction,atLocation}:{state:State;lang:Lang
  </>}</>;
 }
 export function AnalysisCard({evidence,state,lang,onAction,atLocation=true}:{atLocation?:boolean;evidence:'photo'|'witness'|'treasure';state:State;lang:Language;onAction:(a:Action)=>void}){
+ const activeCase=resolveCase(state.caseId)||authoredCase;
  const task=activeCase.analyses?.[evidence];if(!task||!state[evidence])return null;
  const t=(fr:string,en:string)=>lang==='fr'?fr:en;
  if(state.verified.includes(evidence))return <p>✓ {task.explanation[lang]}</p>;

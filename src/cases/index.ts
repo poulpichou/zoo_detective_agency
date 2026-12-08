@@ -1,3 +1,5 @@
 import {goldenPickle} from './goldenPickle';
-// P2.1: one authored case. Later the case selector/generator supplies this definition.
+import {generateCase,parseCaseCode} from './generator';
+import {world} from '../world/content';
 export const activeCase=goldenPickle;
+export function resolveCase(id:string){if(id===goldenPickle.id)return goldenPickle;const seed=parseCaseCode(id);return seed===null?null:generateCase(world,seed);}

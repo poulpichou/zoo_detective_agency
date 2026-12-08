@@ -1,8 +1,9 @@
 import {dossierCatalog,dialogueId,searchId} from '../cases/dossier';
-import {dialogueRules,type State} from './game';
+import {engineFor,type State} from './game';
 import {initialTrust,clampTrust,giftReaction} from '../dialogue/library';
 import {world} from '../world/content';
-import {activeCase} from '../cases/index';
+import {parseCaseCode} from '../cases/generator';
+import {activeCase,resolveCase} from '../cases/index';
 import {itemById} from '../world/items';
 import type {Language,Copy} from '../world/model';
 export const SAVE_KEY='zda.save';
@@ -19,15 +20,19 @@ const cities=world.cities.map(x=>x.id),places=world.places.map(x=>x.id),npcs=wor
 export function validSnapshot(x:unknown):x is Snapshot{
  if(!obj(x)||!obj(x.state))return false;
  const s=x.state;
- const catalog=dossierCatalog(world,activeCase);
+ const definition=typeof s.caseId==='string'?resolveCase(s.caseId):null;
+ if(!definition||definition.id!==s.caseId)return false;
+ const generatedSeed=parseCaseCode(definition.id);if(generatedSeed!==null&&s.seed!==generatedSeed)return false;
+ const rules=engineFor(definition.id)!;
+ const catalog=dossierCatalog(world,definition);
  if(!Array.isArray(s.dossier)||!s.dossier.every(e=>obj(e)&&catalog.some(c=>c.id===e.id)&&text(e.text)&&cities.includes(String(e.city))&&places.includes(String(e.place))&&(e.turn===null||count(e.turn)))||!obj(s.marks)||!Object.entries(s.marks).every(([id,m])=>catalog.some(c=>c.id===id)&&['accepted','uncertain','discarded'].includes(String(m)))||!strings(s.verified,['photo','treasure','witness']))return false;
- if(s.caseId!==activeCase.id||!count(s.turn)||!count(s.seed)||!['junior','expert'].includes(String(s.difficulty))||!bag(s.bag)||!obj(s.dropped)||!Object.entries(s.dropped).every(([id,b])=>places.includes(id)&&bag(b)))return false;
+ if(!count(s.turn)||!count(s.seed)||!['junior','expert'].includes(String(s.difficulty))||!bag(s.bag)||!obj(s.dropped)||!Object.entries(s.dropped).every(([id,b])=>places.includes(id)&&bag(b)))return false;
  if(!['arrived','photo','treasure','witness','arrested'].every(k=>typeof s[k]==='boolean')||!strings(s.searched,props)||!strings(s.collected,props)||!(s.feedback===null||text(s.feedback))||!Array.isArray(s.clues)||!s.clues.every(text)||!Array.isArray(s.log)||!s.log.every(l=>obj(l)&&count(l.turn)&&text(l.text)))return false;
  if(!obj(s.messages)||!obj(s.asked)||!obj(s.trust)||!obj(s.socialDone))return false;
  const trust=s.trust,social=s.socialDone;
  if(!npcs.every(id=>Number.isInteger(trust[id])&&Number(trust[id])>=-3&&Number(trust[id])<=5&&strings(social[id],['trade','service'])))return false;
  const messages=s.messages,asked=s.asked;
- if(!npcs.every(id=>Array.isArray(messages[id])&&(messages[id] as unknown[]).every(m=>obj(m)&&['npc','detective'].includes(String(m.speaker))&&text(m.text))&&strings(asked[id],dialogueRules(id).map(d=>d.id))))return false;
+ if(!npcs.every(id=>Array.isArray(messages[id])&&(messages[id] as unknown[]).every(m=>obj(m)&&['npc','detective'].includes(String(m.speaker))&&text(m.text))&&strings(asked[id],rules.dialogueRules(id).map(d=>d.id))))return false;
  if(!(s.city===null||cities.includes(String(s.city)))||!(s.place===null||world.places.some(p=>p.id===s.place&&p.city===s.city))||!(s.npc===null||world.places.some(p=>p.id===s.place&&p.residents.includes(String(s.npc))))||s.arrived!==(s.city!==null))return false;
  return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
 }

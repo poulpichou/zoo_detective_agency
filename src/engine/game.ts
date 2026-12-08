@@ -4,12 +4,13 @@ import type {DialogueContext} from '../dialogue/contracts';
 import {adjustBag,quantity,startingBag,itemById,type Bag,type ItemId} from '../world/items';
 import {world} from '../world/content';
 import {copy,type World,type Copy,type CityId,type PlaceId,type ObjectId,type NpcId,type Sauce} from '../world/model';
-import {activeCase} from '../cases/index';
+import {parseCaseCode} from '../cases/generator';
+import {activeCase,resolveCase} from '../cases/index';
 import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};
 export type Message={speaker:'npc'|'detective';text:Copy};
 export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy}[]};
-export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
+export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
 const record=(s:State,text:Copy,cost=1):State=>({...s,turn:s.turn+cost,feedback:text,log:[...s.log,{turn:s.turn+cost,text}]});
 export function createEngine(w:World,c:CaseDefinition){
  const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,dossier:[],marks:{},verified:[],turn:0,arrived:false,city:null,place:null,npc:null,seed,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
@@ -109,5 +110,13 @@ export function createEngine(w:World,c:CaseDefinition){
  }
  return {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable};
 }
-export const {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable}=createEngine(world,activeCase);
+const authoredEngine=createEngine(world,activeCase);
+export const initial=authoredEngine.initial,dialogueRules=authoredEngine.dialogueRules;
+export function engineFor(id:string){const c=resolveCase(id);return c?createEngine(world,c):null;}
+const engine=(s:State)=>engineFor(s.caseId)||authoredEngine;
+export const reduce=(s:State,a:Action):State=>{
+ if(a.type==='reset'&&a.caseId){const e=engineFor(a.caseId);return e?e.initial(a.difficulty,parseCaseCode(a.caseId)??a.seed):s;}
+ return engine(s).reduce(s,a);
+};
+export const won=(s:State)=>engine(s).won(s),budget=(s:State)=>engine(s).budget(s),medal=(s:State)=>engine(s).medal(s),hint=(s:State)=>engine(s).hint(s),availableChoices=(s:State)=>engine(s).availableChoices(s),context=(s:State,l:'fr'|'en')=>engine(s).context(s,l),usable=(s:State,e:Evidence)=>engine(s).usable(s,e);
 export const greeting=questions.greeting;
