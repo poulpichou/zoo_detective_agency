@@ -1,0 +1,40 @@
+import type {World} from '../world/model';
+import type {CaseDefinition,Evidence} from './model';
+import {itemById} from '../world/items';
+const evidence:Evidence[]=['photo','witness','treasure'];
+export type Issue={severity:'error'|'warning';code:string;detail:string};
+export function inspectCase(w:World,c:CaseDefinition):Issue[]{
+ const issues:Issue[]=[],error=(code:string,detail:string)=>issues.push({severity:'error',code,detail}),warn=(code:string,detail:string)=>issues.push({severity:'warning',code,detail});
+ const playable=w.cities.filter(x=>x.background),places=w.places.filter(p=>playable.some(city=>city.id===p.city)&&p.background),resident=(id:string)=>w.residents.some(n=>n.id===id)&&places.some(p=>p.residents.includes(id));
+ const unique=(ids:string[],kind:string)=>{if(new Set(ids).size!==ids.length)error('duplicate-id',kind);};
+ unique(w.cities.map(x=>x.id),'city');unique(w.places.map(x=>x.id),'place');unique(w.residents.map(x=>x.id),'resident');unique(w.props.map(x=>x.id),'prop');
+ if(!playable.some(x=>x.id===c.startCity))error('start-city',c.startCity);
+ if(!resident(c.culprit))error('culprit-unreachable',c.culprit);
+ const sources=new Set<Evidence>();
+ for(const [id,r] of Object.entries(c.searches)){
+  if(!w.props.some(p=>p.id===id&&places.some(l=>l.id===p.place)))error('search-unreachable',id);
+  if(!evidence.includes(r.grants))error('unknown-evidence',id);else sources.add(r.grants);
+ }
+ for(const [id,rules] of Object.entries(c.dialogues)){
+  if(!resident(id))error('resident-unreachable',id);
+  unique(rules.map(r=>r.id),'dialogue:'+id);
+  for(const r of rules){
+   if(r.id.startsWith('generic:'))error('reserved-dialogue-id',id+':'+r.id);
+   if(r.grants){if(!evidence.includes(r.grants))error('unknown-evidence',id+':'+r.id);else sources.add(r.grants);}
+   if(r.requires&&!evidence.includes(r.requires))error('unknown-dependency',id+':'+r.id);
+   if(r.gift&&(!Object.hasOwn(itemById,r.gift)||itemById[r.gift].permanent))error('invalid-gift',id+':'+r.id);
+   if(r.cost!==undefined&&(!Number.isSafeInteger(r.cost)||r.cost<0))error('invalid-cost',id+':'+r.id);
+   if(r.minTrust!==undefined&&(!Number.isFinite(r.minTrust)||r.minTrust>5))warn('trust-unreachable',id+':'+r.id);
+  }
+ }
+ for(const [id,task] of Object.entries(c.analyses||{})){
+  if(!evidence.includes(id as Evidence)||!task||task.options.length<2||!Number.isInteger(task.correct)||task.correct<0||task.correct>=task.options.length)error('invalid-analysis',id);
+ }
+ for(const d of ['junior','expert'] as const){
+  for(const e of c.requirements[d])if(!sources.has(e))error('missing-objective-source',d+':'+e);
+  if(!c.arrestEvidence[d].some(e=>sources.has(e)))error('missing-arrest-source',d);
+  if(!Number.isSafeInteger(c.budgets[d])||c.budgets[d]<=0)error('invalid-budget',d);
+ }
+ for(const [id,n] of Object.entries(c.initialItems||{}))if(!Object.hasOwn(itemById,id)||itemById[id].permanent||!Number.isSafeInteger(n)||n<0)error('invalid-initial-item',id);
+ return issues;
+}

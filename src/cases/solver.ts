@@ -1,0 +1,43 @@
+import type {World} from '../world/model';
+import type {CaseDefinition,Difficulty,Evidence} from './model';
+import {createEngine,type State,type Action} from '../engine/game';
+import {inspectCase,type Issue} from './inspector';
+export type SolveResult={status:'solved'|'unsolvable'|'limit';visited:number;actions:Action[];turns:number|null};
+const evidence:Evidence[]=['photo','witness','treasure'];
+// Resource-independent search: only monotonic evidence actions, never gifts or trust gates.
+// A previously executed action remains safe because its evidence cannot be removed.
+export function solveCase(w:World,c:CaseDefinition,difficulty:Difficulty,seed=1,maxStates=20000):SolveResult{
+ const e=createEngine(w,c),initial=e.initial(difficulty,seed);
+ const start:State={...initial,bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
+ const key=(s:State)=>JSON.stringify([s.city,s.place,s.npc,s.photo,s.witness,s.treasure,s.arrested,[...s.verified].sort(),[...s.searched].sort(),Object.entries(s.asked).map(([id,ids])=>[id,[...ids].sort()])]);
+ type Node={state:State;parent:number;action:Action|null};
+ const queue:Node[]=[{state:start,parent:-1,action:null}],seen=new Set([key(start)]);
+ const result=(status:SolveResult['status'],visited:number,actions:Action[]=[],turns:number|null=null):SolveResult=>({status,visited,actions,turns});
+ for(let cursor=0;cursor<queue.length;cursor++){
+  const s=queue[cursor].state;
+  if(e.won(s)){const actions:Action[]=[];for(let i=cursor;queue[i].parent!==-1;i=queue[i].parent)actions.push(queue[i].action!);return result('solved',cursor+1,actions.reverse(),s.turn);}
+  if(cursor>=maxStates)return result('limit',cursor);
+  const actions:Action[]=[];
+  for(const city of w.cities)if(city.background&&city.id!==s.city)actions.push({type:'travel',city:city.id});
+  for(const p of w.places)if(p.city===s.city&&p.id!==s.place&&p.background)actions.push({type:'visit',place:p.id});
+  if(s.place){
+   const p=w.places.find(p=>p.id===s.place);
+   for(const npc of p?.residents||[])if(npc!==s.npc)actions.push({type:'selectNpc',npc});
+   for(const prop of w.props)if(prop.place===s.place&&c.searches[prop.id]&&!s.searched.includes(prop.id))actions.push({type:'search',id:prop.id});
+   for(const q of e.availableChoices(s))if(q.grants&&!q.gift&&q.minTrust===undefined)actions.push({type:'talk',id:q.id});
+   for(const ev of evidence){const task=c.analyses?.[ev];if(task&&s[ev]&&!s.verified.includes(ev))actions.push({type:'analyse',evidence:ev,option:task.correct});}
+   if(s.npc===c.culprit&&!s.arrested)for(const ev of c.arrestEvidence[difficulty])if(e.usable(s,ev))actions.push({type:'accuse',suspect:s.npc,justification:ev});
+  }
+  for(const action of actions){const next=e.reduce(s,action),k=key(next);if(seen.has(k))continue;if(seen.size>=maxStates)return result('limit',cursor+1);seen.add(k);queue.push({state:{...next,log:[],messages:initial.messages,clues:[],dossier:[],feedback:null},parent:cursor,action});}
+ }
+ return result('unsolvable',queue.length);
+}
+export type Validation={ok:boolean;issues:Issue[];solutions:Partial<Record<Difficulty,SolveResult>>};
+export function validateCase(w:World,c:CaseDefinition,seed=1,maxStates=20000):Validation{
+ const issues=inspectCase(w,c),solutions:Validation['solutions']={};
+ if(!issues.some(i=>i.severity==='error'))for(const d of ['junior','expert'] as const){
+  const r=solveCase(w,c,d,seed,maxStates);solutions[d]=r;
+  if(r.status!=='solved')issues.push({severity:'error',code:r.status==='limit'?'solver-limit':'no-recovery-path',detail:d});
+ }
+ return {ok:!issues.some(i=>i.severity==='error'),issues,solutions};
+}
