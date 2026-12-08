@@ -1,0 +1,14 @@
+export type Language='fr'|'en';
+export type Copy={fr:string;en:string};
+export const copy=(fr:string,en:string):Copy=>({fr,en});
+export type CityId=string;
+export type PlaceId=string;
+export type NpcId=string;
+export type ObjectId=string;
+export type Sauce='mayo'|'tomato';
+export type Point={x:number;y:number};
+export type Resident={id:NpcId;name:Copy;species:string;sprite:string;placement:{x:number;width:number};activity?:'hotdog'};
+export type Place={id:PlaceId;city:CityId;name:Copy;map:Point;background:string;residents:NpcId[]};
+export type City={id:CityId;name:Copy;region:string;map:Point;background?:string;travelCost:number;headquarters?:boolean};
+export type Prop={id:ObjectId;place:PlaceId;name:Copy;point:Point;inspection:Copy;collect?:{quantity:number;label:Copy;result:Copy}};
+export type World={cities:City[];places:Place[];residents:Resident[];props:Prop[]};

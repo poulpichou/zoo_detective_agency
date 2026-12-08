@@ -42,3 +42,5 @@ P1.7: family approved fullscreen interface. Minor polish: stronger POI outlines,
 P1.8: dialogue overlay spans full useful height; temporary occlusion of POIs allowed, no dedicated dialogue-safe zone in generated art. Permanent NPC overlap rule unchanged. Cumulative patch also includes P1.7 polish for installations still on P1.6.
 
 P1.9: compact dialogue and stronger POI borders; Snowflake optional leisure interactions (two hot dog sauces, eat from bag, collect three ordinary pickles once), zero turns and no investigation evidence. No new artwork. Future locations must include amusing nonessential exploration.
+
+P2.1: world and authored Golden Pickle case separated into typed catalogues; pure createEngine(world, caseDefinition) reducer, stable city/place/NPC/prop IDs, city-aware travel, selected NPC and independent histories, data-driven clue overrides, arrest, objectives, hints and budgets. UI consumes catalogue metadata; P1.9 CSS/assets unchanged. Seven tests cover original case behavior, alternative authored case and multiple cities/residents. Next P2.2: generic inventory and versioned local save. No new playable city or generated cases yet.
