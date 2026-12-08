@@ -28,3 +28,5 @@ P1.1 introduces a clickable Snowflake demo with three locations, dialogue histor
 P1.2: family approved concept board, five standalone assets integrated into pilot UI; world, arena and locker room still placeholders. Production cache includes WebP. Next: visual phone validation and remaining pilot scenes, then scripted case completion.
 
 Family approved all five P1.2 assets. Landscape is now preferred for the next trial; retain portrait compatibility. Asset category paths and target image dimensions documented in style.md.
+
+P1.3: six new illustrations integrated for landscape-first mobile trial: Snowflake city, hockey arena, hot dog stand, locker room, Boris polar bear and Pip penguin. Shared scene-asset registry, aligned city map hotspots and resizable dialogue overlays. Previous portrait assets retained. New batch pending family review and phone test. Next: scripted Golden Pickle case with search, evidence, arrest and victory; world map remains provisional.

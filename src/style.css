@@ -2,3 +2,16 @@
 .painted-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.city .painted-scene{object-fit:contain;background:#173438}.map-art-frame{position:absolute;inset:0;margin:auto;width:100%;height:100%;container-type:size}.map-art-frame:before{content:"";display:block}.city .map-art-frame{width:min(100%,calc((100dvh - 160px)*2/3));aspect-ratio:2/3;height:auto;max-height:100%}.building{font-size:13px;padding:.45rem;min-height:38px;background:#fff2d6e8}.detective-sprite{position:absolute;left:2%;bottom:8%;width:38%;height:48%;object-fit:contain;object-position:bottom;pointer-events:none;filter:drop-shadow(0 5px 4px #25352f50)}.sprite-character{position:absolute;right:3%;bottom:8%;width:49%;height:62%;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:appear .22s ease-out}.sprite-character img{max-width:100%;height:90%;object-fit:contain;filter:drop-shadow(0 5px 4px #25352f50)}.sprite-character small{background:#173438dd;border-radius:8px;padding:4px 8px;color:#fff5d8}.chat-avatar{width:32px;height:36px;object-fit:contain;vertical-align:middle;margin-right:5px}.treasure-icon{width:25px;height:20px;object-fit:contain;vertical-align:middle}.overlay:has(.dialogue) .detective-sprite,.overlay:has(.dialogue) .sprite-character{bottom:34%;height:45%}
 
 .city{container-type:size;background:#173438}.city .map-art-frame{width:min(100cqw,66.6667cqh);height:min(100cqh,150cqw);max-height:none}.place .painted-scene{object-fit:contain;background:#173438}@media(orientation:landscape){.game{max-width:none}.overlay .dialogue{left:45%;right:10px;max-height:95%}.overlay:has(.dialogue) .detective-sprite{left:0;bottom:4%;width:22%;height:66%}.overlay:has(.dialogue) .sprite-character{right:55%;bottom:4%;width:23%;height:75%}}
+
+/* Landscape-first art; the contained map and its hotspots share a 16:9 frame. */
+.city .map-art-frame{width:min(100cqw,177.7778cqh);height:min(100cqh,56.25cqw)}
+@media(orientation:landscape){
+ .hud,.crumb,.nav{padding:4px 8px}
+ .place .painted-scene{object-fit:cover}
+ .detective-sprite{left:5%;width:25%;height:67%;bottom:2%}
+ .sprite-character{right:15%;width:32%;height:82%;bottom:2%}
+ .overlay:has(.dialogue) .detective-sprite{left:1%;bottom:2%;height:60%;width:20%}
+ .overlay:has(.dialogue) .sprite-character{right:55%;bottom:2%;width:24%;height:76%}
+ .split .scene{min-width:0}
+ .split .panel{flex:0 0 43%;min-width:0}
+}

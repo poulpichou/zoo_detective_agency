@@ -9,3 +9,17 @@ Approved reference: public/assets/references/snowflake-style.webp (family approv
 | items/treasures/golden-pickle.webp | Transparent treasure | Isolated golden bumpy pickle, no cushion |
 | references/snowflake-style.webp | Canonical style board | Five panels, warm painted 2D storybook |
 All five individual assets approved. Original city and location images 1024x1536; landscape variants to be generated after orientation trial. No world map, arena or locker room art yet.
+
+## P1.3 landscape batch — pending family review
+Reference: approved Snowflake style board and P1.2 city, stand and mammoth. Original PNGs retained unchanged. Runtime images:
+
+| Path | Dimensions | Role |
+|---|---|---|
+| characters/residents/boris.webp | 1120 × 1400 | Transparent resident sprite |
+| characters/residents/pip.webp | 1120 × 1400 | Transparent resident sprite |
+| cities/snowflake-landscape.webp | 1672 × 941 | Landscape illustration |
+| locations/snowflake/hockey-arena.webp | 1672 × 941 | Landscape illustration |
+| locations/snowflake/hot-dog-stand-landscape.webp | 1672 × 941 | Landscape illustration |
+| locations/snowflake/locker-room.webp | 1672 × 941 | Landscape illustration |
+
+City map hotspots: rink (50%,59%), hot dog stand (18%,66%), locker room (84%,66%). Old approved portrait backgrounds retained as reference. New images are installed for trial, not yet family-approved. World still placeholder.
