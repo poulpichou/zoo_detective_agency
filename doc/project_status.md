@@ -30,3 +30,5 @@ P1.2: family approved concept board, five standalone assets integrated into pilo
 Family approved all five P1.2 assets. Landscape is now preferred for the next trial; retain portrait compatibility. Asset category paths and target image dimensions documented in style.md.
 
 P1.3: six new illustrations integrated for landscape-first mobile trial: Snowflake city, hockey arena, hot dog stand, locker room, Boris polar bear and Pip penguin. Shared scene-asset registry, aligned city map hotspots and resizable dialogue overlays. Previous portrait assets retained. New batch pending family review and phone test. Next: scripted Golden Pickle case with search, evidence, arrest and victory; world map remains provisional.
+
+P1.4: family selected the former hockey-arena panorama as the official Snowflake city map and rejected the first landscape city image because of river geometry. The hilltop landmark is the school. Existing kiosk and locker room remain. New rink background uses an immersive eye-level perspective. Keep old images as archived variants, not active city art.

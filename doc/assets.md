@@ -23,3 +23,10 @@ Reference: approved Snowflake style board and P1.2 city, stand and mammoth. Orig
 | locations/snowflake/locker-room.webp | 1672 × 941 | Landscape illustration |
 
 City map hotspots: rink (50%,59%), hot dog stand (18%,66%), locker room (84%,66%). Old approved portrait backgrounds retained as reference. New images are installed for trial, not yet family-approved. World still placeholder.
+
+## P1.4 — canonical Snowflake map
+- cities/snowflake-official.webp: approved city panorama, copied byte-for-byte from locations/snowflake/hockey-arena.webp; 1672 × 941. Hilltop school, rink, village, kiosk and locker room.
+- cities/snowflake-landscape.webp: rejected city proposal (river geometry), retained but not referenced by UI.
+- locations/snowflake/hockey-arena.webp: former arena panorama, superseded by the official map copy.
+- locations/snowflake/hockey-arena-close.webp: new eye-level rink scene, pending family review.
+- Kiosk and locker room unchanged. City hotspots: rink (50%,63%), kiosk (12%,67%), locker room (88%,67%).
