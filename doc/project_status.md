@@ -24,3 +24,7 @@ Snowpeak: one imposing mountaintop academy, the only building on the mountain, w
 Latest UI refinement: simultaneous illustrated scene and dynamic conversation with detective/NPC portraits, scrolling speech bubbles and contextual response choices. Exactly world/city/location hierarchy, clear parent and world shortcuts. Regions establish geographic and cultural coherence but are not screens. Characters appear visibly and conversations unfold on screen; family approved this immersive direction. Test adaptive split on mobile before mass artwork.
 
 P1.1 introduces a clickable Snowflake demo with three locations, dialogue history, gift inventory and notebook, FR/EN toggle and overlay/split layout toggle. No complete case, arrest, generator, persistence or approved art yet. Run npm ci, npm run dev; npm test and npm run build for checks. Next P1.2: approve original graphic references.
+
+P1.2: family approved concept board, five standalone assets integrated into pilot UI; world, arena and locker room still placeholders. Production cache includes WebP. Next: visual phone validation and remaining pilot scenes, then scripted case completion.
+
+Family approved all five P1.2 assets. Landscape is now preferred for the next trial; retain portrait compatibility. Asset category paths and target image dimensions documented in style.md.

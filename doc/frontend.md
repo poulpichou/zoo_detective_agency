@@ -28,3 +28,6 @@ Family-approved immersion: characters visibly appear in the scene and/or interac
 
 ## P1.1 approved implementation direction
 Default to full-bleed illustration with character sprites, dialogue and choices overlaid; split layout remains a developer-test alternative, not the default. Use composable Scene, CharacterLayer, DialoguePanel, choices, navigation and auxiliary panels, with centralized styling and layout. Never couple layout to engine state. P1.1 provides preliminary SVG/emoji placeholders, not approved artwork.
+
+## Orientation trial
+Family prefers landscape; use it as the next prototype baseline, while preserving adaptable portrait layouts. Landscape dialogue overlays may occupy the right side only when open; the scene and sprites remain visible. Do not stretch portrait art or bind engine state to orientation. Test on actual phones before locking. See style.md for asset dimensions.
