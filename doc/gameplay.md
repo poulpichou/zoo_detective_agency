@@ -86,3 +86,6 @@ G1–G10 gameplay decisions approved. Remaining implementation/tuning questions 
 
 ## Final world integration (W6–W10)
 Use ordinary item catalogue and required treasures from items.md, city/transport and culture definitions from world.md. The Giant Pickle monument is not the Golden Pickle stolen treasure. Food, festivals, hockey and unusual city landmarks are usable as clue properties, gifts and case settings; never introduce new mechanics or penalties merely because an object is magical. The five-city prototype uses the same no-loss rules and deterministic engine as the full world.
+
+## P1.6 clarification — help and turns
+The physical ZDA headquarters belongs on the world map, not a global action or remote communication device. Free progressive hints remain available from the detective's personal belongings screen and are framed as the detective's own reasoning. No score penalty. The visible HUD counts elapsed turns only, without the initial target or pressure; reference budgets remain internal to medal calculation.
