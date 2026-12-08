@@ -30,3 +30,5 @@ City map hotspots: rink (50%,59%), hot dog stand (18%,66%), locker room (84%,66%
 - locations/snowflake/hockey-arena.webp: former arena panorama, superseded by the official map copy.
 - locations/snowflake/hockey-arena-close.webp: new eye-level rink scene, pending family review.
 - Kiosk and locker room unchanged. City hotspots: rink (50%,63%), kiosk (12%,67%), locker room (88%,67%).
+
+P1.5: Boris renamed Timus (polar bear hockey player). Existing sprite filename boris.webp is retained as a stable legacy asset path; displayed name is Timus in both languages.

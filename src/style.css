@@ -15,3 +15,7 @@
  .split .scene{min-width:0}
  .split .panel{flex:0 0 43%;min-width:0}
 }
+
+.object-strip{position:absolute;top:4px;left:4px;right:4px;display:flex;gap:5px;flex-wrap:wrap;z-index:2}.object-strip button{background:#f6e7bceF;color:#29423b;font-size:13px;padding:4px 8px}.victory img{max-height:110px;object-fit:contain}.victory h2{margin:0}.overlay .auxiliary{z-index:3;overflow:auto}.nav{flex-wrap:wrap}.nav button{min-width:45px}
+@media(orientation:landscape){.overlay .auxiliary{left:45%;max-height:95%}}
+.place{container-type:size}.location-art-frame{position:absolute;inset:0;margin:auto;width:min(100cqw,177.7778cqh);height:min(100cqh,56.25cqw)}.location-art-frame .painted-scene{object-fit:contain}.object-hotspot{position:absolute;transform:translate(-50%,-50%);z-index:4;min-width:44px;min-height:44px;padding:4px;background:#f6e7bce8;color:#29423b;border:2px solid #a17b3c;border-radius:50%}.overlay:has(.panel) .object-hotspot{visibility:hidden}
