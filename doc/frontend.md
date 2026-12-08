@@ -44,3 +44,5 @@ Keep the approved P1.6 layout. Slightly stronger near-black outline around the s
 
 ## P1.8 dialogue height and temporary occlusion
 Dialogue may occupy the entire useful screen height below the compact HUD, with scrollable messages and choices. It remains an overlay; closing it exposes the unchanged scene. Interactive props and markers may lie behind the temporary dialogue overlay. No permanent dialogue exclusion zone is needed in scene composition; only permanent NPC silhouettes must not conceal interactive objects or their touch targets.
+
+P1.9: slightly thicker near-black POI outlines; compact chat padding, message line height and small avatars, two-column choice cells in landscape, scroll history and choices independently. Keep full-height dialogue overlay and static scene. Optional activities use ordinary contextual choice cells and feedback; inventory shows quantities and consumption actions.

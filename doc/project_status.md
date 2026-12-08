@@ -40,3 +40,5 @@ P1.6: family UI revision: full-bleed scenes, discreet dot markers, single compac
 P1.7: family approved fullscreen interface. Minor polish: stronger POI outlines, vintage SVG backpack and world map icons, actual city name in breadcrumb. Snowflake NPCs now positioned per location within the same art frame as hotspots, away from existing object anchors. No gameplay or artwork changes.
 
 P1.8: dialogue overlay spans full useful height; temporary occlusion of POIs allowed, no dedicated dialogue-safe zone in generated art. Permanent NPC overlap rule unchanged. Cumulative patch also includes P1.7 polish for installations still on P1.6.
+
+P1.9: compact dialogue and stronger POI borders; Snowflake optional leisure interactions (two hot dog sauces, eat from bag, collect three ordinary pickles once), zero turns and no investigation evidence. No new artwork. Future locations must include amusing nonessential exploration.

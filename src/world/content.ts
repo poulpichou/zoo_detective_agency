@@ -9,7 +9,7 @@ export const objects=[
  {id:'puck',place:'arena',x:29,y:85,name:copy('Palet','Puck'),result:copy('Un palet ordinaire. Rien de suspect.','An ordinary puck. Nothing suspicious.')},
  {id:'bench',place:'arena',x:16,y:76,name:copy('Banc','Bench'),result:copy('Une photo tombée sous le banc montre Pip avec le Golden Pickle.','A photograph under the bench shows Pip holding the Golden Pickle.')},
  {id:'counter',place:'stand',x:28,y:49,name:copy('Comptoir','Counter'),result:copy('Une délicieuse odeur de hot dogs.','A delicious smell of hot dogs.')},
- {id:'barrels',place:'stand',x:23,y:64,name:copy('Tonneaux','Barrels'),result:copy('Des réserves de cornichons ordinaires.','A supply of ordinary pickles.')},
+ {id:'barrels',place:'stand',x:23,y:64,name:copy('Tonneaux','Barrels'),result:copy('Des cornichons ordinaires ! Morris te laisse en prendre trois.','Ordinary pickles! Morris lets you take three.')},
  {id:'scarf',place:'locker',x:12,y:72,name:copy('Écharpe','Scarf'),result:copy('Une écharpe de hockey, aux couleurs de Snowflake.','A hockey scarf in Snowflake colours.')},
  {id:'bag',place:'locker',x:87,y:86,name:copy('Sac','Bag'),result:copy('Le Golden Pickle ! Il était caché dans ce sac.','The Golden Pickle! It was hidden in this bag.')}
 ] as const;

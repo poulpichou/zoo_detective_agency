@@ -89,3 +89,6 @@ Use ordinary item catalogue and required treasures from items.md, city/transport
 
 ## P1.6 clarification — help and turns
 The physical ZDA headquarters belongs on the world map, not a global action or remote communication device. Free progressive hints remain available from the detective's personal belongings screen and are framed as the detective's own reasoning. No score penalty. The visible HUD counts elapsed turns only, without the initial target or pressure; reference budgets remain internal to medal calculation.
+
+## P1.9 playful optional activities
+Every city should offer amusing ordinary interactions unrelated to the mystery: food orders with choices, collectibles, local hobbies and small surprises. They enrich exploration without being mandatory or granting false investigative evidence. No currency: food may be offered or exchanged. In Snowflake Morris offers hot dogs with mayonnaise or tomato sauce; they go into the bag and can be eaten. Ordinary pickle barrels can be searched and three pickles collected once. These leisure actions and non-evidence searches cost zero turns so children are not penalized for exploration. Ordinary items remain giftable where appropriate; evidence stays separate.

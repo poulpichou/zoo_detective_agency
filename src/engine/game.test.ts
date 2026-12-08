@@ -30,3 +30,22 @@ test('hint is pure and gold/silver boundaries',()=>{
  const s=initial();expect(hint(s).en).toContain('Snowflake');expect(s.turn).toBe(0);
  expect(medal({...s,turn:25})).toBe('gold');expect(medal({...s,turn:50})).toBe('silver');expect(medal({...s,turn:51})).toBe('bronze');
 });
+
+test('optional food activities are free, collect once, and never provide evidence',()=>{
+ let s=reduce(initial(),{type:'travel'});
+ s=reduce(s,{type:'visit',place:'arena'});
+ expect(reduce(s,{type:'snack',sauce:'mayo'})).toBe(s);
+ s=reduce(s,{type:'visit',place:'stand'});
+ const turn=s.turn;
+ expect(reduce(s,{type:'collectPickles'})).toBe(s);
+ s=reduce(s,{type:'search',id:'barrels'});
+ s=reduce(s,{type:'collectPickles'});
+ expect(s.inventory).toBe(5);
+ expect(reduce(s,{type:'collectPickles'})).toBe(s);
+ s=reduce(s,{type:'snack',sauce:'mayo'});
+ s=reduce(s,{type:'snack',sauce:'tomato'});
+ expect(s.hotdogs).toEqual({mayo:1,tomato:1});
+ s=reduce(s,{type:'eat',sauce:'mayo'});
+ expect(s.hotdogs).toEqual({mayo:0,tomato:1});
+ expect(s.turn).toBe(turn);expect(s.clues).toHaveLength(0);expect(s.photo||s.witness||s.treasure).toBe(false);
+});
