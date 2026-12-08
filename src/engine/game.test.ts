@@ -77,3 +77,36 @@ test('generic city and resident membership validate local actions',()=>{
  s=e.reduce(s,{type:'talk',id:'seen'});
  expect(s.messages.timus).toHaveLength(2);expect(s.messages.morris).toHaveLength(0);
 });
+
+import {availableChoices,context} from './game';
+import {validateReply,speechLine} from '../dialogue/contracts';
+test('generic topics, hidden trust and optional advice',()=>{
+ let s=reduce(initial(),{type:'travel'});
+ s=reduce(s,{type:'visit',place:'arena'});
+ expect(availableChoices(s).some(q=>q.id==='trust-tip')).toBe(false);
+ const turn=s.turn;
+ s=reduce(s,{type:'talk',id:'generic:job'});
+ expect(s.turn).toBe(turn);expect(s.messages.timus.at(-1)?.text.en).toContain('hockey');
+ s=reduce(s,{type:'gift',item:'pickle'});
+ expect(s.trust.timus).toBe(3);expect(s.bag.pickle).toBe(1);
+ expect(availableChoices(s).some(q=>q.id==='trust-tip')).toBe(true);
+ s=reduce(s,{type:'talk',id:'trust-tip'});
+ expect(s.clues).toHaveLength(1);expect(s.photo).toBe(false);
+ s=reduce(s,{type:'gift',item:'pickle'});expect(s.trust.timus).toBe(5);
+ expect(reduce(s,{type:'gift',item:'pickle'})).toBe(s);
+ const ctx=context(s,'en')!;
+ expect(ctx.npc.id).toBe('timus');expect(ctx).not.toHaveProperty('culprit');expect(ctx).not.toHaveProperty('trust');
+ expect(validateReply({choiceId:'seen'},ctx)).toBe('seen');expect(validateReply({choiceId:'invented-evidence'},ctx)).toBeNull();
+ expect(speechLine(s.messages.timus[0],'timus:0','en','timus').speakerId).toBe('detective');
+});
+test('trade consumes offered item once, service reuses tool, disliked gift lowers trust',()=>{
+ let s=reduce(initial(),{type:'travel'});
+ s=reduce(s,{type:'visit',place:'stand'});
+ const honey=s.bag.honey||0;
+ s=reduce(s,{type:'trade'});
+ expect(s.bag.pickle).toBe(1);expect(s.bag.honey).toBe(honey+1);expect(reduce(s,{type:'trade'})).toBe(s);
+ s=reduce(s,{type:'visit',place:'arena'});
+ s={...s,bag:{...s.bag,cloth:1,eucalyptus:1}};
+ s=reduce(s,{type:'service'});expect(s.bag.cloth).toBe(1);expect(s.trust.timus).toBe(3);expect(reduce(s,{type:'service'})).toBe(s);
+ s=reduce(s,{type:'gift',item:'eucalyptus'});expect(s.trust.timus).toBe(2);
+});

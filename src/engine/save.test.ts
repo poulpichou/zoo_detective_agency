@@ -38,3 +38,11 @@ test('missing, corrupt, incompatible and unavailable storage handled safely',()=
  expect(readSave(failing).error).toBe(true);
  expect(writeSave(failing,{} as Snapshot)).toBe(false);
 });
+
+test('P2.2 v1 save migrates without losing bag, evidence or history',()=>{
+ let s=reduce(initial(),{type:'travel'});s=reduce(s,{type:'visit',place:'stand'});s=reduce(s,{type:'talk',id:'gift'});
+ const {trust,socialDone,...legacy}=s;
+ const storage=store();storage.setItem(SAVE_KEY,JSON.stringify({version:1,snapshot:{state:legacy,started:true,view:'place',lang:'fr',panel:'talk',destination:'snowflake',searchedObject:null,showHint:false}}));
+ const restored=readSave(storage);expect(restored.error).toBe(false);expect(restored.snapshot?.state.bag).toEqual(s.bag);expect(restored.snapshot?.state.messages).toEqual(s.messages);expect(restored.snapshot?.state.trust.morris).toBe(3);
+ expect(writeSave(storage,restored.snapshot!)).toBe(true);expect(JSON.parse(storage.getItem(SAVE_KEY)!).version).toBe(2);
+});
