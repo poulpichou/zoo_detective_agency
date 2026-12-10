@@ -1,0 +1,27 @@
+// Coordinates in percent of the original approved panorama; padding transform below.
+export const atlasCities=[
+ ['snowflake','Snowflake','Frostlands',39,17],['penguin-port','Penguin Port','Frostlands',9,13],['iceberg-bay','Iceberg Bay','Frostlands',28,12],
+ ['snowpeak','Snowpeak','Silver Peaks',47,8],['pine-valley','Pine Valley','Silver Peaks',56,14],['marmot-hill','Marmot Hill','Silver Peaks',32,22],
+ ['iron-mine','Iron Mine','Iron Hollow',13,17],['toyforge','Toyforge','Iron Hollow',19,10],['kangaroo-springs','Kangaroo Springs','Iron Hollow',23,20],
+ ['pumpkin-hollow','Pumpkin Hollow','The Deadlands',87,13],
+ ['oasis-town','Oasis Town','Sandy Dunes',90,33],['date-palm','Date Palm','Sandy Dunes',83,27],['sandstone','Sandstone','Sandy Dunes',96,26],
+ ['baobab-town','Baobab Town','Golden Savanna',66,31],['lions-rock',"Lion's Rock",'Golden Savanna',79,36],['sun-plains','Sun Plains','Golden Savanna',65,42],
+ ['mangoville','Mangoville','Mango Jungle',80,47],['banana-falls','Banana Falls','Mango Jungle',75,55],['canopy-city','Canopy City','Mango Jungle',93,45],['panda-village','Panda Village','Mango Jungle',87,62],['koala-creek','Koala Creek','Mango Jungle',65,58],
+ ['freiroom','freiroom','Berry Meadows',43,38],['carrot-town','Carrot Town','Berry Meadows',35,29],['honey-hollow','Honey Hollow','Berry Meadows',50,47],['outnet-ville','Outnet-ville','Berry Meadows',52,31],['woodwork','Woodwork','Berry Meadows',35,51],
+ ['zootown','Zootown','Grand Central',17,36],
+ ['coconut-bay','Coconut Bay','Coconut Islands',40,79],['turtle-island','Turtle Island','Coconut Islands',14,82],['coral-cove','Coral Cove','Coconut Islands',80,84]
+].map(([id,name,region,x,y])=>({id:id as string,name:name as string,region:region as string,x:(100+(x as number)*16.72)/1872*100,y:(56+(y as number)*9.41)/1053*100}));
+export const atlasImage='/assets/maps/world.webp';
+// Planning graph only, not yet used by the case engine. All journeys are direct or transfer routes.
+export const regionLinks=[
+ ['Frostlands','Silver Peaks'],['Frostlands','Iron Hollow'],['Silver Peaks','Iron Hollow'],['Silver Peaks','Berry Meadows'],['Silver Peaks','The Deadlands'],['Iron Hollow','Berry Meadows'],['Berry Meadows','Grand Central'],['Berry Meadows','Golden Savanna'],['Berry Meadows','Mango Jungle'],['Grand Central','Coconut Islands'],['Golden Savanna','Sandy Dunes'],['Golden Savanna','Mango Jungle'],['Sandy Dunes','The Deadlands'],['Mango Jungle','Coconut Islands']
+] as const;
+export function plannedTravelCost(from:string,to:string):number|null {
+ const a=atlasCities.find(c=>c.id===from),b=atlasCities.find(c=>c.id===to);
+ if(!a||!b)return null;
+ if(a.id===b.id)return 0;
+ if(a.region===b.region)return 1;
+ const seen=new Set([a.region]),queue:[string,number][]=[[a.region,0]];
+ while(queue.length){const [region,d]=queue.shift()!;for(const [x,y] of regionLinks){const next=x===region?y:y===region?x:null;if(!next||seen.has(next))continue;if(next===b.region)return Math.min(3,d+1);seen.add(next);queue.push([next,d+1]);}}
+ return null;
+}

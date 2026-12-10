@@ -50,3 +50,7 @@ P1.9: slightly thicker near-black POI outlines; compact chat padding, message li
 
 ## World map revision — 2026-12-10
 The world map should use its own responsive image frame: keep the entire meaningful image visible, use a small safe inset and device safe-area insets, fill remaining space with decorative background as needed; never crop a city marker. Scale normalized anchors with the same image rectangle, not viewport percentages. Prefer landscape, with containment or pan/zoom fallback on very wide or portrait screens. World map activation and exact coordinates are a separate implementation step; no district navigation.
+
+
+## P2.7 — World map integration
+See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.

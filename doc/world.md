@@ -166,3 +166,7 @@ Exactly three exploration levels: world, city, location. The 11 regions group ci
 
 ## World map revision — 2026-12-10
 See [World map — family revision](world-map.md) for the authoritative 2026-12-10 geography and proposed 30-city allocation. Its decisions supersede earlier W1/W2 region counts, assignments, central-city positioning and conflicting catalogue geography; legacy tables are retained as historical content, not active geography.
+
+
+## P2.7 — World map integration
+See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.

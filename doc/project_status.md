@@ -58,3 +58,7 @@ P2.6: automatic structural inspector and bounded resource-independent BFS solver
 
 ## World map revision — 2026-12-10
 Family approved the panoramic world map and revised geography on 2026-12-10. Added initial map WebP and documented regional consolidation, Halloween Deadlands, city themes and responsive safe framing. No engine changes or new playable city. Next: reconcile city coordinates and routes, wire map into existing modular Scene, then expand pilot city content and multi-city pursuit.
+
+
+## P2.7 — World map integration
+See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.

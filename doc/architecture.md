@@ -45,3 +45,7 @@ Save schema v2 adds trust/socialDone; v1 migrates in memory and preserves previo
 
 ## P2.6 — Case Inspector / Case Solver
 `cases/inspector.ts` checks IDs, playable references, evidence sources, dialogue prerequisites, gift IDs, analysis options and budgets. `cases/solver.ts` performs bounded breadth-first search using the actual reducer, retaining only state relevant to monotonic evidence, position, asked/searched sources, verification and arrest. It starts with an empty bag and minimum trust and excludes gift/trust-gated actions, providing a conservative resource-independent recovery path. A 20,000-state bound rejects inconclusive cases, never silently accepts them. The UI validates both difficulties before every new start; it exposes no solution spoilers. Developer CLI: `npm run case:inspect -- ZDA1-1234ABCD` (or `golden-pickle-01`); JSON contains secret solution, issues, evidence sources, both action paths and turn counts. Exit code 1 for invalid/unknown case. The solver does not optimize turn cost, verify prose truth semantically, or explore future temporal movement/consumable-recovery chains. Extend state key and allowed actions when those systems arrive.
+
+
+## P2.7 — World map integration
+See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.
