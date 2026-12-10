@@ -27,3 +27,7 @@ Compose future maps and locations with 10–15% expendable margins on all four s
 P1.7: reserve non-overlapping foreground zones for NPC silhouettes and interactive props when composing location art. Account for the whole sprite footprint and full touch targets, not just marker centers. Keep prop visuals under their own markers and don't move characters when dialogue opens. Vintage leather and parchment navigation icons, rather than modern emoji, are preferred.
 
 P1.8 clarification: do not reserve a permanent empty zone for dialogue. A temporary dialogue overlay may cover any background object because closing it restores access. Only permanent NPC/prop overlap remains prohibited.
+
+
+## World map revision — 2026-12-10
+Family selected the panoramic world map with visible sky, not the later overhead experiment. Maintain warm painted 2D art, organic unequal terrain, natural climate transitions and restrained steampunk. Future illustrations keep important landmarks inside the central 70–80% where practical. The initial world asset retains the entire original composition and adds a small peripheral extension; do not rely on cover cropping alone for wide screens. See world-map.md.

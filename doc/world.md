@@ -162,3 +162,7 @@ Snowpeak is the proposed assignment for a mountaintop school town. One imposing 
 Snowflake must feature a hot dog vendor at a dedicated stand and a dedicated players’ locker room alongside the frozen-lake hockey arena. Each is independently selectable, with its own scene and possible characters/items/clues. The vendor can be a resident; players and equipment may vary by case. Preserve the existing ice hockey tournament and permanently frozen lake.
 ## Geographic hierarchy
 Exactly three exploration levels: world, city, location. The 11 regions group cities like countries and establish shared landscapes, culture, architecture and geographic clues; they are shown on the world map, never a separate navigation level. Every location is directly selectable from its city map. No districts or intermediate screens.
+
+
+## World map revision — 2026-12-10
+See [World map — family revision](world-map.md) for the authoritative 2026-12-10 geography and proposed 30-city allocation. Its decisions supersede earlier W1/W2 region counts, assignments, central-city positioning and conflicting catalogue geography; legacy tables are retained as historical content, not active geography.

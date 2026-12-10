@@ -46,3 +46,7 @@ Keep the approved P1.6 layout. Slightly stronger near-black outline around the s
 Dialogue may occupy the entire useful screen height below the compact HUD, with scrollable messages and choices. It remains an overlay; closing it exposes the unchanged scene. Interactive props and markers may lie behind the temporary dialogue overlay. No permanent dialogue exclusion zone is needed in scene composition; only permanent NPC silhouettes must not conceal interactive objects or their touch targets.
 
 P1.9: slightly thicker near-black POI outlines; compact chat padding, message line height and small avatars, two-column choice cells in landscape, scroll history and choices independently. Keep full-height dialogue overlay and static scene. Optional activities use ordinary contextual choice cells and feedback; inventory shows quantities and consumption actions.
+
+
+## World map revision — 2026-12-10
+The world map should use its own responsive image frame: keep the entire meaningful image visible, use a small safe inset and device safe-area insets, fill remaining space with decorative background as needed; never crop a city marker. Scale normalized anchors with the same image rectangle, not viewport percentages. Prefer landscape, with containment or pan/zoom fallback on very wide or portrait screens. World map activation and exact coordinates are a separate implementation step; no district navigation.

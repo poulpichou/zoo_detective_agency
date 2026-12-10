@@ -54,3 +54,7 @@ P2.4: structured case file, source and discovery turn, manual clue classificatio
 P2.5: original scripted case plus seeded surprise cases, five treasure names, variable culprit/witness/other, two distinct search anchors, motive, consistent clues and denial, photo analysis, exact hints, visible shareable ZDA1 code and save reconstruction. 100 seeds solved in both modes in tests. Pilot geography remains Snowflake; no multi-city pursuit or new art yet. Next P2.6 general case inspector/solver and automatic preflight checks before gameplay, then world expansion and moving culprit.
 
 P2.6: automatic structural inspector and bounded resource-independent BFS solver on actual reducer, validate Junior and Expert before new play, developer CLI with explicit secret solution and action paths, tests for 101 cases in both levels plus missing/invalid evidence, cycles, trust/gift blockers and state limit. 22 tests and production build pass. Next P2.7: extend the pilot world, generate approved art and structured characters/places, and introduce multi-city culprit itineraries with a time-aware solver. No new visuals or mobile-device test in P2.6.
+
+
+## World map revision — 2026-12-10
+Family approved the panoramic world map and revised geography on 2026-12-10. Added initial map WebP and documented regional consolidation, Halloween Deadlands, city themes and responsive safe framing. No engine changes or new playable city. Next: reconcile city coordinates and routes, wire map into existing modular Scene, then expand pilot city content and multi-city pursuit.
