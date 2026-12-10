@@ -170,3 +170,7 @@ See [World map — family revision](world-map.md) for the authoritative 2026-12-
 
 ## P2.7 — World map integration
 See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.
+
+
+## Family catalogue revision 2 — 2026-12-10
+The authoritative current working catalogue is [world-map.md](world-map.md): 28 destinations in 9 regions; supersedes earlier geography and city tables. See the family notes there; Dino Valley, Sneaker City and Music Town are included; Giant Village rejected, Bubble Springs deferred.

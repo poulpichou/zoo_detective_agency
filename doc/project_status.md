@@ -62,3 +62,7 @@ Family approved the panoramic world map and revised geography on 2026-12-10. Add
 
 ## P2.7 — World map integration
 See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.
+
+
+## Family catalogue revision 2 — 2026-12-10
+Family revised the world catalogue to 28 destinations in 9 regions. The approved map artwork stays unchanged. P2.7 runtime atlas still uses the previous catalogue; update its data, coordinates and routes in a separate patch before further city production. Dino Valley entrance features a Dino Transformer, Music Town holds a Flying Harmonica contest, and Sneaker City specializes in high-top sneakers without racing.

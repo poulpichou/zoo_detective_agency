@@ -1,26 +1,37 @@
-# World map — family revision, 2026-12-10
+# World map — family revision, 2026-12-10, catalogue revision 2
 ## Approved geography and art
-This decision supersedes the earlier 11-region geography, old regional assignments and cartographic camera proposal in world.md. The family selected the panoramic map with visible sky, Zootown on the western coast, and Halloween badlands in the northeast; the later more overhead test was rejected. Keep the irregular asymmetric landmass and unequal region sizes. Zootown remains the capital and HQ, but is geographically attached to the fertile western plains, not centered on the map. Remove the large central prairie lake; use small winding waterways, farms and settlements. Desert transitions through dry scrubland and golden savanna toward the tropical jungle, never abruptly into dense jungle. The Deadlands extend north of the desert: compact, rocky, dry, mysterious Halloween terrain with lightly post-apocalyptic abandoned inventions, spooky but playful and suitable for age 7–10.
-## Working regional catalogue (30-city target)
-The following is a proposed allocation, not finalized coordinates or a mandate to rename existing IDs. Preserve family-approved names and themes. Ten administrative regions, with Grand Central adjoining Berry Meadows; Oakwood removed, Bamboo Valley and Eucalyptus Coast consolidated into surrounding biomes; Iron Hollow is the new industrial region. No region screen.
-| Group | Region | Working cities |
-|---|---|---|
-| Hot lands | Golden Savanna | Baobab Town, Lion's Rock, Sun Plains |
-| Hot lands | Sandy Dunes | Oasis Town, Date Palm, Sandstone |
-| Arid badlands | The Deadlands | Pumpkin Hollow (proposed name) |
-| Mountain/cold | Silver Peaks | Snowpeak, Pine Valley, Marmot Hill |
-| Mountain/cold | Iron Hollow | Iron Mine, Toyforge, Kangaroo Springs (first two names proposed) |
-| Mountain/cold | Frostlands | Penguin Port, Snowflake, Iceberg Bay |
-| Coasts/islands | Coconut Islands | Coconut Bay, Turtle Island, Coral Cove |
-| Forest/jungle | Mango Jungle | Mangoville, Banana Falls, Canopy City, Panda Village, Koala Creek |
-| Forest/plains | Berry Meadows | freiroom, Carrot Town, Honey Hollow, Outnet-ville, Woodwork |
-| Metropolis | Grand Central | Zootown |
-## Required themes and locations
-- Iron Hollow: compact industrial region with mine, bats and a dragon; toy workshop making dinosaur-transformer, Knight Bears and Spy Turtle figurines. Family photos may guide original designs; no third-party asset copying. Whimsical engineering and robot workshop, restrained steampunk.
-- Mango Jungle: spiritual settlement with fictional eccentric order and large moss-covered Knight Bear statues in the vegetation; candidate Banana Falls, with forest temples and archaeology. Panda Village retains sushi, crunchy sushi and ramen; Canopy City remains floating above an energy source. Koala Creek retains woodland and tree library.
-- Berry Meadows: Woodwork is a lumberjack and woodcarving village, with totems, wooden llamas, chests, crates, workshop and nearby forest stream. Outnet-ville has giant pickle monument, donkeys and red pandas. freiroom food court retains momos, sushi, pizza, fries, ice cream, crepes and ramen; Carrot Town comic artists; Honey Hollow honey.
-- Zootown: New York-inspired dense fantasy port with HQ, large high-top sneaker shop, toy shop and central park populated by squirrels and raccoons.
-- The Deadlands: proposed Pumpkin Hollow, permanent Halloween atmosphere for Basile; crooked houses, pumpkins, abandoned laboratory, old invention scrapyard, manor, funny cemetery, costume/candy shop. Bats, crows, black cats as candidate residents, not fixed or inherently suspicious.
-- Preserve Sun Plains fast animals and comfortable high-top sneakers; prestigious Paris-inspired Lion's Rock; Scottish castles at Pine Valley; single imposing mountain academy and shared polo at Snowpeak; Snowflake permanent frozen lake, hockey stadium, hot-dog stand and locker room, Timus the polar bear. Coconut Bay beach food, sandcastles and swimming; Turtle Island pirates; Coral Cove underwater bubble city.
+This decision supersedes the earlier 11-region geography, old regional assignments and cartographic camera proposal in world.md. The family selected the panoramic map with visible sky, Zootown on the western coast, and Halloween badlands in the northeast; the later more overhead test was rejected. Keep the irregular asymmetric landmass and unequal region sizes. Zootown remains the capital and HQ, but is geographically attached to the fertile western plains (The Valley), not centered on the map. Remove the large central prairie lake; use small winding waterways, farms and settlements. Desert transitions through dry scrubland and golden savanna toward the tropical jungle, never abruptly into dense jungle. The Deadlands extend north of the desert: compact, rocky, dry, mysterious Halloween terrain with lightly post-apocalyptic abandoned inventions, spooky but playful and suitable for age 7–10.
+## Current working catalogue (28 destinations, 9 regions)
+This catalogue supersedes prior 30-city and 10/11-region proposals. Family-approved themes take precedence; names and remaining details are working decisions. Golden Savanna and Sandy Dunes merge into Golden Dunes; Berry Meadows becomes The Valley. Koala Creek merges into Panda Village. Baobab Town, Sun Plains, Date Palm, Sandstone and Carrot Town are retired. Zootown is two independently selectable destinations, not a new district screen. Giant Village rejected; Bubble Springs deferred, not in the active catalogue.
+| Region | City | Locations | Identity / notes |
+|---|---|---|---|
+| Golden Dunes | Oasis Town | Great Oasis; Covered Bazaar; Juice Bar; Caravan Inn; Flying Carpet Workshop | Desert and savanna merged; eccentric merchants and cooling inventions. |
+| Golden Dunes | Dino Valley | Dino Transformer Gate; Dinosaur Nature Park; Fossil Dig; Fossil Museum; Dinosaur Restaurant; Professor Diplodocus Laboratory | Giant Dino Transformer at the entrance. Original design guided by family photos. |
+| The Deadlands | Pumpkin Hollow | Haunted Manor; Abandoned Laboratory; Funny Cemetery; Invention Scrapyard; Costume and Candy Shop; Pumpkin Square | Permanent child-friendly Halloween. |
+| Silver Peaks | Snowpeak | Academy Great Hall; Classroom; School Library; Dining Hall; Observatory; Mountain Cave | One imposing summit building; shared polo uniform. |
+| Silver Peaks | Pine Valley | Highland Castle; Traditional Inn; Pine Forest; Highland Cow Farm; Bakery | Scottish inspiration. |
+| Silver Peaks | Marmot Hill | Tunnel Network; Cheese Shop; Mountain Farm; Bell Workshop; Refuge | Marmots and alpine life. |
+| Iron Hollow | Iron Mine | Great Mine; Crystal Cave; Foundry; Miners Canteen; Ore Warehouse | Bats and dragon; crystals here, not Sandstone. |
+| Iron Hollow | Toyforge | Dino Transformer Factory; Spy Turtle Workshop; Toy Shop; Painting Workshop; Toy Test Room | No Knight Bears production; family photos pending. |
+| Iron Hollow | Kangaroo Springs | Engineering Lab; Robot Workshop; Mechanical Factory; Invention Test Ground; Hot Springs | Name retained; whimsical restrained steampunk. |
+| Frostlands | Penguin Port | Icebreaker Harbor; Shipyard; Fish Market; Polar Restaurant; Fish-shaped Submarine Workshop | Identity can be refined. |
+| Frostlands | Snowflake | Frozen Lake Hockey Arena; Hot Dog Stand; Players Locker Room; Ice Palace; Snow Inn; Ice Sculpture Workshop | Timus, hockey tournaments and frozen lake. |
+| Frostlands | Inkberg Bay | Comic Studio; Comic Library; Printing Workshop; Art Supplies Shop; Authors Salon; Comic Heroes Museum | Former Iceberg Bay; inhabitants read and draw comics to stay warm. |
+| Coconut Islands | Coconut Bay | Swimming Beach; Sandcastle Area; Beach Food Stand; Tropical Market; Lighthouse; Harbor | Beach activities. |
+| Coconut Islands | Turtle Island | Pirate Harbor; Old Pirate Ship; Tavern; Treasure Cave; Shipbuilding Workshop | Playful pirates. |
+| Coconut Islands | Coral Cove | Underwater Plaza; Seahorse Palace; Pearl Shop; Underwater Lab; Coral Garden; Seafood Restaurant | Bubble city; periwinkle (bigorneau) and seafood tasting. |
+| Mango Jungle | Mangoville | Grand Fruit Market; Exotic Juice Factory; Tree Houses; Monkey Inventors Workshop; Fruit Warehouse | Lively tropical market; identity can be refined. |
+| Mango Jungle | Banana Falls | Great Waterfall; Ancient Jungle Temples; Giant Knight Bear Statues; Ceremony Hall; Sacred Cave; Order Residence | Eccentric fictional spiritual order and absurd rituals; no banana plantation; name remains provisional. |
+| Mango Jungle | Canopy City | Floating Market; Sky Library; Skyport; Observatory; Mysterious Energy Source | Floating city powered by mysterious energy below. |
+| Mango Jungle | Panda Village | Sushi and Ramen Restaurant; Peanut Butter Factory; Tree Houses; Bamboo Forest; Banana Plantation; Chocolate Factory | Merged with Koala Creek; rural forest village, pandas and koalas; crunchy sushi. No temple, lantern workshop, eucalyptus forest or koala cafe. |
+| The Valley | freiroom | Great Food Court; Strawberry Farm; Fruit Market; Bakery; Vegetable Maze | Momos, sushi, pizza, fries, ice cream, crepes, ramen and pasta pesto. |
+| The Valley | Lion's Rock | Royal Palace; Museum; Prestigious Boulevard; Fine Dining Restaurant; Couture House; Formal Gardens | Paris-inspired; moved from savanna. |
+| The Valley | Honey Hollow | Sweet Factory; Artisan Chocolate Shop; Candy Shop; Pastry Shop; Candy Laboratory | Proposed candy-focused revision, still reviewable. |
+| The Valley | Outnet-ville | Giant Pickle Square; Pickle Museum; Pickle Restaurant; Pickle Research Center; Souvenir Shop | Proposed absurd pickle obsession; donkeys and red pandas. |
+| The Valley | Woodwork | Sawmill; Totem Carving Workshop; Chest and Crate Workshop; Wooden Goods Shop; Lumberjack Cabin; Forest Stream | Forest/valley border; wooden llamas. |
+| The Valley | Sneaker City | High-top Sneaker Museum; Customization Workshop; Comfort Contest; Cobblers Workshop; Sneaker Market | Everyone obsessively wears high-tops for comfort and style, not running. |
+| The Valley | Music Town | Guitar Workshop; Harmonica Workshop; Concert Hall; Music School; Unusual Instrument Shop; Flying Harmonica Contest | Family joke: Basile plays an unbearably noisy harmonica and the family jokes it will fly out the window. In-game contest is silly and fictional; magical Golden Flying Harmonica and Magic Guitar fit naturally. |
+| Grand Central | Zootown Harbor | ZDA HQ; Grand Maritime Terminal; Boxing Club; Squirrel Park; Port Warehouse; Police Station | Historic port; squirrels and raccoons; preserve existing zootown ID for HQ. |
+| Grand Central | Zootown — Main Avenue | Flagship High-top Sneaker Shop; Grand Toy Shop; Museum; Prestigious Hotel; Shopping Arcade; Hospital | Separate world-map destination in same metropolis; not a district navigation level. |
 ## Implementation boundary
-Approved panoramic artwork is a visual reference and initial runtime asset, not a final surveyed map. The 30 city landmarks, normalized points, routes/costs and geographic facts still need manual reconciliation with the illustration. Do not add inaccessible cities to the current procedural case pool or change save IDs merely because this catalogue changed. Keep the five pilot cities and previous gameplay decisions. Navigation remains World > City > Location. No districts.
+The approved panoramic artwork stays unchanged for now. P2.7 atlas still has the earlier 30 destinations; update its data, coordinates, route graph and tests in a separate implementation patch after review. No changes to active cases, save IDs, engine or current build in this documentation-only patch. Keep World > City > Location. No districts. The two Zootown destinations share a metropolitan identity. Keep the approved five pilot cities, treating Zootown Harbor as the HQ pilot.
