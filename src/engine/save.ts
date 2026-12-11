@@ -52,6 +52,11 @@ export function readSave(storage:StorageLike):{snapshot:Snapshot|null;error:bool
    const ids=new Set([...searched.map(id=>searchId(String(id))),...Object.entries(asked).flatMap(([npc,rules])=>Array.isArray(rules)?rules.map(id=>dialogueId(npc,String(id))):[])]);
    s.dossier=dossierCatalog(world,activeCase).filter(e=>ids.has(e.id));s.marks={};s.verified=s.photo&&s.arrested?['photo']:[];
   }
+  // Add only missing state for newly introduced residents; existing state remains unchanged.
+  const state=snapshot.state as Record<string,unknown>;
+  for(const n of world.residents.filter(n=>['chef-maki','peanut','grandpa-bamboo','momo','bella-basket','wukong'].includes(n.id))){
+   for(const key of ['trust','socialDone','messages','asked']){const record=state[key];if(obj(record)&&!Object.hasOwn(record,n.id))record[n.id]=key==='trust'?initialTrust(n):[];}
+  }
   if(!validSnapshot(snapshot))return {snapshot:null,error:true};
   return {snapshot,error:false};
  }catch{return {snapshot:null,error:true}}
