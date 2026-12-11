@@ -31,3 +31,7 @@ P1.8 clarification: do not reserve a permanent empty zone for dialogue. A tempor
 
 ## World map revision — 2026-12-10
 Family selected the panoramic world map with visible sky, not the later overhead experiment. Maintain warm painted 2D art, organic unequal terrain, natural climate transitions and restrained steampunk. Future illustrations keep important landmarks inside the central 70–80% where practical. The initial world asset retains the entire original composition and adds a small peripheral extension; do not rely on cover cropping alone for wide screens. See world-map.md.
+
+
+## Landscape artwork — approved 2026-12-11
+The family confirms landscape (not portrait). [landscape-art.md](landscape-art.md) is authoritative and supersedes portrait-art.md and earlier conflicting margin/orientation guidance. Master ratio 2.1:1, 3024 x 1440 px target; 10% left/right and 5% top/bottom crop-safe margins, central 80% x 90% rectangle. Keep existing approved art and use adaptive framing. Apply to Panda Village onward.

@@ -36,3 +36,7 @@ P1.5: Boris renamed Timus (polar bear hockey player). Existing sprite filename b
 
 ## World map revision — 2026-12-10
 Approved panoramic world map: public/assets/maps/world.webp (1872 × 1053). Original 1672 × 941 composition preserved, with roughly 6% additional edge extension on each side for modest framing tolerance. The overhead alternative is not active. Asset staged for future world-map UI integration; no placeholder marker positions changed.
+
+
+## Landscape artwork — approved 2026-12-11
+The family confirms landscape (not portrait). [landscape-art.md](landscape-art.md) is authoritative and supersedes portrait-art.md and earlier conflicting margin/orientation guidance. Master ratio 2.1:1, 3024 x 1440 px target; 10% left/right and 5% top/bottom crop-safe margins, central 80% x 90% rectangle. Keep existing approved art and use adaptive framing. Apply to Panda Village onward.

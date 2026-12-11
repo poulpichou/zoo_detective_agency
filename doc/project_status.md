@@ -70,3 +70,7 @@ Family revised the world catalogue to 28 destinations in 9 regions. The approved
 
 ## P2.8 — Family atlas synchronization
 The interactive atlas now matches the 28-destination, 9-region catalogue in world-map.md. Zootown Harbor keeps its existing zootown ID; Main Avenue is a second independent destination. Squirrel Park contains a simple stone pickle statue for Felix. Planning routes updated; existing case travel unchanged. Artwork and coordinates remain provisional for new landmarks. Next: Panda Village city artwork and playable content.
+
+
+## Landscape artwork — approved 2026-12-11
+The family confirms landscape (not portrait). [landscape-art.md](landscape-art.md) is authoritative and supersedes portrait-art.md and earlier conflicting margin/orientation guidance. Master ratio 2.1:1, 3024 x 1440 px target; 10% left/right and 5% top/bottom crop-safe margins, central 80% x 90% rectangle. Keep existing approved art and use adaptive framing. Apply to Panda Village onward.
