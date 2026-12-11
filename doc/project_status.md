@@ -66,3 +66,7 @@ See [world-map-integration.md](world-map-integration.md): approved panoramic art
 
 ## Family catalogue revision 2 — 2026-12-10
 Family revised the world catalogue to 28 destinations in 9 regions. The approved map artwork stays unchanged. P2.7 runtime atlas still uses the previous catalogue; update its data, coordinates and routes in a separate patch before further city production. Dino Valley entrance features a Dino Transformer, Music Town holds a Flying Harmonica contest, and Sneaker City specializes in high-top sneakers without racing.
+
+
+## P2.8 — Family atlas synchronization
+The interactive atlas now matches the 28-destination, 9-region catalogue in world-map.md. Zootown Harbor keeps its existing zootown ID; Main Avenue is a second independent destination. Squirrel Park contains a simple stone pickle statue for Felix. Planning routes updated; existing case travel unchanged. Artwork and coordinates remain provisional for new landmarks. Next: Panda Village city artwork and playable content.

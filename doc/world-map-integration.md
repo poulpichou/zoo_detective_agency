@@ -7,3 +7,7 @@ Tests check unique IDs, region count, safe coordinates and all-pairs cost connec
 
 ## Family catalogue revision 2 — 2026-12-10
 The current design catalogue in world-map.md supersedes the 30-city planning atlas. P2.7 runtime is unchanged; its tests and coordinates remain for the existing implementation until the next atlas patch. Preserve stable active IDs and three-level navigation.
+
+
+## P2.8 — Family atlas synchronization
+The interactive atlas now matches the 28-destination, 9-region catalogue in world-map.md. Zootown Harbor keeps its existing zootown ID; Main Avenue is a second independent destination. Squirrel Park contains a simple stone pickle statue for Felix. Planning routes updated; existing case travel unchanged. Artwork and coordinates remain provisional for new landmarks. Next: Panda Village city artwork and playable content.

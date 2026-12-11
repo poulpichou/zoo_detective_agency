@@ -4,7 +4,7 @@ export {copy} from './model';
 export const world:World={
  cities:[
   {id:'snowflake',name:copy('Snowflake','Snowflake'),region:'Frostlands',map:{x:58,y:43},background:'/assets/cities/snowflake-official.webp',travelCost:2},
-  {id:'zootown',name:copy('Zootown','Zootown'),region:'Grand Central',map:{x:30,y:55},travelCost:1,headquarters:true}
+  {id:'zootown',name:copy('Zootown Harbor','Zootown Harbor'),region:'Grand Central',map:{x:30,y:55},travelCost:1,headquarters:true}
  ],
  places:[
   {id:'arena',city:'snowflake',name:copy('Arène de hockey','Hockey arena'),map:{x:50,y:63},background:'/assets/locations/snowflake/hockey-arena-close.webp',residents:['timus']},
