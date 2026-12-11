@@ -14,7 +14,7 @@ Design phase complete: G1–G10 and W1–W10 approved. P1.1 scaffold delivered; 
 Family game for Oscar and Basile (ages 7–10 target). Nine playable species: panda, monkey, bear, mammoth, dinosaur, Scottish Highland cow, red panda, donkey, hippopotamus. Identical capabilities. Warm painted 2D medieval animal fantasy, occasional steampunk only. No goblins/orcs or modern buses/trains/aircraft. Include hockey, hot dogs, pasta pesto, pickles, family city ideas and the five exact treasure names.
 Never lose: unlimited turns/extensions, thief waits at final location, recovery guaranteed. Junior requires arrest and stolen object; Expert adds proof and witness. No real-time clock. Victory quality only final turns, gold within budget, silver through twice budget, bronze thereafter. Free progressive hints. Deterministic solution-first generation, secret route, repeatable seed, solver/inspector, no live AI. Travel 1–3 turns; local movement free. Ten random initial items + permanent kit, unlimited bag, protected evidence, hidden evolving trust.
 ## Production scope and next action
-Five pilots: Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown. Full V1: 30 cities, 11 regions. Mobile installable, FR/EN, fully offline. P1.1 code scaffold exists; no final art yet. Start with a small representative art batch and family review, then generate approved references and pilot content; engine work can proceed in parallel with art. Do not generate all assets in one go. Record every batch in GitHub with prompts and approval status. 
+Five pilots: Panda Village, Tropico, Snowflake, Honey Hollow, Zootown. Full V1: 30 cities, 11 regions. Mobile installable, FR/EN, fully offline. P1.1 code scaffold exists; no final art yet. Start with a small representative art batch and family review, then generate approved references and pilot content; engine work can proceed in parallel with art. Do not generate all assets in one go. Record every batch in GitHub with prompts and approval status. 
 ## Open creative/implementation choices
 Family has not approved detective names, dinosaur subtype, individual outfits, exact city-theme assignments except explicit city names/features, map coordinates, flags, most NPCs, individual 100-item choices, precise artwork or transport network. These are working proposals; family can freely edit them, no need for another long design questionnaire. Six earlier style reference files were supplied in chat; not checked into repo, reattach if needed. Technical stack is proposed, verify versions and packaging at implementation. Update this file after each milestone.
 
@@ -78,3 +78,8 @@ The family confirms landscape (not portrait). [landscape-art.md](landscape-art.m
 
 ## P3.1 — Panda Village playable
 See [panda-village.md](panda-village.md) for approved art, residents, interactions, save compatibility and current scope.
+
+
+## P3.2 — Tropico playable
+
+Formerly Tropico; tropical timber and thatch, natural beige market canvas, no interior shutters, independent warehouse crane. Five places: fruit market, mango juice works, canopy tree houses, monkey inventors workshop, banana warehouse. Six residents: Mango Mike, Professor Juicy, Coco, Monkey Bolt, Banana Bob, Tiki. Landscape art 2.1:1; 10% horizontal and 5% vertical margins. ZDA3 adds Tropico to generated cases; ZDA1/ZDA2 preserve prior solutions.

@@ -6,7 +6,7 @@ export const atlasCities=[
  ['pumpkin-hollow','Pumpkin Hollow','The Deadlands',87,13],
  ['oasis-town','Oasis Town','Golden Dunes',90,33],['dino-valley','Dino Valley','Golden Dunes',78,29],
  ['lions-rock',"Lion's Rock",'The Valley',28,31],
- ['mangoville','Mangoville','Mango Jungle',80,47],['banana-falls','Banana Falls','Mango Jungle',75,55],['canopy-city','Canopy City','Mango Jungle',93,45],['panda-village','Panda Village','Mango Jungle',87,62],
+ ['tropico','Tropico','Mango Jungle',80,47],['banana-falls','Banana Falls','Mango Jungle',75,55],['canopy-city','Canopy City','Mango Jungle',93,45],['panda-village','Panda Village','Mango Jungle',87,62],
  ['freiroom','freiroom','The Valley',43,38],['sneaker-city','Sneaker City','The Valley',36,29],['music-town','Music Town','The Valley',43,27],['honey-hollow','Honey Hollow','The Valley',50,47],['outnet-ville','Outnet-ville','The Valley',52,31],['woodwork','Woodwork','The Valley',35,51],
  ['zootown','Zootown Harbor','Grand Central',15,40],['zootown-main-avenue','Zootown — Main Avenue','Grand Central',19,31],
  ['coconut-bay','Coconut Bay','Coconut Islands',40,79],['turtle-island','Turtle Island','Coconut Islands',14,82],['coral-cove','Coral Cove','Coconut Islands',80,84]

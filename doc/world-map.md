@@ -20,7 +20,7 @@ This catalogue supersedes prior 30-city and 10/11-region proposals. Family-appro
 | Coconut Islands | Coconut Bay | Swimming Beach; Sandcastle Area; Beach Food Stand; Tropical Market; Lighthouse; Harbor | Beach activities. |
 | Coconut Islands | Turtle Island | Pirate Harbor; Old Pirate Ship; Tavern; Treasure Cave; Shipbuilding Workshop | Playful pirates. |
 | Coconut Islands | Coral Cove | Underwater Plaza; Seahorse Palace; Pearl Shop; Underwater Lab; Coral Garden; Seafood Restaurant | Bubble city; periwinkle (bigorneau) and seafood tasting. |
-| Mango Jungle | Mangoville | Grand Fruit Market; Exotic Juice Factory; Tree Houses; Monkey Inventors Workshop; Fruit Warehouse | Lively tropical market; identity can be refined. |
+| Mango Jungle | Tropico | Grand Fruit Market; Exotic Juice Factory; Tree Houses; Monkey Inventors Workshop; Fruit Warehouse | Lively tropical market; identity can be refined. |
 | Mango Jungle | Banana Falls | Great Waterfall; Ancient Jungle Temples; Giant Knight Bear Statues; Ceremony Hall; Sacred Cave; Order Residence | Eccentric fictional spiritual order and absurd rituals; no banana plantation; name remains provisional. |
 | Mango Jungle | Canopy City | Floating Market; Sky Library; Skyport; Observatory; Mysterious Energy Source | Floating city powered by mysterious energy below. |
 | Mango Jungle | Panda Village | Sushi and Ramen Restaurant; Peanut Butter Factory; Tree Houses; Bamboo Forest; Banana Plantation; Chocolate Factory | Merged with Koala Creek; rural forest village, pandas and koalas; crunchy sushi. No temple, lantern workshop, eucalyptus forest or koala cafe. |

@@ -13,7 +13,7 @@ The following 11 regions and 30 cities form the revised working catalogue. Outne
 | Region | Cities |
 |---|---|
 | Oakwood | Acorn Town, Foxbridge, Mossville |
-| Mango Jungle | Mangoville, Banana Falls, Canopy City |
+| Mango Jungle | Tropico, Banana Falls, Canopy City |
 | Golden Savannah | Baobab Town, Lion's Rock, Sun Plains |
 | Silver Peaks | Snowpeak, Pine Valley, Marmot Hill |
 | Bamboo Valley | Panda Village, Bamboo Bay, Outnet-ville |
@@ -31,7 +31,7 @@ The following concepts update the W2 proposals; exact values for remaining field
 | Acorn Town | Squirrel, badger | Hazelnuts, acorns | Giant mill |
 | Foxbridge | Fox, otter | Apples, blackberries | Great red bridge |
 | Mossville | Hedgehog, mouse | Mushrooms | Forest river and root houses |
-| Mangoville | Monkey, toucan | Mangoes | Grand fruit market |
+| Tropico | Monkey, toucan | Mangoes | Grand fruit market |
 | Banana Falls | Gorilla, frog | Bananas | Ancient jungle temples by the waterfall |
 | Canopy City | Sloth, parrot | Papayas | Floating city above a luminous spring |
 | Baobab Town | Elephant, giraffe | Baobab fruit | Ancient baobab |
@@ -72,7 +72,7 @@ Planning target: approximately 135 candidate locations across 30 cities. Names a
 | Acorn Town | Grand Mill, Nut Market, Acorn Inn, Forest Trail |
 | Foxbridge | Red Bridge, Riverside Market, Ferry Dock, Fox Café |
 | Mossville | Root Houses, Mushroom Shop, Mossy Cave, Forest Stream |
-| Mangoville | Grand Fruit Market, Mango Café, Jungle Carriage Depot, Fruit Warehouse, Monkey Workshop, Chocolate Factory |
+| Tropico | Grand Fruit Market, Mango Café, Jungle Carriage Depot, Fruit Warehouse, Monkey Workshop, Chocolate Factory |
 | Banana Falls | Giant Waterfall, Banana Plantation, Rope Bridge, Jungle Temple, Archaeologists Camp |
 | Canopy City | Floating Market, Canopy Library, Skyport, Treehouse Inn, Luminous Spring Observatory |
 | Baobab Town | Ancient Baobab, Savannah Market, Watering Hole, Safari Carriage Depot, Savannah Inn |
@@ -137,7 +137,7 @@ The Golden Pickle, The Golden Corn, The Golden Flying Harmonica, The Golden Bana
 100 ordinary objects as an extensible starting catalogue, separate from permanent ZDA equipment and stolen treasures. See items.md for the working catalogue. Items are data-driven with localized labels, visual IDs, gift preferences, compatible targets, tool/consumable behavior and predefined combinations. Guarantee availability and recovery according to G5/G9. Treasures may be magical, precious or humorous; no fixed number per city. Required treasures: Golden Pickle, Golden Corn, Golden Flying Harmonica, Golden Banana, Magic Guitar. Their powers, owners and locations are not predetermined; case logic must remain verifiable. Golden Pickle treasure is distinct from the permanent Giant Pickle monument.
 ## W7: Transport and culture (approved 2026-12-06)
 Automatically select period-compatible transport according to route and terrain: walking paths, horse-free animal-operated carts, wooden sailing ships, ferries, occasional clockwork carriages, whimsical skyships or fish-shaped submarines. Exact routes and costs to implement; 1–3 turns, no real-time pressure. Steampunk is an accent, concentrated in engineering and select transport, not the dominant look everywhere. No modern buses, trains or aircraft.
-Required cultural motifs: ice hockey tournaments, hot dogs, pasta pesto, pickles, music, festivals and invention contests. Proposed recurring events: Mammoth Hockey Cup (Snowflake), Great Pickle Festival (Outnet-ville), Flying Machine Race (Canopy City), Golden Banana Day (Mangoville), Pesto Championship (freiroom), Musical Castle Festival (Pine Valley), invention fair (Kangaroo Springs). Dates and clue facts must agree with the case calendar.
+Required cultural motifs: ice hockey tournaments, hot dogs, pasta pesto, pickles, music, festivals and invention contests. Proposed recurring events: Mammoth Hockey Cup (Snowflake), Great Pickle Festival (Outnet-ville), Flying Machine Race (Canopy City), Golden Banana Day (Tropico), Pesto Championship (freiroom), Musical Castle Festival (Pine Valley), invention fair (Kangaroo Springs). Dates and clue facts must agree with the case calendar.
 ## Family city requirements and regional coherence
 The two family-named cities replace Redleaf and Berryville respectively to retain 30 cities. Other themes map to existing cities as editable production defaults:
 - Oakwood: Mossville is a forest town with a little river.
@@ -155,7 +155,7 @@ Food court stalls are hotspots inside one scene, not seven extra locations. Loca
 ## W8–W10: Art, production and prototype (approved 2026-12-06)
 W8: Warm painted 2D original animal medieval fantasy with occasional steampunk, no ubiquitous gears or machines. See style.md.
 W9: Approve visual references before each major asset series; retain prompts, references, approval status and stable asset IDs. Generate progressively.
-W10: Five pilot cities: Panda Village, Mangoville, Snowflake, Honey Hollow, Zootown. Mobile installable, bilingual French/English, entirely offline. Prototype only restricts the available world to pilot content; final V1 exposes all 30 cities. See roadmap.md and project_status.md.
+W10: Five pilot cities: Panda Village, Tropico, Snowflake, Honey Hollow, Zootown. Mobile installable, bilingual French/English, entirely offline. Prototype only restricts the available world to pilot content; final V1 exposes all 30 cities. See roadmap.md and project_status.md.
 
 ## Family additions (2026-12-07)
 Snowpeak is the proposed assignment for a mountaintop school town. One imposing academy is the only building on the mountain; no other houses, hotels or detached facilities on the summit. All members of the school wear the same polo uniform, including students and staff. The academy contains several individually selectable interior scenes accessible directly from the city map; the cave and lookout are natural sites, not additional buildings. The uniform can be a shared visual clue, never sufficient to identify a suspect alone. Exact polo color and school name await art/content review.
@@ -182,3 +182,8 @@ The interactive atlas now matches the 28-destination, 9-region catalogue in worl
 
 ## P3.1 — Panda Village playable
 See [panda-village.md](panda-village.md) for approved art, residents, interactions, save compatibility and current scope.
+
+
+## P3.2 — Tropico playable
+
+Formerly Tropico; tropical timber and thatch, natural beige market canvas, no interior shutters, independent warehouse crane. Five places: fruit market, mango juice works, canopy tree houses, monkey inventors workshop, banana warehouse. Six residents: Mango Mike, Professor Juicy, Coco, Monkey Bolt, Banana Bob, Tiki. Landscape art 2.1:1; 10% horizontal and 5% vertical margins. ZDA3 adds Tropico to generated cases; ZDA1/ZDA2 preserve prior solutions.

@@ -1,18 +1,18 @@
 import {copy,type World,type Copy} from '../world/model';
 import {questions} from '../dialogue/library';
 import type {CaseDefinition,DialogueRule} from './model';
-export const caseCode=(seed:number,version=2)=>'ZDA'+version+'-'+(seed>>>0).toString(16).toUpperCase().padStart(8,'0');
-export function parseCaseCode(code:string):number|null{const m=/^ZDA[12]-([0-9A-F]{8})$/i.exec(code.trim());return m?parseInt(m[1],16):null;}
+export const caseCode=(seed:number,version=3)=>'ZDA'+version+'-'+(seed>>>0).toString(16).toUpperCase().padStart(8,'0');
+export function parseCaseCode(code:string):number|null{const m=/^ZDA[123]-([0-9A-F]{8})$/i.exec(code.trim());return m?parseInt(m[1],16):null;}
 function random(seed:number){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 const treasures=[
  {name:'Golden Pickle',image:'/assets/items/treasures/golden-pickle.webp'},
  {name:'Golden Corn',image:''},{name:'Golden Flying Harmonica',image:''},{name:'Golden Banana',image:''},{name:'Magic Guitar',image:''}
 ];
 const motives=[copy('Je voulais le montrer à mes amis.','I wanted to show it to my friends.'),copy('Je voulais gagner le concours de trésors.','I wanted to win the treasure contest.'),copy('Je pensais pouvoir le garder pour moi.','I thought I could keep it for myself.')];
-export function generateCase(w:World,seed:number,version=2):CaseDefinition|null{
+export function generateCase(w:World,seed:number,version=3):CaseDefinition|null{
  const rng=random(seed),pick=<T,>(xs:readonly T[])=>xs[Math.floor(rng()*xs.length)];
  // Only authored, playable locations and plausible hiding/search spots.
- const cities=w.cities.filter(c=>(version!==1||c.id==='snowflake')&&c.background&&w.residents.filter(n=>w.places.some(p=>p.city===c.id&&p.residents.includes(n.id))).length>=3&&w.props.filter(o=>!o.collect&&w.places.some(p=>p.city===c.id&&p.id===o.place)).length>=2);
+ const cities=w.cities.filter(c=>(version===1?c.id==='snowflake':version===2?c.id!=='tropico':true)&&c.background&&w.residents.filter(n=>w.places.some(p=>p.city===c.id&&p.residents.includes(n.id))).length>=3&&w.props.filter(o=>!o.collect&&w.places.some(p=>p.city===c.id&&p.id===o.place)).length>=2);
  if(!cities.length)return null;
  const city=pick(cities),places=w.places.filter(p=>p.city===city.id),residents=w.residents.filter(n=>places.some(p=>p.residents.includes(n.id))),spots=w.props.filter(o=>!o.collect&&places.some(p=>p.id===o.place));
  const culprit=pick(residents),witness=pick(residents.filter(n=>n.id!==culprit.id)),other=pick(residents.filter(n=>n.id!==culprit.id&&n.id!==witness.id));
