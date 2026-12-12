@@ -54,7 +54,7 @@ export function readSave(storage:StorageLike):{snapshot:Snapshot|null;error:bool
   }
   // Add only missing state for newly introduced residents; existing state remains unchanged.
   const state=snapshot.state as Record<string,unknown>;
-  for(const n of world.residents.filter(n=>['chef-maki','peanut','grandpa-bamboo','momo','bella-basket','wukong','mango-mike','professor-juicy','coco','monkey-bolt','banana-bob','tiki'].includes(n.id))){
+  for(const n of world.residents.filter(n=>['chef-maki','peanut','grandpa-bamboo','momo','bella-basket','wukong','mango-mike','professor-juicy','coco','monkey-bolt','banana-bob','tiki','mr-cockadoodle','maggie-wings','sir-longlegs','maestro-peacock','melody','mr-ting'].includes(n.id))){
    for(const key of ['trust','socialDone','messages','asked']){const record=state[key];if(obj(record)&&!Object.hasOwn(record,n.id))record[n.id]=key==='trust'?initialTrust(n):[];}
   }
   if(!validSnapshot(snapshot))return {snapshot:null,error:true};

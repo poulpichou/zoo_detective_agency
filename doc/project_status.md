@@ -83,3 +83,7 @@ See [panda-village.md](panda-village.md) for approved art, residents, interactio
 ## P3.2 — Tropico playable
 
 Formerly Tropico; tropical timber and thatch, natural beige market canvas, no interior shutters, independent warehouse crane. Five places: fruit market, mango juice works, canopy tree houses, monkey inventors workshop, banana warehouse. Six residents: Mango Mike, Professor Juicy, Coco, Monkey Bolt, Banana Bob, Tiki. Landscape art 2.1:1; 10% horizontal and 5% vertical margins. ZDA3 adds Tropico to generated cases; ZDA1/ZDA2 preserve prior solutions.
+
+
+## P3.3 — Music Town playable
+See [Music Town](music-town.md) for the approved city, seven locations, six exclusively avian residents, and the flying harmonica tradition. V1 uses one approved sprite per resident with varied postures and gaze; five expression variants remain a later art milestone. All scenes are landscape; preserve crop-safe margins and visual consistency across city and places. New ZDA4 case codes include Music Town; earlier codes remain reproducible.
