@@ -1,0 +1,19 @@
+# Zootown — three approved city maps (2026-12-13)
+This document supersedes older Zootown/Headquarters/Harbor concepts. The family has approved all three overview illustrations. They are the canonical references for the next production session.
+## World and navigation
+Zootown is a single metropolitan area inspired by New York, with three neighboring destinations on the world map: District (formerly Headquarters), Main Street and Squirrel Park. Each is a city-level destination, not an additional district navigation layer. World > City > Location remains the rule. The ZDA headquarters is a physical location in District. World map positions, game data, travel rules and runtime integration are still to be implemented; preserve existing save IDs when planning migration.
+## District
+Reference: `public/assets/cities/district.webp`.
+Brooklyn-inspired waterfront neighborhood, varied warm sandstone, limestone and brownstone, some red brick, taller masonry buildings. Prominent boxing gym in foreground with red gloves, ring and punching bags visible. ZDA clock tower, hospital, bridge, harbor and fire station are visually recognizable.
+Proposed scene list (not yet generated): Boxing Gym; ZDA Headquarters; Hospital; Burger Restaurant; Fire Station; Harbor & Warehouse; Bridge.
+## Main Street
+Reference: `public/assets/cities/main-street.webp`.
+Fifth Avenue-inspired dense shopping street, tall pale limestone towers with Art Deco and gothic fantasy ornament; no modern glass skyscrapers. Diagonal avenue, no waterfront or bridge in this view; cobbled road, generous left sidewalk, right sidewalk mostly hidden. Preserve final metro pavilion with closed double doors at the top of the existing steps, retaining railings and planters. Lights Square is the official name.
+Proposed scenes: High-Top Shoe Store (high-top shoes exclusively); Department Store; Show Theater; Candy Store; Lights Square; Toy & Game Shop (original dinosaur and turtle toys); Metro (fantasy underground transport, no modern train design).
+## Squirrel Park
+Reference: `public/assets/cities/squirrel-park.webp`.
+Central Park inspiration, squirrels, rocks, trees, benches, pond with ducks and footbridge, picnic area. The upright imposing stone pickle sculpture is Felix/Ounet's personal reference and replaces cancelled Outnet-ville. Distant skyline matches Main Street and District, including bridge and ZDA tower. The last approved owl tree has a compact natural hollow, one adult owl with folded wings, three external golden toothed wheels and an acorn counterweight. No visible crank or baby owls. The owl is the Timekeeper (Maître du Temps), responsible for the park clock; potential witness for time clues. Nut shop replaced by a miniature outdoor Squirrel Gym with wooden running wheel, balance beam, rings, climbing ladder, hurdles and acorn-shaped weights. Caretaker house replaced by a simple wooden playground with swing and slide.
+Proposed scenes: Pickle Monument; Owl Clock Tree; Squirrel Gym; Squirrel Rocks; Duck Pond; Picnic Meadow; Playground.
+## Next production session
+Generate one location at a time, starting from the relevant approved city map. Match architectural materials, exterior details, signs, geometry and objects. Use existing approved Music Town/Panda Village scenes and sprites as rendering references, and follow `doc/landscape-art.md` and `doc/handoff.md`. Landscape ~2.1:1, 10% side and 5% top/bottom crop-safe margins where possible, high definition crisp 2D painted finish. No baked UI or dynamic NPCs in location backgrounds; resident sprites and interactive objects to be decided later. The owl and squirrels in the overview illustrations are permanent decorative map elements, not runtime sprites.
+All three maps are approved; individual locations, character catalogue, hotspots, dialogue and code integration remain pending. The proposed scene lists are working lists, open to family adjustments.
