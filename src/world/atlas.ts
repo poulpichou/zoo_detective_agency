@@ -2,13 +2,13 @@
 export const atlasCities=[
  ['snowflake','Snowflake','Frostlands',39,17],['penguin-port','Penguin Port','Frostlands',9,13],['iceberg-bay','Inkberg Bay','Frostlands',28,12],
  ['snowpeak','Snowpeak','Silver Peaks',47,8],['pine-valley','Pine Valley','Silver Peaks',56,14],['marmot-hill','Marmot Hill','Silver Peaks',32,22],
- ['iron-mine','Iron Mine','Iron Hollow',13,17],['toyforge','Toyforge','Iron Hollow',19,10],['kangaroo-springs','Kangaroo Springs','Iron Hollow',23,20],
+ ['iron-gate','Iron Gate','Iron Hollow',9,24],['iron-mine','Iron Mine','Iron Hollow',13,17],['toyforge','Toyforge','Iron Hollow',19,10],['kangaroo-springs','Kangaroo Springs','Iron Hollow',23,20],
  ['pumpkin-hollow','Pumpkin Hollow','The Deadlands',87,13],
  ['oasis-town','Oasis Town','Golden Dunes',90,33],['dino-valley','Dino Valley','Golden Dunes',78,29],
  ['lions-rock',"Lion's Rock",'The Valley',28,31],
  ['tropico','Tropico','Mango Jungle',80,47],['banana-falls','Banana Falls','Mango Jungle',75,55],['canopy-city','Canopy City','Mango Jungle',93,45],['panda-village','Panda Village','Mango Jungle',87,62],
- ['freiroom','freiroom','The Valley',43,38],['sneaker-city','Sneaker City','The Valley',36,29],['music-town','Music Town','The Valley',43,27],['honey-hollow','Honey Hollow','The Valley',50,47],['outnet-ville','Outnet-ville','The Valley',52,31],['woodwork','Woodwork','The Valley',35,51],
- ['zootown','Zootown Harbor','Grand Central',15,40],['zootown-main-avenue','Zootown — Main Avenue','Grand Central',19,31],
+ ['freiroom','freiroom','The Valley',43,38],['sneaker-city','Sneaker City','The Valley',36,29],['music-town','Music Town','The Valley',43,27],['honey-hollow','Honey Hollow','The Valley',50,47],['woodwork','Woodwork','The Valley',35,51],
+ ['zootown','District','Grand Central',15,40],['main-street','Main Street','Grand Central',19,31],['squirrel-park','Squirrel Park','Grand Central',28,40],
  ['coconut-bay','Coconut Bay','Coconut Islands',40,79],['turtle-island','Turtle Island','Coconut Islands',14,82],['coral-cove','Coral Cove','Coconut Islands',80,84]
 ].map(([id,name,region,x,y])=>({id:id as string,name:name as string,region:region as string,x:(100+(x as number)*16.72)/1872*100,y:(56+(y as number)*9.41)/1053*100}));
 export const atlasImage='/assets/maps/world.webp';

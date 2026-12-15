@@ -12,7 +12,7 @@ const motives=[copy('Je voulais le montrer à mes amis.','I wanted to show it to
 export function generateCase(w:World,seed:number,version=4):CaseDefinition|null{
  const rng=random(seed),pick=<T,>(xs:readonly T[])=>xs[Math.floor(rng()*xs.length)];
  // Only authored, playable locations and plausible hiding/search spots.
- const cities=w.cities.filter(c=>(version===1?c.id==='snowflake':version===2?!['tropico','music-town'].includes(c.id):version===3?c.id!=='music-town':true)&&c.background&&w.residents.filter(n=>w.places.some(p=>p.city===c.id&&p.residents.includes(n.id))).length>=3&&w.props.filter(o=>!o.collect&&w.places.some(p=>p.city===c.id&&p.id===o.place)).length>=2);
+ const cities=w.cities.filter(c=>(version===1?c.id==='snowflake':version===2?['snowflake','panda-village'].includes(c.id):version===3?['snowflake','panda-village','tropico'].includes(c.id):['snowflake','panda-village','tropico','music-town'].includes(c.id))&&c.background&&w.residents.filter(n=>w.places.some(p=>p.city===c.id&&p.residents.includes(n.id))).length>=3&&w.props.filter(o=>!o.collect&&w.places.some(p=>p.city===c.id&&p.id===o.place)).length>=2);
  if(!cities.length)return null;
  const city=pick(cities),places=w.places.filter(p=>p.city===city.id),residents=w.residents.filter(n=>places.some(p=>p.residents.includes(n.id))),spots=w.props.filter(o=>!o.collect&&places.some(p=>p.id===o.place));
  const culprit=pick(residents),witness=pick(residents.filter(n=>n.id!==culprit.id)),other=pick(residents.filter(n=>n.id!==culprit.id&&n.id!==witness.id));

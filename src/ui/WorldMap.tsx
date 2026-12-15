@@ -12,7 +12,7 @@ export function WorldMap({city,lang,onCity,onHQ}:{city:CityId|null;lang:Language
    {atlasCities.map(c=><button key={c.id} className={'atlas-pin'+(world.cities.some(x=>x.id===c.id)?' atlas-live':'')+(city===c.id?' atlas-current':'')+(selected===c.id?' atlas-selected':'')} style={{left:c.x+'%',top:c.y+'%'}} aria-label={c.name} title={c.name} aria-pressed={selected===c.id} onClick={()=>pick(c.id)}><span/></button>)}
   </div></div>
   <button className="atlas-list-toggle" aria-expanded={list} onClick={()=>{setList(!list);setSelected(null)}}>{fr?'Villes':'Cities'} ☰</button>
-  {list&&<div className="atlas-list" aria-label={fr?'Liste des villes':'City list'}>{atlasCities.map(c=><button key={c.id} onClick={()=>pick(c.id)}>{c.name}<small>{c.region}</small></button>)}</div>}
+  {list&&<div className="atlas-list" aria-label={fr?'Liste des villes':'City list'}>{atlasCities.map(c=><button key={c.id} onClick={()=>pick(c.id)}>{c.name}<small>{c.region} · {world.cities.some(x=>x.id===c.id&&x.background)?(fr?'Visitable':'Explorable'):(fr?'En préparation':'Coming soon')}</small></button>)}</div>}
   {current&&<section className="atlas-info" aria-live="polite"><header><strong>{current.name}</strong><button aria-label={fr?'Fermer':'Close'} onClick={()=>setSelected(null)}>×</button></header><small>{current.region}</small>
    {live?<button onClick={()=>{setSelected(null);live.headquarters&&!live.background?onHQ():onCity(live.id)}}>{live.headquarters&&!live.background?'ZDA HQ':fr?'Explorer':'Explore'}</button>:<p>{fr?'Ville en préparation.':'City coming soon.'}</p>}
   </section>}

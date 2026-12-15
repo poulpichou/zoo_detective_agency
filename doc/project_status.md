@@ -87,3 +87,6 @@ Formerly Tropico; tropical timber and thatch, natural beige market canvas, no in
 
 ## P3.3 — Music Town playable
 See [Music Town](music-town.md) for the approved city, seven locations, six exclusively avian residents, and the flying harmonica tradition. V1 uses one approved sprite per resident with varied postures and gaze; five expression variants remain a later art milestone. All scenes are landscape; preserve crop-safe margins and visual consistency across city and places. New ZDA4 case codes include Music Town; earlier codes remain reproducible.
+
+## P3.4 — Zootown and Iron Hollow exploration (2026-12-15)
+Six city-level destinations, 36 scenes and 32 residents are now included in the runtime catalogue. The prior art patches are prerequisites; no approved images regenerated or replaced. Existing ZDA1–ZDA4 seeds stay unchanged; new cities support exploration, generic conversation and ordinary inspections/collections but are not yet procedural case destinations. See doc/new-cities-integration.md.

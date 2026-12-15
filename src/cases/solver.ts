@@ -7,9 +7,13 @@ const evidence:Evidence[]=['photo','witness','treasure'];
 // Resource-independent search: only monotonic evidence actions, never gifts or trust gates.
 // A previously executed action remains safe because its evidence cannot be removed.
 export function solveCase(w:World,c:CaseDefinition,difficulty:Difficulty,seed=1,maxStates=20000):SolveResult{
+ // Travel is direct and free of prerequisites in the current reducer. Only places with
+ // case evidence, case dialogue or the culprit can advance the monotonic search.
+ const relevantPlaces=w.places.filter(p=>p.residents.some(id=>id===c.culprit||Object.hasOwn(c.dialogues,id))||w.props.some(o=>o.place===p.id&&Object.hasOwn(c.searches,o.id)));
+ const relevantCities=new Set([c.startCity,...relevantPlaces.map(p=>p.city)]);
  const e=createEngine(w,c),initial=e.initial(difficulty,seed);
  const start:State={...initial,bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
- const key=(s:State)=>JSON.stringify([s.city,s.place,s.npc,s.photo,s.witness,s.treasure,s.arrested,[...s.verified].sort(),[...s.searched].sort(),Object.entries(s.asked).map(([id,ids])=>[id,[...ids].sort()])]);
+ const key=(s:State)=>JSON.stringify([s.city,s.place,s.npc,s.photo,s.witness,s.treasure,s.arrested,[...s.verified].sort(),[...s.searched].sort(),Object.entries(s.asked).filter(([,ids])=>ids.length).map(([id,ids])=>[id,[...ids].sort()])]);
  type Node={state:State;parent:number;action:Action|null};
  const queue:Node[]=[{state:start,parent:-1,action:null}],seen=new Set([key(start)]);
  const result=(status:SolveResult['status'],visited:number,actions:Action[]=[],turns:number|null=null):SolveResult=>({status,visited,actions,turns});
@@ -18,8 +22,8 @@ export function solveCase(w:World,c:CaseDefinition,difficulty:Difficulty,seed=1,
   if(e.won(s)){const actions:Action[]=[];for(let i=cursor;queue[i].parent!==-1;i=queue[i].parent)actions.push(queue[i].action!);return result('solved',cursor+1,actions.reverse(),s.turn);}
   if(cursor>=maxStates)return result('limit',cursor);
   const actions:Action[]=[];
-  for(const city of w.cities)if(city.background&&city.id!==s.city)actions.push({type:'travel',city:city.id});
-  for(const p of w.places)if(p.city===s.city&&p.id!==s.place&&p.background)actions.push({type:'visit',place:p.id});
+  for(const city of w.cities)if(city.background&&relevantCities.has(city.id)&&city.id!==s.city)actions.push({type:'travel',city:city.id});
+  for(const p of relevantPlaces)if(p.city===s.city&&p.id!==s.place&&p.background)actions.push({type:'visit',place:p.id});
   if(s.place){
    const p=w.places.find(p=>p.id===s.place);
    for(const npc of p?.residents||[])if(npc!==s.npc)actions.push({type:'selectNpc',npc});
