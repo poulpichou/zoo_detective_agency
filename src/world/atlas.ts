@@ -9,12 +9,13 @@ export const atlasCities=[
  ['tropico','Tropico','Mango Jungle',80,47],['banana-falls','Banana Falls','Mango Jungle',75,55],['canopy-city','Canopy City','Mango Jungle',93,45],['panda-village','Panda Village','Mango Jungle',87,62],
  ['freiroom','freiroom','The Valley',43,38],['sneaker-city','Sneaker City','The Valley',36,29],['music-town','Music Town','The Valley',43,27],['honey-hollow','Honey Hollow','The Valley',50,47],['woodwork','Woodwork','The Valley',35,51],
  ['zootown','District','Grand Central',15,40],['main-street','Main Street','Grand Central',19,31],['squirrel-park','Squirrel Park','Grand Central',28,40],
+ ['stoneworks','Stoneworks','Bearstone',62,59],['bearstone-gate','Bearstone Gate','Bearstone',67,60],['acropolis','Acropolis','Bearstone',67,53],['pilgrim-village','Pilgrim Village','Bearstone',72,61],
  ['coconut-bay','Coconut Bay','Coconut Islands',40,79],['turtle-island','Turtle Island','Coconut Islands',14,82],['coral-cove','Coral Cove','Coconut Islands',80,84]
 ].map(([id,name,region,x,y])=>({id:id as string,name:name as string,region:region as string,x:(100+(x as number)*16.72)/1872*100,y:(56+(y as number)*9.41)/1053*100}));
 export const atlasImage='/assets/maps/world.webp';
 // Planning graph only, not yet used by the case engine. All journeys are direct or transfer routes.
 export const regionLinks=[
- ['Frostlands','Silver Peaks'],['Frostlands','Iron Hollow'],['Silver Peaks','Iron Hollow'],['Silver Peaks','The Valley'],['Silver Peaks','The Deadlands'],['Iron Hollow','The Valley'],['The Valley','Grand Central'],['The Valley','Golden Dunes'],['The Valley','Mango Jungle'],['Grand Central','Coconut Islands'],['Golden Dunes','Mango Jungle'],['Golden Dunes','The Deadlands'],['Mango Jungle','Coconut Islands']
+ ['Frostlands','Silver Peaks'],['Frostlands','Iron Hollow'],['Silver Peaks','Iron Hollow'],['Silver Peaks','The Valley'],['Silver Peaks','The Deadlands'],['Iron Hollow','The Valley'],['The Valley','Grand Central'],['The Valley','Golden Dunes'],['The Valley','Mango Jungle'],['Grand Central','Coconut Islands'],['Golden Dunes','Mango Jungle'],['Golden Dunes','The Deadlands'],['Mango Jungle','Coconut Islands'],['Bearstone','Mango Jungle'],['Bearstone','The Valley']
 ] as const;
 export function plannedTravelCost(from:string,to:string):number|null {
  const a=atlasCities.find(c=>c.id===from),b=atlasCities.find(c=>c.id===to);

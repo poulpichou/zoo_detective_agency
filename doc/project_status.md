@@ -90,3 +90,5 @@ See [Music Town](music-town.md) for the approved city, seven locations, six excl
 
 ## P3.4 — Zootown and Iron Hollow exploration (2026-12-15)
 Six city-level destinations, 36 scenes and 32 residents are now included in the runtime catalogue. The prior art patches are prerequisites; no approved images regenerated or replaced. Existing ZDA1–ZDA4 seeds stay unchanged; new cities support exploration, generic conversation and ordinary inspections/collections but are not yet procedural case destinations. See doc/new-cities-integration.md.
+
+P3.5 Bearstone: 4 cities, 18 locations and 12 residents; see bearstone-art.md and handoff.md. All 38 tests and PWA build passed; all 34 new runtime WebP assets are precached. Atlas pin positions are provisional. Legacy case generation unchanged.

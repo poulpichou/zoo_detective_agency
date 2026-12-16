@@ -1,8 +1,8 @@
 import {describe,it,expect} from 'vitest';
 import {atlasCities,plannedTravelCost} from './atlas';
 describe('world atlas',()=>{
- it('has 29 unique cities across 9 regions and safe coordinates',()=>{
-  expect(atlasCities).toHaveLength(29);expect(new Set(atlasCities.map(c=>c.id)).size).toBe(29);expect(new Set(atlasCities.map(c=>c.region)).size).toBe(9);
+ it('has 33 unique cities across 10 regions and safe coordinates',()=>{
+  expect(atlasCities).toHaveLength(33);expect(new Set(atlasCities.map(c=>c.id)).size).toBe(33);expect(new Set(atlasCities.map(c=>c.region)).size).toBe(10);
   for(const c of atlasCities){expect(c.x).toBeGreaterThan(5);expect(c.x).toBeLessThan(95);expect(c.y).toBeGreaterThan(5);expect(c.y).toBeLessThan(95);}
  });
  it('keeps active IDs and adds family destinations',()=>{
