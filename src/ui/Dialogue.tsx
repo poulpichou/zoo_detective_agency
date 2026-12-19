@@ -1,3 +1,4 @@
+import {assetUrl} from './assetUrl';
 import {useEffect,useRef,useState} from 'react';
 import {world,type Language} from '../world/content';
 import {itemById,quantity} from '../world/items';
@@ -19,11 +20,11 @@ export function Dialogue({state,lang,onAction,onClose,onAccuse,speechAvailable,o
   onAction(a);setMenu('main')
  };
  const bubble=(line:SpeechLine,speaker:'npc'|'detective',avatar=false)=>{
-  const content=<>{avatar&&<img className="chat-avatar" src={npc.sprite} alt=""/>}{line.text}</>;
+  const content=<>{avatar&&<img className="chat-avatar" src={assetUrl(npc.sprite)} alt=""/>}{line.text}</>;
   return speechAvailable?<button key={line.id} className={'bubble '+speaker+' speech-bubble'} onClick={()=>onSpeak([line])} aria-label={t('Réécouter : ','Replay: ')+line.text}>{content}<span aria-hidden="true" className="replay-icon"> ◖))</span></button>:<div key={line.id} className={'bubble '+speaker}>{content}</div>;
  };
  const questionButtons=(generic:boolean)=>choices.filter(c=>c.id.startsWith('generic:')===generic&&!c.gift).map(c=><button key={c.id} disabled={pending} onClick={()=>act({type:'talk',id:c.id})}>{c.question[lang]}</button>);
- return <section className="dialogue panel"><header><strong><img className="chat-avatar" src={npc.sprite} alt=""/> {npc.name[lang]}</strong><div className="dialogue-controls">{speechAvailable&&<button onClick={onStopSpeech} aria-label={t('Arrêter la lecture','Stop speech')} title={t('Arrêter la lecture','Stop speech')}>🔇</button>}<button onClick={onClose} aria-label={t('Fermer','Close')}>×</button></div></header>
+ return <section className="dialogue panel"><header><strong><img className="chat-avatar" src={assetUrl(npc.sprite)} alt=""/> {npc.name[lang]}</strong><div className="dialogue-controls">{speechAvailable&&<button onClick={onStopSpeech} aria-label={t('Arrêter la lecture','Stop speech')} title={t('Arrêter la lecture','Stop speech')}>🔇</button>}<button onClick={onClose} aria-label={t('Fermer','Close')}>×</button></div></header>
  <div className="messages" ref={scroll} aria-live="polite">{bubble({id:p+':greeting',speakerId:p,language:lang,text:greeting[lang]},'npc')}{history.slice(0,pending?history.length-1:history.length).map((m,i)=>bubble(speechLine(m,p+':'+i,lang,p),m.speaker,m.speaker==='npc'))}</div>
  <div className="choices">{menu==='main'?<>{questionButtons(false)}{choices.some(c=>c.id.startsWith('generic:'))&&<button disabled={pending} onClick={()=>setMenu('chat')}>{t('Faire connaissance','Get to know them')}</button>}{Object.keys(state.bag).length>0&&<button disabled={pending} onClick={()=>setMenu('gift')}>🎁 {t('Offrir un objet','Give an item')}</button>}{(trade&&!done.includes('trade')||service&&!done.includes('service'))&&<button disabled={pending} onClick={()=>setMenu('social')}>{t('Échanger ou aider','Trade or help')}</button>}{npc.activity==='hotdog'&&<button disabled={pending} onClick={()=>setMenu('food')}>🌭 {t('Commander un hot dog','Order a hot dog')}</button>}{onAccuse&&!state.arrested&&<button className="accuse-choice" disabled={pending} onClick={onAccuse}>{t('Accuser ce personnage','Accuse this character')}</button>}</>:<>
  {menu==='chat'&&questionButtons(true)}
