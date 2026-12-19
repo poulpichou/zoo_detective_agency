@@ -6,10 +6,12 @@ import {engineFor,type State} from './game';
 import {initialTrust,clampTrust,giftReaction} from '../dialogue/library';
 import {world} from '../world/content';
 import {parseCaseCode} from '../cases/generator';
-import {activeCase,resolveCase} from '../cases/index';
+import {activeCase,resolveCase,EXPLORATION_ID} from '../cases/index';
 import {itemById} from '../world/items';
 import type {Language,Copy} from '../world/model';
-export const SAVE_KEY='zda.save';
+export const SAVE_KEY='zda.save',EXPLORATION_SAVE_KEY='zda.exploration',SESSION_KEY='zda.session';
+export type Session='case'|'explore';
+const keyFor=(session:Session)=>session==='explore'?EXPLORATION_SAVE_KEY:SAVE_KEY;
 export type SavedView='world'|'city'|'place';
 export type SavedPanel='start'|'travel'|'talk'|'detective'|'search'|'accuse'|'settings'|'hq'|null;
 export type Snapshot={state:State;started:boolean;view:SavedView;lang:Language;panel:SavedPanel;destination:string;searchedObject:string|null;showHint:boolean};
@@ -39,9 +41,9 @@ export function validSnapshot(x:unknown):x is Snapshot{
  if(!(s.city===null||cities.includes(String(s.city)))||!(s.place===null||world.places.some(p=>p.id===s.place&&p.city===s.city))||!(s.npc===null||world.places.some(p=>p.id===s.place&&p.residents.includes(String(s.npc))))||s.arrived!==(s.city!==null))return false;
  return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
 }
-export function readSave(storage:StorageLike):{snapshot:Snapshot|null;error:boolean}{
+export function readSave(storage:StorageLike,session:Session='case'):{snapshot:Snapshot|null;error:boolean}{
  try{
-  const raw=storage.getItem(SAVE_KEY);if(!raw)return {snapshot:null,error:false};
+  const raw=storage.getItem(keyFor(session));if(!raw)return {snapshot:null,error:false};
   const data:unknown=JSON.parse(raw);
   if(!obj(data)||(data.version!==1&&data.version!==2&&data.version!==3)||!obj(data.snapshot)||!obj(data.snapshot.state))return {snapshot:null,error:true};
   const snapshot=data.snapshot;
@@ -60,12 +62,14 @@ export function readSave(storage:StorageLike):{snapshot:Snapshot|null;error:bool
   for(const n of world.residents.filter(n=>['chef-maki','peanut','grandpa-bamboo','momo','bella-basket','wukong','mango-mike','professor-juicy','coco','monkey-bolt','banana-bob','tiki','mr-cockadoodle','maggie-wings','sir-longlegs','maestro-peacock','melody','mr-ting',...newCities.residents.map(n=>n.id),...bearstone.residents.map(n=>n.id),...pirateRegion.residents.map(n=>n.id)].includes(n.id))){
    for(const key of ['trust','socialDone','messages','asked']){const record=state[key];if(obj(record)&&!Object.hasOwn(record,n.id))record[n.id]=key==='trust'?initialTrust(n):[];}
   }
-  if(!validSnapshot(snapshot))return {snapshot:null,error:true};
+  if(!validSnapshot(snapshot)||(snapshot.state.caseId===EXPLORATION_ID)!==(session==='explore'))return {snapshot:null,error:true};
   return {snapshot,error:false};
  }catch{return {snapshot:null,error:true}}
 }
-export function writeSave(storage:StorageLike,snapshot:Snapshot):boolean{
- try{storage.setItem(SAVE_KEY,JSON.stringify({version:3,snapshot}));return true}catch{return false}
+export function writeSave(storage:StorageLike,snapshot:Snapshot,session:Session='case'):boolean{
+ try{if((snapshot.state.caseId===EXPLORATION_ID)!==(session==='explore'))return false;storage.setItem(keyFor(session),JSON.stringify({version:3,snapshot}));return true}catch{return false}
 }
-export function loadLocal(){try{return readSave(localStorage)}catch{return {snapshot:null,error:true}}}
-export function saveLocal(snapshot:Snapshot){try{return writeSave(localStorage,snapshot)}catch{return false}}
+export function loadLocal(session:Session='case'){try{return readSave(localStorage,session)}catch{return {snapshot:null,error:true}}}
+export function saveLocal(snapshot:Snapshot,session:Session='case'){try{return writeSave(localStorage,snapshot,session)}catch{return false}}
+export function loadSession():Session{try{return localStorage.getItem(SESSION_KEY)==='explore'?'explore':'case'}catch{return 'case'}}
+export function saveSession(session:Session){try{localStorage.setItem(SESSION_KEY,session)}catch{/* Storage may be unavailable. */}}

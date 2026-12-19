@@ -1,16 +1,16 @@
 # Zoo Detective Agency
-P1.1 interaction prototype (not a complete investigation). Original art pending.
-## Windows
-Install Node.js 22 LTS or newer compatible with Vite 7 (22.12+). From repo root:
+Family detective adventure in French and English. P3.7: free exploration and existing Junior/Expert cases. See [continuation guide](doc/handoff.md) for the latest state.
+## Quick Windows / phone test
+Install Node.js 22.12+ (or a compatible newer LTS). In the repository:
 ```powershell
 npm ci
 npm run dev
 ```
-Open the URL printed by Vite. For phone testing on the same Wi-Fi, open the Network URL; allow Windows Firewall access on private networks if needed.
+On a phone connected to the same Wi-Fi as the PC, open the **Network** URL printed by Vite (typically http://192.168.x.x:5173). If Windows Firewall prompts, allow access on your private network only. Keep the terminal running. Select **Free exploration / Exploration libre** or start an investigation. Turn the phone to landscape. The Settings gear switches modes without losing either session.
+## Production build
 ```powershell
 npm test
 npm run build
 npm run preview
 ```
-PWA service worker is generated in production build; installation/offline caching requires a secure origin (localhost or HTTPS), not plain HTTP from a phone on LAN. No server required for gameplay after production assets are cached. P1.1 uses an in-memory state (refresh resets demo).
-See doc/project_status.md. Use the top ▣ button to compare overlay and split layouts. All art is placeholder; no case completion yet.
+Preview the production build using the Network URL printed by Vite (usually port 4173). LAN HTTP is sufficient for browser testing, not for the offline-installable PWA on a phone: serve the production build via HTTPS to enable the service worker and offline installation. Deployment and real-device installation testing are separate upcoming milestones. The current production precache contains the full illustrated world, so the first offline download is substantial.

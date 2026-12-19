@@ -58,3 +58,6 @@ See [world-map-integration.md](world-map-integration.md): approved panoramic art
 
 ## Landscape artwork — approved 2026-12-11
 The family confirms landscape (not portrait). [landscape-art.md](landscape-art.md) is authoritative and supersedes portrait-art.md and earlier conflicting margin/orientation guidance. Master ratio 2.1:1, 3024 x 1440 px target; 10% left/right and 5% top/bottom crop-safe margins, central 80% x 90% rectangle. Keep existing approved art and use adaptive framing. Apply to Panda Village onward.
+
+## P3.7 — Free exploration beta
+The start screen offers Free exploration alongside the existing case options. Settings switches between exploration and the current investigation; the active mode and two independent snapshots are restored across restarts. Exploration hides the turn counter, case objectives, investigation hints and accusation action, but preserves ordinary inventory, inspections, social interactions and the log. The existing map and scene navigation are unchanged in this release. The next UI tasks are full-screen map with pan/zoom and contextual travel confirmation; separate compact backpack/notebook tabs; sprite-facing refinement. LAN browser testing is supported by Vite's network URL; actual standalone offline installation requires HTTPS.

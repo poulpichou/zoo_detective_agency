@@ -5,19 +5,19 @@ import {adjustBag,quantity,startingBag,itemById,type Bag,type ItemId} from '../w
 import {world} from '../world/content';
 import {copy,type World,type Copy,type CityId,type PlaceId,type ObjectId,type NpcId,type Sauce} from '../world/model';
 import {parseCaseCode} from '../cases/generator';
-import {activeCase,resolveCase} from '../cases/index';
+import {activeCase,resolveCase,EXPLORATION_ID} from '../cases/index';
 import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};
 export type Message={speaker:'npc'|'detective';text:Copy};
 export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy}[]};
 export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
-const record=(s:State,text:Copy,cost=1):State=>({...s,turn:s.turn+cost,feedback:text,log:[...s.log,{turn:s.turn+cost,text}]});
+const record=(s:State,text:Copy,cost=1):State=>({...s,turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),feedback:text,log:[...s.log,{turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),text}]});
 export function createEngine(w:World,c:CaseDefinition){
  const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,dossier:[],marks:{},verified:[],turn:0,arrived:false,city:null,place:null,npc:null,seed,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
  const catalog=dossierCatalog(w,c);
  const addEntry=(s:State,id:string,cost:number)=>{const entry=catalog.find(e=>e.id===id);return !entry||s.dossier.some(e=>e.id===id)?s.dossier:[...s.dossier,{...entry,city:s.city!,place:s.place!,turn:s.turn+cost}]};
  const usable=(s:State,e:Evidence)=>s[e]&&(s.difficulty==='junior'||!c.analyses?.[e]||s.verified.includes(e));
- const won=(s:State)=>s.arrested&&c.requirements[s.difficulty].every(e=>usable(s,e));
+ const won=(s:State)=>c.id!==EXPLORATION_ID&&s.arrested&&c.requirements[s.difficulty].every(e=>usable(s,e));
  const budget=(s:State)=>c.budgets[s.difficulty];
  const medal=(s:State)=>s.turn<=budget(s)?'gold':s.turn<=budget(s)*2?'silver':'bronze';
  const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
@@ -100,6 +100,7 @@ export function createEngine(w:World,c:CaseDefinition){
    return record({...s,bag:adjustBag(s.bag,'hotdog-'+a.sauce,1),messages:append(s,npc,question,response)},question,0);
   }
   if(a.type==='accuse'){
+   if(c.id===EXPLORATION_ID)return s;
    if(a.suspect!==npc||!usable(s,a.justification)||s.arrested)return s;
    if(npc!==c.culprit||!c.arrestEvidence[s.difficulty].includes(a.justification))return record({...s,trust:trust(-1)},copy('Accusation refusée. Continue ton enquête !','Accusation rejected. Keep investigating!'));
    return record({...s,arrested:true},c.admission);

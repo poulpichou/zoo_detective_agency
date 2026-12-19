@@ -94,3 +94,5 @@ Six city-level destinations, 36 scenes and 32 residents are now included in the 
 P3.5 Bearstone: 4 cities, 18 locations and 12 residents; see bearstone-art.md and handoff.md. All 38 tests and PWA build passed; all 34 new runtime WebP assets are precached. Atlas pin positions are provisional. Legacy case generation unchanged.
 
 P3.6 Pirate region: five explorable cities, 28 locations, 21 residents, 56 hotspots; see pirate-region-art.md. 42 tests and PWA build passed; all 54 new runtime WebP assets precached. Secret access gameplay and new case pool pending.
+
+P3.7 free exploration beta: new independent exploration session, no case rules or turn costs, all implemented cities accessible, generic interactions intact, separate local saves and remembered mode, legacy investigations preserved. 45 tests and production build passed. Phone browser testing instructions in README; actual device/HTTPS installation not yet verified. UI polish precedes new deduction/pursuit gameplay.

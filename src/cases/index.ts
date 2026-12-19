@@ -1,5 +1,8 @@
 import {goldenPickle} from './goldenPickle';
 import {generateCase,parseCaseCode} from './generator';
-import {world} from '../world/content';
+import type {CaseDefinition} from './model';
+import {copy,world} from '../world/content';
 export const activeCase=goldenPickle;
-export function resolveCase(id:string){if(id===goldenPickle.id)return goldenPickle;const seed=parseCaseCode(id);return seed===null?null:generateCase(world,seed,Number(id.trim()[3]));}
+export const EXPLORATION_ID='free-exploration';
+export const explorationCase:CaseDefinition={id:EXPLORATION_ID,title:copy('Exploration libre','Free exploration'),briefing:copy('Explore le monde à ton rythme !','Explore the world at your own pace!'),treasure:{name:'',image:''},startCity:'zootown',culprit:'',dialogues:{},searches:{},requirements:{junior:[],expert:[]},arrestEvidence:{junior:[],expert:[]},budgets:{junior:0,expert:0},hints:[],admission:copy('','')};
+export function resolveCase(id:string){if(id===EXPLORATION_ID)return explorationCase;if(id===goldenPickle.id)return goldenPickle;const seed=parseCaseCode(id);return seed===null?null:generateCase(world,seed,Number(id.trim()[3]));}
