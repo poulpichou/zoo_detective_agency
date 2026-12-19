@@ -28,3 +28,8 @@
 
 .map-art-frame.panda-art,.location-art-frame.panda-art{width:max(100cqw,210cqh);height:max(100cqh,47.61905cqw)}
 .location-art-frame.panda-art .sprite-character{bottom:8%;height:55%}
+
+/* Local city exits: triangular direction markers distinct from circular place hotspots. */
+.city-neighbor{position:absolute;left:var(--exit-x);z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;max-width:130px;padding:5px 7px;background:#203b37ee;border:1px solid #f0d18e;border-radius:7px;color:#fff1c9;box-shadow:0 2px 6px #142d3290;white-space:nowrap;font-size:11px;font-weight:750;line-height:1.2}.city-neighbor .neighbor-triangle{display:block;flex:0 0 17px;width:17px;height:17px;background:#ffda85;clip-path:polygon(50% 0,100% 100%,0 100%)}.city-neighbor.left .neighbor-triangle{transform:rotate(-90deg)}.city-neighbor.right .neighbor-triangle{transform:rotate(90deg);order:2}.city-neighbor.down .neighbor-triangle{transform:rotate(180deg)}.city-neighbor .neighbor-name{overflow:hidden;text-overflow:ellipsis}.city-neighbor:hover,.city-neighbor:focus-visible{background:#426050}
+
+@media (orientation:landscape) and (min-aspect-ratio: 3/2) and (max-aspect-ratio: 12/5){.city-neighbor{left:clamp(calc((100% - 100cqw)/2 + 66px + env(safe-area-inset-left)),var(--exit-x),calc((100% + 100cqw)/2 - 66px - env(safe-area-inset-right)))}}

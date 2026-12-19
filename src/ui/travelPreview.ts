@@ -1,7 +1,8 @@
+import {travelCostFor} from '../world/neighbors';
 import type {AtlasPoint} from '../world/atlasRoutes';
 import type {Point,Size} from './mapCamera';
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
-export function previewCost(current:string|null,destination:string,base:number,exploring:boolean){return exploring||current===destination?0:base}
+export function previewCost(current:string|null,destination:string,base:number,exploring:boolean){return travelCostFor(current,destination,base,exploring)}
 // Rounded joins follow the authored schematic waypoints. Coordinates are in screen pixels so dashes stay constant across zoom levels.
 export function routePath(points:AtlasPoint[],size:Size):string{
  if(points.length<2)return '';

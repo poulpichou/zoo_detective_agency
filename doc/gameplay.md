@@ -103,3 +103,6 @@ Le joueur choisit une affaire originale ou générée, puis Junior/Expert. Un co
 
 ## P2.6 — Validation avant partie
 Toute nouvelle affaire est contrôlée automatiquement dans les deux difficultés. Le solveur recherche une solution réellement exécutable par le moteur, sans supposer un inventaire disponible ni une confiance favorable. Si une affaire requiert exclusivement un cadeau consommable ou une interaction à confiance minimale, sans chemin indépendant, elle est refusée. Une affaire non validée ne démarre pas; le joueur peut choisir un autre code ou une nouvelle affaire surprise. Cette politique conservatrice garantit le socle actuel à preuves monotones, pas encore les futurs systèmes de déplacement temporel ou de dépendances récupérables complexes.
+
+## P3.10 — Déplacements locaux
+Un lien direct de proximité déclaré dans neighbors.ts coûte zéro tour, depuis la vue de ville ou la carte du monde. Les autres déplacements conservent le coût de destination existant; la proximité régionale seule ne suffit pas, et les liens ne sont pas transitifs. Les passages publics relient les trois secteurs de Zootown, Iron Gate–Iron Mine–Toyforge, Bearstone Gate à ses trois voisines et Pirate Village à Pirate Ship. Les deux passages sous-marins sont disponibles en exploration libre uniquement; aucune nouvelle règle de déblocage secret ou de génération d'affaires.

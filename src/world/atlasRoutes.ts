@@ -1,4 +1,5 @@
 import {atlasCities} from './atlas';
+import {isLocalConnection} from './neighbors';
 import type {CityId} from './model';
 export type AtlasPoint={x:number;y:number};
 // Visual guide network only. Coordinates use the same padded panorama transform as atlasCities.
@@ -32,6 +33,7 @@ export function atlasRoute(from:CityId|null,to:CityId|null):AtlasPoint[]{
  if(!from||!to||from===to||!atlasCities.some(c=>c.id===from)||!atlasCities.some(c=>c.id===to))return [];
  // Resolve one direction canonically to keep visual paths reversible in either direction.
  if(from>to)return atlasRoute(to,from).reverse();
+ if(isLocalConnection(from,to,true))return [nodes[from],nodes[to]];
  const dist=new Map<string,number>([[from,0]]),prev=new Map<string,string>(),pending=new Set(Object.keys(nodes));
  while(pending.size){
   const id=[...pending].sort((a,b)=>(dist.get(a)??Infinity)-(dist.get(b)??Infinity)||a.localeCompare(b))[0];

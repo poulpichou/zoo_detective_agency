@@ -3,6 +3,7 @@ import {genericRules,giftReaction,initialTrust,clampTrust,questions} from '../di
 import type {DialogueContext} from '../dialogue/contracts';
 import {adjustBag,quantity,startingBag,itemById,type Bag,type ItemId} from '../world/items';
 import {world} from '../world/content';
+import {travelCostFor} from '../world/neighbors';
 import {copy,type World,type Copy,type CityId,type PlaceId,type ObjectId,type NpcId,type Sauce} from '../world/model';
 import {parseCaseCode} from '../cases/generator';
 import {activeCase,resolveCase,EXPLORATION_ID} from '../cases/index';
@@ -43,7 +44,7 @@ export function createEngine(w:World,c:CaseDefinition){
   if(a.type==='travel'){
    const city=w.cities.find(x=>x.id===(a.city||c.startCity)&&x.background);
    if(!city||city.id===s.city)return s;
-   return record({...s,arrived:true,city:city.id,place:null,npc:null},copy('Arrivée à '+city.name.fr+'.','Arrived in '+city.name.en+'.'),city.travelCost);
+   return record({...s,arrived:true,city:city.id,place:null,npc:null},copy('Arrivée à '+city.name.fr+'.','Arrived in '+city.name.en+'.'),travelCostFor(s.city,city.id,city.travelCost,s.caseId===EXPLORATION_ID));
   }
   if(a.type==='visit'){
    const place=w.places.find(x=>x.id===a.place&&x.city===s.city);
