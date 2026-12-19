@@ -1,0 +1,85 @@
+Autres notes Zoo Detective Agency
+
+# Notes sur les mondes
+## Sand world
+Monde de maman.
+On pourrait imaginer un univers autour d'un cirque ambulant volant avec 3 dirigeables inspiration steampunk, dont le principle, a des touches d'un dinosaure. C'est un cirque ambulant traditionnel, avec comme but de divertir.
+On peut faire une identite visuelle forte, on reste simple, le style dirigeable un peu steampunk et une couleur bien choisie, pas encore vraiment prise dans les autres mondes.
+Ce cirque s'implante a la base dans le monde du sable et du soleil, les tonalites colores iront bien avec le style.
+Il faudra une narration: ce cirque ambulant doit avoir une histoire, une raison, des traditions, le tout amusant, il faut de l'humour et de l'absurde.
+Il s'appelera le piou circus.
+En terme de vue d'ensemble, on aura
+1/ la vue des trois dirigeables dans le ciel, dont le plus gros devant.
+2/ une vue de l'interieur du dirigeable principal (elle meme une vue d'ensemble donc)
+3/ une vue de quelques plus petits aeronefs qui accompagne la flotte.
+Chaque vue d'ensemble donnera lieu a 4/5 vues rapprochees.
+Le logo du circus sera une petite feuille qui tourne sur elle meme avec un contour rond elegant.
+Les habitants de ce monde seront un maitre de ceremonie facon greatest showman et des acrobates etc. Evitons juste d'avoir trop de couleurs differentes, on fixe une couleur et un theme et on s'y tient.
+Ce monde de "3 villes" sera connecte, ou en tout cas tres proche du monde du "sable" qui est d'inspiration Paris.
+
+## Monde du sable.
+Inspiration Paris.
+Musee avec un dinosaure et un mamouth facon la galarie d'anatomie du jardin des plantes.
+Reference au prestique de Paris dans une ville.
+
+Attache a cette ville, une ville un peu rocheuse, comme dans dune (sietch).
+Des habitant reclus comme des moines peut-etre ? Ils vivent de manière simple et refusent le progres.
+
+## Ice land and moutains
+On rajoute une ville mitoyenne a la SnowFlakes: School High (ecole qu'on voit déjà).
+School High -> une ecole au sommet d'une montagne, inspiration Montana (Zugerberg)
+Les habitants ont des petits polos elegant bleus fonces ou rouge ou blanc.
+Un grand refectoire facon Poudlard.
+Des salles pour apprendre.
+Un auditorium pour apprendre a chanter et faire des spectacles.
+
+On rajoute une ville mitoyenne ou les gens ont tellement froid qu'ils lisent et font des bandes dessinees toute la journee.
+
+Le monde des marmottes
+Monde entierement sous-terrain en 2D avec des galeries pour changer un peu (on va essayer pour voir...)
+
+## The Valley
+Music land -> déjà fait.
+En fait, on pourrait placer cette ville proche de la mine (pour l'associer au monde de Basile). Juste dans la vallee en bas de la montagne de la mine par exemple.
+
+Woodworks -> ville de sculpteurs
+
+Freeroom -> to come. A moins qu'on ait 2 idees de villes de plus pour le the valley.
+
+Les villes de la vallees sont un peu faiblement connectees. Il faudrait trouver quelque chose.
+
+
+# Notes sur le gameplay
+- le carnet devrait pouvoir aider le joueur a faire son enquete. On pourrait imaginer une sorte de cluedo conceptuellement, avec des listes de suspects, potentiellement pas toute debloquee au debut (on les voit quand meme mais sans savoir qui ils sont, et quand on les rencontre / quand on est rancarde, ils sont debloque et apparaissent).
+- quand je dis une sorte de Cluedo, c'est parce que les indices vont permettre d'eliminer des joueurs/regions etc. On va storer les indices a gauche par exemple; puis la table sera a droite. Chaque indices permet d'eliminer des possibilite. La difficulte est que certaines personnes peuvent mentir. En revanche les objects ne mentent pas. les informations collectees sont displayees comme des items dans la liste d'info. On peut les activer/desactiver pour voir l'impact sur la liste par exemple.
+- il faudrait qu'on ait une sorte de reflexion logique, de deduction dans le jeu. On peut trouver des caractéristiques qui permettent de trouver des groupes de coupables possibles : exemple, presence de bois, presente de poil gris, presence d'une plume, de sable, de fil, etc. ces indices donne une information et permettent d'eliminer des gens/cibler un groupe.
+- il faut rendre plus visuel les conditions de victoires: temoins, preuves, mobile etc. qu'on debloque au fur et a mesure peut-etre?
+- il faudrait reflechir a comment hinter que le voleur est dans les parages, ou l'a été récemment etc.
+
+# Notes sur les interactions/UI
+- quand on clique sur une ville sur la carte, la carte trace en pointille un chemin qui s'appelle a etre le notre, entre notre point et le point de destination
+- le bouton de confirmation pour valider le voyage a la ville doit etre juste en dessous de la ou on clique pour que ce soit pratique
+- beaucoup de villes sont en fait mitoyennes, et voyager de l'une a l'autre devrait se faire plus facilement et probablement gratuitement. Dans les images de vue d'ensembles des villes, on aura les ronds pour les "vues rapporchees" et des triangles (comme des fleches), souvent sur les bords, pour changer de vue d'ensemble et aller dans la ville mitoyenne sans avoir a repasser car la carte du monde.
+- les sprites regardent partiquement tous a droite en ce moment. Si on les place dans la partie gauche d'une image, ca va; si c'est a droite, il faudrait prendre l'image symetrique selon l'axe X pour ne pas qu'ils regardent hors champ.
+- le menu avec les objects doit etre beaucoup plus compact, essayons de faire rentrer tout sans avoir a scroller. Il faut pratiquement jamais avoir a scroller.
+- le log rappelle ce qu'on a appris, mais highlights les choses importantes.
+- la vue du monde est bizarre. La carte n'occupe pas tout l'ecran, mais devrait. On n'a pas besoin du bouton avec la liste des villes en bas a gauche. Fais juste des onglets avec des icons, c'est modernes et plus pratique.
+- fais un onglet
+- splittons le sac a dos en plusieurs onglet, cliquables depuis n'importe ou: on aura sac a dos (enqueteurs ZDA, resume rapide de l'enigme, objects), carnet (page avec les infos logiques collectees, et leur applications/le process de deduction visuel).
+- il faut un fond d'ecran sympa pour le sac a dos, et un fond d'ecran sympa pour le carnet, comme si on etait dedans.
+- il serait bien d'avoir un text2speach pour que les personnages parlent plutot qu'on doivent lire les dialogues. Si on fait ca, il faudrait utilises des voix differentes.
+- les sprites ont pour l'instant qu'une emotions possibles. On pourrait decliner pour avoir une petite palette d'emotions simples.
+
+
+# Notes sur la release
+Il faut une app independente et facile a installer.
+Si besoin, on veut faire une petite page de chargement quand je veux se lance.
+J'ai un jeu dans lequel la carte du monde est un peu flottante en fonction de l'inclinaison du telephone, c'est interessant, et ca ajoute un cote pro sur la finition du jeu.
+Dans ce jeu, on met aussi zoomer sur la map, c'est interessant. Une vue de base de la map est seulement 1/4 de la map totale.
+Il y a des noms sur les villes, ca peut donner des idees aussi. On pourrait savoir a l'avance que certains personnages se trouvent a un endroits donne, grace au briefing de la ZDA au debut, puis grace a un deblocage progressif ensuite en fonction de ce qu'on trouve.
+Quand on s'apprete a se deplacer, le jeu trace en pointille un iteneraire.
+
+
+
+
+

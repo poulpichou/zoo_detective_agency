@@ -10,7 +10,7 @@ export const atlasCities=[
  ['freiroom','freiroom','The Valley',43,38],['sneaker-city','Sneaker City','The Valley',36,29],['music-town','Music Town','The Valley',43,27],['honey-hollow','Honey Hollow','The Valley',50,47],['woodwork','Woodwork','The Valley',35,51],
  ['zootown','District','Grand Central',15,40],['main-street','Main Street','Grand Central',19,31],['squirrel-park','Squirrel Park','Grand Central',28,40],
  ['stoneworks','Stoneworks','Bearstone',62,59],['bearstone-gate','Bearstone Gate','Bearstone',67,60],['acropolis','Acropolis','Bearstone',67,53],['pilgrim-village','Pilgrim Village','Bearstone',72,61],
- ['coconut-bay','Coconut Bay','Coconut Islands',40,79],['turtle-island','Turtle Island','Coconut Islands',14,82],['coral-cove','Coral Cove','Coconut Islands',80,84]
+ ['pirate-village','Pirate Village','Coconut Islands',40,79],['pirate-ship','Pirate Ship','Coconut Islands',48,77],['turtle-bay','Turtle Bay','Coconut Islands',14,82],['secret-dock','Secret Dock','Coconut Islands',20,86],['spy-turtle-lab','Spy Turtle Lab','Coconut Islands',27,83]
 ].map(([id,name,region,x,y])=>({id:id as string,name:name as string,region:region as string,x:(100+(x as number)*16.72)/1872*100,y:(56+(y as number)*9.41)/1053*100}));
 export const atlasImage='/assets/maps/world.webp';
 // Planning graph only, not yet used by the case engine. All journeys are direct or transfer routes.
