@@ -1,0 +1,31 @@
+import {expect,test} from 'vitest';
+import {DeviceSpeech,localVoices,voiceProfile,readSpeechEnabled,writeSpeechEnabled} from './deviceSpeech';
+import type {SpeechLine} from './contracts';
+const voice=(name:string,lang:string,localService=true):SpeechSynthesisVoice=>({name,voiceURI:name,lang,localService,default:false});
+const voices=[voice('FR B','fr-CH'),voice('FR A','fr-FR'),voice('Online French','fr-FR',false),voice('English','en-GB')];
+const line=(speakerId='morris',language:'fr'|'en'='fr'):SpeechLine=>({id:speakerId,speakerId,language,text:'Hello!'});
+test('only explicitly local voices in the current language are eligible',()=>{
+ expect(localVoices(voices,'fr').map(v=>v.name)).toEqual(['FR A','FR B']);
+ expect(localVoices(voices,'en').map(v=>v.name)).toEqual(['English']);
+ expect(voiceProfile([voices[2]],'morris','fr')).toBeNull();
+ expect(voiceProfile(voices,'morris','fr')).toEqual(voiceProfile([...voices].reverse(),'morris','fr'));
+ expect(voiceProfile(voices,'detective','fr')).not.toEqual(voiceProfile(voices,'morris','fr'));
+});
+test('speech queues visible lines synchronously, uses language voice, and can be cancelled',async()=>{
+ const queued:SpeechSynthesisUtterance[]=[],events:string[]=[];
+ const speech=new DeviceSpeech({getVoices:()=>voices,speak:u=>{events.push('speak');queued.push(u)},cancel:()=>events.push('cancel'),addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+ speech.play([line('detective'),line('morris')]);expect(events).toEqual(['cancel','speak','speak']);
+ expect(queued.map(u=>u.voice?.localService)).toEqual([true,true]);
+ expect(queued.map(u=>u.lang.startsWith('fr'))).toEqual([true,true]);
+ const pending=speech.speak(line('morris','en'));expect(queued.at(-1)?.lang).toBe('en-GB');
+ speech.stop();await pending;expect(events.at(-1)).toBe('cancel');
+});
+test('unsupported, no local voices and errors fall back silently',async()=>{
+ const silent=new DeviceSpeech(null,null);expect(silent.available('fr')).toBe(false);await silent.speak(line());silent.stop();
+ let spoke=false;const noLocal=new DeviceSpeech({getVoices:()=>[voices[2]],speak:()=>{spoke=true},cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+ expect(noLocal.available('fr')).toBe(false);await noLocal.speak(line());expect(spoke).toBe(false);
+});
+test('speech preference is enabled by default and persisted independently of case saves',()=>{
+ const store=new Map<string,string>(),storage={getItem:(k:string)=>store.get(k)||null,setItem:(k:string,v:string)=>{store.set(k,v)}};
+ expect(readSpeechEnabled(storage)).toBe(true);writeSpeechEnabled(storage,false);expect(readSpeechEnabled(storage)).toBe(false);writeSpeechEnabled(storage,true);expect(readSpeechEnabled(storage)).toBe(true);
+});
