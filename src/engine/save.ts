@@ -13,7 +13,7 @@ export const SAVE_KEY='zda.save',EXPLORATION_SAVE_KEY='zda.exploration',SESSION_
 export type Session='case'|'explore';
 const keyFor=(session:Session)=>session==='explore'?EXPLORATION_SAVE_KEY:SAVE_KEY;
 export type SavedView='world'|'city'|'place';
-export type SavedPanel='start'|'travel'|'talk'|'detective'|'search'|'accuse'|'settings'|'hq'|null;
+export type SavedPanel='start'|'travel'|'talk'|'detective'|'backpack'|'notebook'|'search'|'accuse'|'settings'|'hq'|null;
 export type Snapshot={state:State;started:boolean;view:SavedView;lang:Language;panel:SavedPanel;destination:string;searchedObject:string|null;showHint:boolean};
 type StorageLike=Pick<Storage,'getItem'|'setItem'>;
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -39,7 +39,7 @@ export function validSnapshot(x:unknown):x is Snapshot{
  const messages=s.messages,asked=s.asked;
  if(!npcs.every(id=>Array.isArray(messages[id])&&(messages[id] as unknown[]).every(m=>obj(m)&&['npc','detective'].includes(String(m.speaker))&&text(m.text))&&strings(asked[id],rules.dialogueRules(id).map(d=>d.id))))return false;
  if(!(s.city===null||cities.includes(String(s.city)))||!(s.place===null||world.places.some(p=>p.id===s.place&&p.city===s.city))||!(s.npc===null||world.places.some(p=>p.id===s.place&&p.residents.includes(String(s.npc))))||s.arrived!==(s.city!==null))return false;
- return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
+ return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','backpack','notebook','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
 }
 export function readSave(storage:StorageLike,session:Session='case'):{snapshot:Snapshot|null;error:boolean}{
  try{

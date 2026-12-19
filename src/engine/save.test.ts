@@ -54,3 +54,10 @@ test('v2 evidence and testimony migrate to protected dossier without fabricated 
  const storage=store();storage.setItem(SAVE_KEY,JSON.stringify({version:2,snapshot:{state:legacy,started:true,view:'place',lang:'fr',panel:'talk',destination:'snowflake',searchedObject:null,showHint:false}}));
  const restored=readSave(storage);expect(restored.error).toBe(false);expect(restored.snapshot?.state.dossier.map(e=>e.id)).toEqual(['search:bench','talk:morris:seen']);expect(restored.snapshot?.state.dossier.every(e=>e.turn===null)).toBe(true);
 });
+test('separate personal panels and legacy detective panel preserve the same save state',()=>{
+ const state=initial(),storage=store();
+ for(const panel of ['backpack','notebook','detective'] as const){
+  const snapshot:Snapshot={state,started:true,view:'world',lang:'fr',panel,destination:'snowflake',searchedObject:null,showHint:false};
+  expect(writeSave(storage,snapshot)).toBe(true);expect(readSave(storage)).toEqual({snapshot,error:false});
+ }
+});
