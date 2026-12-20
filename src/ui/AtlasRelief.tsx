@@ -5,10 +5,11 @@ import {createDepthRenderer} from './atlasDepthRenderer';
 import type {Size} from './mapCamera';
 import type {Tilt} from './mapTilt';
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
-export function AtlasDepth({frame,tilt,active,paused}:{frame:Size;tilt:Tilt;active:boolean;paused:boolean}){
+export function AtlasDepth({frame,tilt,active,paused,onReady}:{frame:Size;tilt:Tilt;active:boolean;paused:boolean;onReady:(ready:boolean)=>void}){
  const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createDepthRenderer>>(null),latest=useRef({frame,tilt,paused}),phase=useRef(0);
  latest.current={frame,tilt,paused};
  const [ready,setReady]=useState(false);
+ useEffect(()=>{onReady(active&&ready)},[active,ready,onReady]);
  const draw=()=>{const {frame,tilt}=latest.current;return renderer.current?.draw(frame,tilt,phase.current)??false};
  useEffect(()=>{
   if(!active)return;

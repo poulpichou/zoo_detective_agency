@@ -18,5 +18,5 @@ export function BetaStatus({beta,lang,details=false}:{beta:BetaState;lang:Langua
 
 export function UpdateGate({phase,lang}:{phase:UpdatePhase;lang:Language}){
  const fr=lang==='fr',labels={checking:fr?'Recherche de mise à jour…':'Checking for updates…',downloading:fr?'Téléchargement de la mise à jour…':'Downloading update…',applying:fr?'Redémarrage du jeu…':'Restarting game…'};
- return <section className="landscape-gate update-gate" role="status"><img src={assetUrl('/icon.svg')} alt=""/><strong>Zoo Detective Agency</strong><p>{labels[phase]}</p><span className="beta-spinner" aria-hidden="true"/></section>;
+ return <section className="landscape-gate update-gate" role="status"><img src={assetUrl('/icons/raccoon-192.png')} alt=""/><strong>Zoo Detective Agency</strong><p>{labels[phase]}</p><span className="beta-spinner" aria-hidden="true"/></section>;
 }

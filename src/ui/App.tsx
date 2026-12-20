@@ -28,7 +28,7 @@ export function App(){
  const lang=loadLocal(session).snapshot?.lang||'fr',fr=lang==='fr';
  useEffect(()=>{if(portrait||beta.phase)speech.stop()},[portrait,beta.phase,speech]);
  return <><div hidden={portrait||!!beta.phase} inert={portrait||!!beta.phase}><GameSession key={session} session={session} onSwitch={switchSession} speech={speech} speechEnabled={speechEnabled} onSpeechEnabled={changeSpeech} beta={beta} blocked={portrait||!!beta.phase}/></div>
- {beta.phase?<UpdateGate phase={beta.phase} lang={lang}/>:portrait?<section className="landscape-gate" aria-label={fr?'Mode paysage requis':'Landscape required'}><img src={assetUrl('/icon.svg')} alt=""/><span className="rotate-phone" aria-hidden="true">↻</span><strong>{fr?'Tourne ton téléphone':'Rotate your device'}</strong><p>{fr?'ZDA se joue en paysage.':'ZDA is played in landscape.'}</p><button onClick={()=>void immersiveLandscape()}>{fr?'Plein écran':'Full screen'}</button></section>:null}</>;
+ {beta.phase?<UpdateGate phase={beta.phase} lang={lang}/>:portrait?<section className="landscape-gate" aria-label={fr?'Mode paysage requis':'Landscape required'}><img src={assetUrl('/icons/raccoon-192.png')} alt=""/><span className="rotate-phone" aria-hidden="true">↻</span><strong>{fr?'Tourne ton téléphone':'Rotate your device'}</strong><p>{fr?'ZDA se joue en paysage.':'ZDA is played in landscape.'}</p><button onClick={()=>void immersiveLandscape()}>{fr?'Plein écran':'Full screen'}</button></section>:null}</>;
 }
 function GameSession({session,onSwitch,speech,speechEnabled,onSpeechEnabled,beta,blocked}:{session:Session;onSwitch:(s:Session)=>void;speech:DeviceSpeech;speechEnabled:boolean;onSpeechEnabled:(enabled:boolean)=>void;beta:BetaState;blocked:boolean}){
  const exploring=session==='explore';

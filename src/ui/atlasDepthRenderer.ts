@@ -42,7 +42,7 @@ export function createDepthRenderer(canvas:HTMLCanvasElement,image:HTMLImageElem
  };
  const art=texture(0,'u_art');gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
  const map=makeDepthTexture(),field=texture(1,'u_depth');gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,map.width,map.height,0,gl.RGBA,gl.UNSIGNED_BYTE,map.bytes);
- const shift=gl.getUniformLocation(program,'u_shift'),cloud=gl.getUniformLocation(program,'u_cloud');
+ const shift=gl.getUniformLocation(program,'u_shift'),cloud=gl.getUniformLocation(program,'u_cloud');let checked=false;
  return {
   draw(frame:Size,tilt:Tilt,phase:number){
    if(gl.isContextLost()||frame.width<=0||frame.height<=0)return false;
@@ -52,7 +52,7 @@ export function createDepthRenderer(canvas:HTMLCanvasElement,image:HTMLImageElem
    else gl.viewport(0,0,width,height);
    const d=depthOffset(1,tilt,frame);
    gl.uniform2f(shift,d.x/frame.width,d.y/frame.height);gl.uniform1f(cloud,Math.sin(phase)*2.4/frame.width);
-   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return gl.getError()===gl.NO_ERROR;
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!checked){checked=true;return gl.getError()===gl.NO_ERROR}return true;
   },
   dispose(){gl.deleteTexture(art);gl.deleteTexture(field);gl.deleteBuffer(buffer);gl.deleteProgram(program)}
  };
