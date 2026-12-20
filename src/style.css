@@ -63,3 +63,8 @@
 .world-map-plane{position:absolute;inset:0;transform-origin:center}
 .atlas-controls button[aria-pressed=true]{background:#806637;border-color:#ffe1a0}
 @media(max-height:310px){.atlas-controls button{width:36px;height:36px}.atlas-controls{gap:3px;grid-template-columns:repeat(2,36px)}}
+
+/* Smooth depth warp of the approved panorama; markers/routes remain on the original plane. */
+.atlas-depth{position:absolute;inset:0;pointer-events:none;overflow:hidden}.depth-canvas{display:block;width:100%;height:100%;pointer-events:none}.depth-water{position:absolute;background:radial-gradient(ellipse at 45% 52%,#c9f5f14f 0%,#b3f6f52a 22%,transparent 70%);mask-image:radial-gradient(ellipse closest-side,#000,transparent);animation:atlas-water-shimmer 9s ease-in-out infinite;animation-delay:var(--water-delay);mix-blend-mode:screen}.depth-paused .depth-water{animation-play-state:paused}
+@keyframes atlas-water-shimmer{0%,100%{opacity:.18;transform:translateX(-4%)}50%{opacity:.65;transform:translateX(4%)}}
+@media(prefers-reduced-motion:reduce){.atlas-depth{display:none}}

@@ -1,4 +1,5 @@
 import {assetUrl} from './assetUrl';
+import {AtlasDepth} from './AtlasDepth';
 import {useMapTilt} from './useMapTilt';
 import {projectTilt,tiltTransform,unprojectTilt} from './mapTilt';
 import {useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
@@ -59,6 +60,7 @@ export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:Cit
   <div ref={surface} className="world-map-surface" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={end} onLostPointerCapture={end} onClickCapture={e=>{if(suppressClick.current&&e.detail!==0){e.preventDefault();e.stopPropagation();suppressClick.current=false}}} onClick={e=>{if(!(e.target as Element).closest('button'))setSelected(null)}}>
    <div className="world-map-plane" style={{transform:tiltTransform(tilt)}}>{frame&&<div className="world-map-frame" style={frame}>
     <img src={assetUrl(atlasImage)} alt={t('Carte illustrée du monde de ZDA','Illustrated ZDA world map')} draggable={false}/>
+    <AtlasDepth frame={frame} tilt={tilt} active={motion.active} paused={!interactive||!!selected}/>
     {route&&<svg className="atlas-route" viewBox={'0 0 '+frame.width+' '+frame.height} aria-hidden="true"><path d={route} className="route-shadow"/><path d={route} className="route-line"/></svg>}
     {atlasCities.map(c=><button key={c.id} data-city={c.id} className={'atlas-pin'+(liveIds.has(c.id)?' atlas-live':'')+(city===c.id?' atlas-current':'')+(selected===c.id?' atlas-selected':'')} style={{left:c.x+'%',top:c.y+'%'}} aria-label={c.name} aria-pressed={current?.id===c.id} onFocus={e=>{if(viewport&&camera&&frame&&e.currentTarget.matches(':focus-visible')){const {x,y}=projectTilt({x:frame.left+c.x/100*frame.width,y:frame.top+c.y/100*frame.height},viewport,tilt);if(x<18||x>viewport.width-18||y<45||y>viewport.height-18)setCamera(clampCamera({...camera,...cityPoint(c.id)},viewport))}}} onClick={()=>setSelected(c.id)}><span className="atlas-dot"/>{labels[c.id]&&!(popup&&c.id===current?.id)&&<span className={'atlas-label '+labels[c.id].side} style={{width:labels[c.id].width}}>{c.name}</span>}</button>)}
    </div>}</div>

@@ -11,6 +11,12 @@ npm run beta:verify
 npm run preview
 ```
 The build verifier checks standalone manifest, PNG icon dimensions and inclusion of every shipped HTML/JS/CSS/SVG/WebP/PNG/manifest resource in the precache (SW infrastructure is verified by the generated worker). Build output is dist/ (gitignored). The current initial offline download is about 245.6 MB, so use Wi-Fi and sufficient free storage. The game can be explored before the download finishes, but do not disconnect until “Monde disponible hors ligne” / “World available offline” appears in the start screen or Settings. Data/images are cached per browser origin/scope. Moving to a different host or clearing site data does not copy existing saves. An installed PWA can work without the server afterward, subject to OS/browser storage eviction. The cached build supports offline play; voices require local OS voices.
+## One-command Windows rebuild/restart (P3.17)
+Once dependencies are installed and Tailscale Serve is already configured on port 4173, run from the repository root:
+```powershell
+.\scripts\build_and_restart.ps1
+```
+The script discovers the machine's Tailscale DNS name (including the standard installation path if not in PATH), builds the production bundle, verifies the offline manifest, stops only a verified preview process belonging to this repository, and starts a hidden loopback preview on port 4173. It refuses to kill unrelated port owners. It prints the URLs after checking readiness and keeps stdout/stderr in node_modules/.zda-preview/. If automatic hostname discovery fails, pass `-AllowedHost "your-pc.your-tailnet.ts.net"`; no public exposure or global host-check bypass is enabled. Existing Tailscale Serve and saves are unchanged. If the old foreground preview is using the current terminal, Ctrl+C first or run the script in a second terminal. The Windows-specific process-management path has not been executed in the Linux development environment.
 ## Option A — Private HTTPS beta (recommended if keeping the family world private)
 Install Tailscale on Windows and the test phone, sign in to the same trusted tailnet and enable HTTPS on the tailnet when prompted. With the production server still running on the PC (port 4173), open a second PowerShell:
 ```powershell
