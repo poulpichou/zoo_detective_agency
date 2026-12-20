@@ -1,11 +1,19 @@
 import type {Point,Size} from './mapCamera';
 export type Tilt=Point;
 export const FLAT_TILT:Tilt={x:0,y:0},MAX_TILT=5;
-export type ReliefIntensity='soft'|'strong';
+export const RELIEF_PROFILES={
+ soft:{angleScale:1,perspective:600,perspectiveRatio:.32,translation:3,depth:.45},
+ strong:{angleScale:1,perspective:320,perspectiveRatio:.32,translation:7,depth:1},
+ cinematic:{angleScale:1.8,perspective:380,perspectiveRatio:.45,translation:5,depth:1.45},
+ extreme:{angleScale:2.8,perspective:470,perspectiveRatio:.55,translation:4,depth:1.9}
+} as const;
+export type ReliefIntensity=keyof typeof RELIEF_PROFILES;
+export const RELIEF_INTENSITIES=Object.keys(RELIEF_PROFILES) as ReliefIntensity[];
+export function renderedTilt(t:Tilt,intensity:ReliefIntensity):Tilt{const scale=RELIEF_PROFILES[intensity].angleScale;return {x:t.x*scale,y:t.y*scale}}
 const INTENSITY_KEY='zda.map-relief-intensity';
-export function loadReliefIntensity():ReliefIntensity{try{return localStorage.getItem(INTENSITY_KEY)==='soft'?'soft':'strong'}catch{return 'strong'}}
+export function loadReliefIntensity():ReliefIntensity{try{const value=localStorage.getItem(INTENSITY_KEY) as ReliefIntensity;return RELIEF_INTENSITIES.includes(value)?value:'strong'}catch{return 'strong'}}
 export function saveReliefIntensity(intensity:ReliefIntensity){try{localStorage.setItem(INTENSITY_KEY,intensity)}catch{}}
-const perspective=(intensity:ReliefIntensity,viewport?:Size)=>Math.max(intensity==='strong'?320:600,(viewport?.width??0)*.32);
+const perspective=(intensity:ReliefIntensity,viewport?:Size)=>Math.max(RELIEF_PROFILES[intensity].perspective,(viewport?.width??0)*RELIEF_PROFILES[intensity].perspectiveRatio);
 const rad=Math.PI/180,deg=180/Math.PI;
 const clampAngle=(a:number)=>((a+180)%360+360)%360-180;
 // DeviceOrientation supplies a sensor-fused attitude. Express the upward vector in screen axes,
@@ -32,15 +40,15 @@ export function easeTilt(current:Tilt,target:Tilt,ms:number):Tilt{
  const f=1-Math.exp(-Math.max(0,ms)/155),next={x:current.x+(target.x-current.x)*f,y:current.y+(target.y-current.y)*f};
  return Math.hypot(next.x-target.x,next.y-target.y)<.015?target:next;
 }
-const translation=(t:Tilt,intensity:ReliefIntensity)=>{const gain=intensity==='strong'?7:3;return {x:t.y*gain,y:t.x*gain}};
+const translation=(t:Tilt,intensity:ReliefIntensity)=>{const gain=RELIEF_PROFILES[intensity].translation;return {x:t.y*gain,y:t.x*gain}};
 export function tiltTransform(t:Tilt,intensity:ReliefIntensity='strong',viewport?:Size,depth=0):string{
  if(!t.x&&!t.y&&!depth)return 'none';
- const d=translation(t,intensity);
+ t=renderedTilt(t,intensity);const d=translation(t,intensity);
  return `perspective(${perspective(intensity,viewport)}px) translate3d(${d.x}px,${d.y}px,0) rotateX(${t.x}deg) rotateY(${t.y}deg)${depth?` translateZ(${depth}px)`:""}`;
 }
 // Exact projection for the CSS transform around the viewport center. The popup stays flat.
 function coefficients(t:Tilt,intensity:ReliefIntensity){
- const cx=Math.cos(t.x*rad),sx=Math.sin(t.x*rad),cy=Math.cos(t.y*rad),sy=Math.sin(t.y*rad);
+ t=renderedTilt(t,intensity);const cx=Math.cos(t.x*rad),sx=Math.sin(t.x*rad),cy=Math.cos(t.y*rad),sy=Math.sin(t.y*rad);
  return {a:cy,b:0,c:sx*sy,d:cx,e:-cx*sy,f:sx,...translation(t,intensity)};
 }
 export function projectTilt(p:Point,v:Size,t:Tilt,intensity:ReliefIntensity='strong'):Point{

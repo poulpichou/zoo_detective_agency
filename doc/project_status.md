@@ -128,3 +128,7 @@ P3.21: unified decorative atlas plane, disabled local terrain warp, animated con
 P3.22: functional atlas v2 with genuine painted ocean margins, no synthetic edge fill, 35 recalibrated city anchors, visual route graph, lightweight independent cloud parallax, smooth camera controls/route framing and scene crossfades. New geometry is artwork-only; stable IDs, engine and city art unchanged. See atlas-rendering.md for replacement contract and known limits. 95 tests, production build and PWA cache verification passed; native browser/physical S23 visual testing remains pending (no local Chromium executable).
 
 P3.23: beta launch/cache recovery and background staged build/restart, version status, strict asset routing, HTTP validation. 98 unit tests, staged build and cache verification, local HTTP smoke passed. Windows execution and normal Chrome recovery require user validation. No game, save-schema or artwork changes.
+
+P3.24: two experimental stronger relief profiles, 9°/14° maximum rendered tilt with per-profile genuine overscan and aligned pointer/route projection. Family V3 art corrections and optional bounded 3D renderer plan documented. Existing V2 art/anchor/route config and all gameplay remain unchanged pending art validation.
+
+Validation: 100 unit tests, production build and offline PWA verification passed (231 verified precache assets); physical phone not tested.

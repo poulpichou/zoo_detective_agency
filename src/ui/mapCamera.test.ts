@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest';
 import {atlasCities} from '../world/atlas';
 import {cameraPadding,clampCamera,defaultZoom,fitRouteCamera,initialCamera,interpolateCamera,mapFrame,MAP_WIDTH,MAP_HEIGHT,maximumZoom,panCamera,placeLabels,zoomCamera} from './mapCamera';
-import {projectTilt,unprojectTilt,MAX_TILT} from './mapTilt';
+import {projectTilt,unprojectTilt,MAX_TILT,RELIEF_INTENSITIES} from './mapTilt';
 const landscape={width:844,height:390},portrait={width:390,height:844};
 test('camera initially fills the viewport in either orientation without stretching the image',()=>{
  for(const size of [landscape,portrait,{width:1024,height:768}]){
@@ -20,13 +20,14 @@ test('whole-world view is centered and uses only genuine painted ocean overscan'
 });
 test('every supported tilt at pan limits remains inside real artwork',()=>{
  for(const size of [landscape,{width:640,height:360},{width:932,height:400},{width:1024,height:768}])for(const zoom of [1,2,5])for(const x of [0,1])for(const y of [0,1]){
-  const f=mapFrame(clampCamera({zoom,x,y},size),size);
-  for(const intensity of ['soft','strong'] as const)for(let angle=0;angle<360;angle+=3){
+  for(const intensity of RELIEF_INTENSITIES){
+   const f=mapFrame(clampCamera({zoom,x,y},size,intensity),size,intensity);
+   for(let angle=0;angle<360;angle+=3){
    const t={x:MAX_TILT*Math.cos(angle*Math.PI/180),y:MAX_TILT*Math.sin(angle*Math.PI/180)};
    for(const p of [{x:0,y:0},{x:size.width,y:0},{x:0,y:size.height},{x:size.width,y:size.height}]){
     const q=unprojectTilt(p,size,t,intensity);expect(q.x).toBeGreaterThanOrEqual(f.left-.01);expect(q.x).toBeLessThanOrEqual(f.left+f.width+.01);expect(q.y).toBeGreaterThanOrEqual(f.top-.01);expect(q.y).toBeLessThanOrEqual(f.top+f.height+.01);
    }
-  }
+  }}
  }
 });
 test('route framing uses local detail and eased camera endpoints remain valid',()=>{
@@ -72,5 +73,14 @@ test('whole-world view shows every authored city in supported landscape aspect r
  for(const v of [{width:640,height:360},landscape,{width:932,height:400}])for(const t of [{x:0,y:0},{x:2.5,y:0}]){
   const f=mapFrame({zoom:1,x:.5,y:.5},v);
   for(const c of atlasCities){const q=projectTilt({x:f.left+c.x*f.width/100,y:f.top+c.y*f.height/100},v,t);expect(q.x,c.id).toBeGreaterThanOrEqual(0);expect(q.x,c.id).toBeLessThanOrEqual(v.width);expect(q.y,c.id).toBeGreaterThanOrEqual(0);expect(q.y,c.id).toBeLessThanOrEqual(v.height)}
+ }
+});
+
+test('pinch stays anchored in each experimental perspective mode',()=>{
+ for(const intensity of RELIEF_INTENSITIES){
+  const src=unprojectTilt({x:300,y:150},landscape,{x:4,y:3},intensity),dst=unprojectTilt({x:360,y:200},landscape,{x:4,y:3},intensity),camera=initialCamera(landscape,{x:.5,y:.5},intensity);
+  const before=mapFrame(camera,landscape,intensity),next=zoomCamera(camera,landscape,1.5,src,dst,intensity),after=mapFrame(next,landscape,intensity);
+  expect((src.x-before.left)/before.width).toBeCloseTo((dst.x-after.left)/after.width);
+  expect((src.y-before.top)/before.height).toBeCloseTo((dst.y-after.top)/after.height);
  }
 });

@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {boundedView,easeTilt,FLAT_TILT,gravityAttitude,idleView,MAX_TILT,projectTilt,relativeTilt,screenAttitude,tiltTransform,unprojectTilt} from './mapTilt';
+import {boundedView,easeTilt,FLAT_TILT,gravityAttitude,idleView,MAX_TILT,RELIEF_INTENSITIES,renderedTilt,projectTilt,relativeTilt,screenAttitude,tiltTransform,unprojectTilt} from './mapTilt';
 describe('decorative map tilt',()=>{
  it('uses a relative rest angle and limits the combined viewing angle to five degrees',()=>{
   const rest=screenAttitude(20,15,0);
@@ -35,13 +35,21 @@ describe('decorative map tilt',()=>{
   expect(strong.y-center.y).toBe(35);expect(soft.y-center.y).toBe(15);
   expect(tiltTransform(t,'strong',v)).toContain('perspective(320px)');
  });
+ it('offers two experimental amplified modes with a calibrated bounded sensor input',()=>{
+  const tilt={x:4,y:3},v={width:844,height:390},center={x:422,y:195};
+  expect(Math.hypot(...Object.values(renderedTilt(tilt,'cinematic')))).toBeCloseTo(9);
+  expect(Math.hypot(...Object.values(renderedTilt(tilt,'extreme')))).toBeCloseTo(14);
+  expect(projectTilt(center,v,tilt,'cinematic').y).toBeGreaterThan(projectTilt(center,v,tilt,'strong').y);
+  expect(projectTilt(center,v,tilt,'extreme').y).toBeGreaterThan(projectTilt(center,v,tilt,'cinematic').y);
+  expect(tiltTransform(tilt,'extreme',v)).toContain('rotateX(11.2deg)');
+ });
  it('places independent atmospheric layers in actual perspective depth without changing ground projection',()=>{
   const v={width:844,height:390},t={x:3,y:2};
   expect(tiltTransform(t,'strong',v,45)).toBe(tiltTransform(t,'strong',v)+' translateZ(45px)');
   expect(tiltTransform(FLAT_TILT,'strong',v,45)).toContain('translateZ(45px)');
  });
  it('projects the map center downward when the screen top rises and inverts touch coordinates',()=>{
-  for(const intensity of ['soft','strong'] as const)for(const v of [{width:844,height:390},{width:390,height:844},{width:640,height:360},{width:3840,height:1080}]){
+  for(const intensity of RELIEF_INTENSITIES)for(const v of [{width:844,height:390},{width:390,height:844},{width:640,height:360},{width:3840,height:1080}]){
    const t={x:4,y:3},center={x:v.width/2,y:v.height/2};
    expect(projectTilt(center,v,t,intensity).y).toBeGreaterThan(center.y);
    for(const p of [center,{x:0,y:0},{x:v.width,y:v.height},{x:v.width*.2,y:v.height*.9}]){
