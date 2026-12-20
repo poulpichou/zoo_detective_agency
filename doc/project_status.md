@@ -134,3 +134,5 @@ P3.24: two experimental stronger relief profiles, 9°/14° maximum rendered tilt
 Validation: 100 unit tests, production build and offline PWA verification passed (231 verified precache assets); physical phone not tested.
 
 P3.25: optional small true 3D regional experiment, exploration-only, isolated under src/ui/atlas3d; existing 2D/2.5D atlas remains default and fallback. Four real city IDs, lightweight procedural geometry, bounded camera and existing travel callback. 107 tests, build, precache verifier and native software-rendered geometry smoke passed; physical S23/browser interaction still to validate. No final world geography or art changes. See atlas-3d-experiment.md.
+
+P3.26: modular all-world 3D exploration atlas (35 destinations, 11 groups, 33,340 triangles, one draw call, shared 1024² materials), true orbit and quality control. Original 2D atlas remains the case map and fallback. 108 unit tests, production build/PWA verifier, native textured geometry renders in three views passed. Browser interaction and physical phone frame rate remain to test; the scene models are low-poly drafts, not final artwork. See atlas-3d-world.md.

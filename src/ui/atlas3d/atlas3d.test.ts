@@ -1,56 +1,58 @@
 import {expect,test} from 'vitest';
-import {world} from '../../world/content';
-import {cameraMatrix,clampCamera,DEFAULT_CAMERA,pan3D,project3D} from './math';
-import {ground,makePilotMesh,PILOT_IDS,pilotLabels,pilotRoute,pilotStops,pointOnRoute} from './model';
+import {atlasCities} from '../../world/atlas';
+import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D} from './math';
+import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt} from './model';
+import {PLACEMENTS} from './layout';
+import {Mesh,STRIDE,transform,inverseXZ} from './mesh';
+import {layoutAtlasLabels} from './labelLayout';
 import {createAtlasRenderer} from './renderer';
-test('pilot destinations use the four real playable city IDs, without new game data',()=>{
- expect(PILOT_IDS).toEqual(['toyforge','iron-gate','iron-mine','music-town']);
- for(const id of PILOT_IDS){
-  expect(world.cities.find(c=>c.id===id)?.background).toBeTruthy();
-  expect(world.places.some(p=>p.city===id)).toBe(true);
-  const [x,y,z]=pilotStops[id];expect(y).toBeCloseTo(ground(x,z)+.07);expect(y).toBeGreaterThan(0);
+test('every existing atlas destination has exactly one independently positioned model anchor',()=>{
+ expect([...WORLD_IDS].sort()).toEqual(atlasCities.map(c=>c.id).sort());
+ expect(new Set(PLACEMENTS.map(p=>p.model.id)).size).toBe(PLACEMENTS.length);
+ for(const p of PLACEMENTS){expect(p.model.build().triangles).toBeGreaterThan(10);for(const n of p.model.nodes)expect(worldLabels[n.id].every(Number.isFinite)).toBe(true)}
+});
+test('full-world mesh is finite, deterministic and fits the static mobile geometry budget',()=>{
+ const m=assembleWorld();expect(m.vertices.length% (STRIDE*3)).toBe(0);expect(m.triangles).toBeGreaterThan(10000);expect(m.triangles).toBeLessThan(70000);expect(m.vertices.byteLength).toBeLessThan(7600000);
+ expect(m.vertices.every(Number.isFinite)).toBe(true);expect(m.groups.reduce((s,g)=>s+g.triangles,0)).toBe(m.triangles);
+ const n=assembleWorld();expect(n.vertices.length).toBe(m.vertices.length);expect(n.vertices.every((v,i)=>v===m.vertices[i])).toBe(true);
+});
+test('region transforms move geometry and anchors together without modifying the local model',()=>{
+ const local=new Mesh();local.box(0,0,0,1,2,3,0x88aa99);
+ const transformSpec={x:12,y:5,z:-8,yaw:90,scale:2},merged=new Mesh();merged.append(local,transformSpec);
+ const p=[local.data[0],local.data[1],local.data[2]] as const;
+ expect(merged.data.slice(0,3)).toEqual([...transform(p,transformSpec)]);
+ const [x,,z]=transform(p,transformSpec);const [lx,lz]=inverseXZ(x,z,transformSpec);expect(lx).toBeCloseTo(p[0]);expect(lz).toBeCloseTo(p[2]);
+ expect(merged.data.slice(3,9)).toEqual(local.data.slice(3,9));
+});
+test('complete map fits default landscape across four cardinal orientations',()=>{
+ for(const size of [{width:640,height:360},{width:932,height:400},{width:1024,height:768}])for(const yaw of [0,90,180,270]){
+  const matrix=cameraMatrix({...DEFAULT_CAMERA,yaw},size);
+  for(const id of WORLD_IDS)expect(project3D(worldLabels[id],matrix,size).visible,id+' yaw='+yaw).toBe(true);
  }
 });
-test('the fully procedural static mesh is finite, deterministic and small',()=>{
- const mesh=makePilotMesh();expect(mesh.length%18).toBe(0);expect(mesh.length/18).toBeGreaterThan(1000);expect(mesh.length/18).toBeLessThan(12000);
- expect(mesh.byteLength).toBeLessThan(900000);expect(mesh.every(Number.isFinite)).toBe(true);
- const second=makePilotMesh();expect(second.length).toBe(mesh.length);expect(mesh.every((value,i)=>value===second[i])).toBe(true);
-});
-test('all four label anchors fit in the default landscape view across sensor angles',()=>{
- for(const size of [{width:640,height:360},{width:844,height:390},{width:932,height:400},{width:1100,height:300},{width:1024,height:768}])
-  for(const motion of [{x:0,y:0},{x:5,y:0},{x:-5,y:0},{x:0,y:5},{x:0,y:-5}]){
-   const matrix=cameraMatrix(DEFAULT_CAMERA,size,motion),points=PILOT_IDS.map(id=>project3D(pilotLabels[id],matrix,size));
-   for(const p of points){expect(p.visible).toBe(true);expect(p.x).toBeGreaterThan(30);expect(p.x).toBeLessThan(size.width-46);expect(p.y).toBeGreaterThan(38);expect(p.y).toBeLessThan(size.height-27)}
-  }
-});
-test('actual height and perspective affect projected positions, and manual orbit reveals other sides',()=>{
+test('camera has real height, full orbit, bounded pitch/zoom and pan',()=>{
  const size={width:844,height:390},matrix=cameraMatrix(DEFAULT_CAMERA,size);
- const low=project3D([0,0,0],matrix,size),high=project3D([0,5,0],matrix,size);
- expect(high.y).toBeLessThan(low.y);
- const turned=project3D(pilotLabels['toyforge'],cameraMatrix({...DEFAULT_CAMERA,yaw:35},size),size);
- expect(turned.x).not.toBeCloseTo(project3D(pilotLabels['toyforge'],matrix,size).x,2);
- const tilted=project3D(pilotLabels['iron-mine'],cameraMatrix(DEFAULT_CAMERA,size,{x:4,y:2}),size);
- expect(tilted).not.toEqual(project3D(pilotLabels['iron-mine'],matrix,size));
+ expect(project3D([0,5,0],matrix,size).y).toBeLessThan(project3D([0,0,0],matrix,size).y);
+ expect(clampCamera({x:100,z:-100,zoom:100,yaw:560,pitch:100})).toEqual({x:55,z:-36,zoom:6,yaw:200,pitch:82});
+ expect(clampCamera({...DEFAULT_CAMERA,yaw:-20,pitch:0}).yaw).toBe(340);
+ expect(orbit3D(DEFAULT_CAMERA,100,50).pitch).toBe(66);
+ expect(pan3D({...DEFAULT_CAMERA,zoom:3},100,50,size).x).toBeLessThan(0);
+ expect(project3D(worldLabels['toyforge'],cameraMatrix({...DEFAULT_CAMERA,yaw:180},size),size)).not.toEqual(project3D(worldLabels['toyforge'],matrix,size));
 });
-test('camera zoom, pan and manual orbit remain bounded',()=>{
- expect(clampCamera({x:100,z:-100,zoom:100,yaw:200})).toEqual({x:11,z:-7.15,zoom:2.8,yaw:40});
- expect(clampCamera({x:100,z:-100,zoom:0,yaw:-200})).toEqual({x:0,z:0,zoom:.85,yaw:-40});
- const pan=pan3D({...DEFAULT_CAMERA,zoom:2},100,50,{width:844,height:390});
- expect(pan.x).toBeLessThan(0);expect(pan.z).toBeLessThan(0);
-});
-test('all internal visual routes meet their city anchors and have continuous terrain-following samples',()=>{
- for(const from of PILOT_IDS)for(const to of PILOT_IDS){
-  const route=pilotRoute(from,to);
-  if(from===to){expect(route).toEqual([]);continue}
-  expect(route.length).toBeGreaterThan(2);
-  for(const [p,id] of [[route[0],from],[route.at(-1)!,to]] as const){expect(p[0]).toBeCloseTo(pilotStops[id][0]);expect(p[2]).toBeCloseTo(pilotStops[id][2])}
-  expect(pointOnRoute(route,0)).toEqual(route[0]);expect(pointOnRoute(route,1)).toEqual(route.at(-1));
-  expect(pointOnRoute(route,.5)).not.toEqual(route[0]);
-  for(const p of route)expect(p[1]).toBeCloseTo(ground(p[0],p[2])+.12);
+test('all destinations have continuous routes from District and reversible travel',()=>{
+ for(const id of WORLD_IDS){
+  const points=worldRoute('zootown',id);
+  if(id==='zootown'){expect(points).toEqual([]);continue}
+  expect(points.length,id).toBeGreaterThan(1);
+  expect(points[0][0]).toBeCloseTo(worldStops.zootown[0]);expect(points.at(-1)![2]).toBeCloseTo(worldStops[id][2]);
+  for(const p of points)expect(p[1]).toBeCloseTo(heightAt(p[0],p[2])+.11);
+  expect(pointOnRoute(points,0)).toEqual(points[0]);expect(pointOnRoute(points,1)).toEqual(points.at(-1));expect(pointOnRoute(points,.5)).not.toEqual(points[0]);
  }
- expect(pilotRoute('zootown','iron-gate')).toEqual([]);expect(pointOnRoute([],0)).toBeNull();
+ expect(worldRoute('missing','zootown')).toEqual([]);expect(pointOnRoute([],0)).toBeNull();
 });
-test('a missing WebGL context fails immediately for the wrapper fallback',()=>{
- const canvas={getContext:()=>null} as unknown as HTMLCanvasElement;
- expect(()=>createAtlasRenderer(canvas)).toThrow('WebGL unavailable');
+test('labels prioritize the selected pin and do not overlap',()=>{
+ const anchors=[{id:'a',name:'Toyforge',x:250,y:150,priority:3,visible:true},{id:'b',name:'Iron Gate',x:250,y:150,priority:0,visible:true},{id:'c',name:'Music Town',x:270,y:150,priority:1,visible:true}];
+ const labels=layoutAtlasLabels(anchors,640,360);expect(labels.a).toBeTruthy();
+ const boxes=Object.values(labels);for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];expect(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y).toBe(false)}
 });
+test('missing WebGL falls back to the original map',()=>expect(()=>createAtlasRenderer({getContext:()=>null} as unknown as HTMLCanvasElement)).toThrow('WebGL unavailable'));

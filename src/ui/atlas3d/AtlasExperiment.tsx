@@ -3,7 +3,7 @@ import {WorldMap} from '../WorldMap';
 import './atlas3d.css';
 const ExperimentalAtlas=lazy(()=>import('./Atlas3D'));
 const KEY='zda.experimental-atlas-3d';
-export function experimentEnabled(){try{return sessionStorage.getItem(KEY)==='on'}catch{return false}}
+export function experimentEnabled(){try{return sessionStorage.getItem(KEY)!=='off'}catch{return false}}
 export function rememberExperiment(enabled:boolean){try{sessionStorage.setItem(KEY,enabled?'on':'off')}catch{}}
 class ExperimentBoundary extends Component<{children:ReactNode;onFailure:()=>void},{failed:boolean}>{
  state={failed:false};
@@ -18,8 +18,8 @@ export function AtlasExperiment(props:ComponentProps<typeof WorldMap>){
  const fallback=useCallback(()=>{rememberExperiment(false);setEnabled(false);setFailed(true)},[]);
  const toggle=()=>{setFailed(false);rememberExperiment(!active);setEnabled(!active)};
  return <div className="atlas-experiment-shell">
-  {active?<ExperimentBoundary onFailure={fallback}><Suspense fallback={<div className="atlas3d-loading" role="status">{t('Chargement du prototype 3D…','Loading 3D prototype…')}</div>}><ExperimentalAtlas city={props.city} lang={lang} exploring={props.exploring} interactive={props.interactive} onCity={props.onCity} onFailure={fallback}/></Suspense></ExperimentBoundary>:<WorldMap {...props}/>}
-  {props.exploring&&props.interactive&&<button className="atlas3d-switch" onClick={toggle} aria-pressed={active}>{active?t('2D · Monde entier','2D · Entire world'):t('3D · Essai','3D · Test')}</button>}
+  {active?<ExperimentBoundary onFailure={fallback}><Suspense fallback={<div className="atlas3d-loading" role="status">{t('Chargement de la carte 3D…','Loading 3D map…')}</div>}><ExperimentalAtlas city={props.city} lang={lang} exploring={props.exploring} interactive={props.interactive} onCity={props.onCity} onHQ={props.onHQ} onFailure={fallback}/></Suspense></ExperimentBoundary>:<WorldMap {...props}/>}
+  {props.exploring&&props.interactive&&<button className="atlas3d-switch" onClick={toggle} aria-pressed={active}>{active?t('2D · Monde','2D · World'):t('3D · Monde','3D · World')}</button>}
   {failed&&props.interactive&&<div className="atlas3d-failure" role="status">{t('3D indisponible. Carte 2D restaurée.','3D unavailable. 2D map restored.')}</div>}
  </div>
 }

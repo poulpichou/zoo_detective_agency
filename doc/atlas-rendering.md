@@ -22,3 +22,6 @@ Four saved FR/EN profiles: Soft and Strong (unchanged 5° sensor-space cap and o
 
 ## P3.25 — removable, minimal true 3D pilot
 Family approved a deliberately simple experiment, not a full-world conversion. See [atlas-3d-experiment.md](atlas-3d-experiment.md). The regional mesh uses real WebGL geometry rather than deforming artwork. It is optional, free-exploration-only and isolated from the production 2D/2.5D renderer. The approved city views and V2 atlas remain unchanged.
+
+## P3.26 full 3D world
+The physically validated regional pilot has grown into a separate modular 3D world for free exploration. See [atlas-3d-world.md](atlas-3d-world.md) for the independent base, 11 model placements, all 35 anchors, material atlas, orbit controls, performance budget and removal instructions. The painted V2 atlas is unchanged, still used for cases and as a fallback.

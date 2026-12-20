@@ -1,44 +1,48 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
 import {world,type CityId,type Language} from '../../world/content';
+import {atlasCities} from '../../world/atlas';
+import {layoutAtlasLabels} from './labelLayout';
 import {destinationPopup,previewCost,travelProgress} from '../travelPreview';
 import {warmScene} from '../sceneTransition';
 import {useMapTilt} from '../useMapTilt';
-import {cameraMatrix,clampCamera,DEFAULT_CAMERA,pan3D,project3D,type Camera3D,type Viewport} from './math';
-import {PILOT_IDS,pilotLabels,pilotRoute,pointOnRoute,type PilotId} from './model';
+import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D,type Camera3D,type Viewport} from './math';
+import {WORLD_IDS,worldLabels,worldRoute,pointOnRoute} from './model';
 import {createAtlasRenderer} from './renderer';
-type Props={city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onFailure:()=>void};
+type Props={city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onHQ:()=>void;onFailure:()=>void};
 type Pointer={x:number;y:number};
-const towns=PILOT_IDS.flatMap(id=>{const city=world.cities.find(c=>c.id===id&&c.background);return city?[{id,city}]:[]});
+const towns=atlasCities.map(c=>({...c,city:world.cities.find(t=>t.id===c.id)}));
+const playable=(town:typeof towns[number])=>!!(town.city?.background||town.city?.headquarters);
 const distance=(a:Pointer,b:Pointer)=>Math.hypot(a.x-b.x,a.y-b.y);
-export default function Atlas3D({city,lang,exploring,interactive,onCity,onFailure}:Props){
+export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onFailure}:Props){
  const [camera,setCamera]=useState<Camera3D>(DEFAULT_CAMERA),[size,setSize]=useState<Viewport>({width:0,height:0});
- const [selected,setSelected]=useState<PilotId|null>(null),[travel,setTravel]=useState<PilotId|null>(null),[progress,setProgress]=useState(0);
+ const [selected,setSelected]=useState<string|null>(null),[travel,setTravel]=useState<string|null>(null),[progress,setProgress]=useState(0);
+ const [orbit,setOrbit]=useState(false),[eco,setEco]=useState(false),[triangles,setTriangles]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createAtlasRenderer>|null>(null);
  const pointers=useRef(new Map<number,Pointer>()),travelLock=useRef(false),arrival=useRef(onCity);arrival.current=onCity;
  const motion=useMapTilt(()=>!interactive||!!selected||travelLock.current||pointers.current.size>0);
  const t=(fr:string,en:string)=>lang==='fr'?fr:en;
  const matrix=useMemo(()=>cameraMatrix(camera,size,motion.tilt),[camera,size,motion.tilt]);
- const route=useMemo(()=>selected?pilotRoute(city,selected):[],[city,selected]);
+ const route=useMemo(()=>selected?worldRoute(city,selected):[],[city,selected]);
  const current=towns.find(c=>c.id===selected),active=interactive&&!travel;
- const cost=current?previewCost(city,current.id,current.city.travelCost,exploring):0;
+ const cost=current?.city?previewCost(city,current.city.id,current.city.travelCost,exploring):0;
  useLayoutEffect(()=>{
   const el=canvas.current!;const lost=(e:Event)=>{e.preventDefault();onFailure()};el.addEventListener('webglcontextlost',lost);
-  try{renderer.current=createAtlasRenderer(el)}catch{onFailure();return ()=>el.removeEventListener('webglcontextlost',lost)}
+  try{renderer.current=createAtlasRenderer(el);setTriangles(renderer.current.triangles)}catch{onFailure();return ()=>el.removeEventListener('webglcontextlost',lost)}
   const resize=()=>{const width=el.clientWidth,height=el.clientHeight;if(width&&height)setSize({width,height})};
   resize();const observer=new ResizeObserver(resize);observer.observe(el);
   return ()=>{observer.disconnect();el.removeEventListener('webglcontextlost',lost);renderer.current?.dispose();renderer.current=null};
  },[onFailure]);
  useLayoutEffect(()=>{
   const el=canvas.current,draw=renderer.current;if(!el||!draw||!size.width||!size.height)return;
-  const scale=Math.min(window.devicePixelRatio||1,1.5,1400/size.width,800/size.height),w=Math.round(size.width*scale),h=Math.round(size.height*scale);
+  const scale=Math.min(window.devicePixelRatio||1,eco?1:1.5,(eco?900:1400)/size.width,(eco?500:800)/size.height),w=Math.round(size.width*scale),h=Math.round(size.height*scale);
   if(el.width!==w||el.height!==h){el.width=w;el.height=h}
   try{draw.draw(matrix)}catch{onFailure()}
- },[matrix,size,onFailure]);
+ },[matrix,size,onFailure,eco]);
  useEffect(()=>{
   const el=canvas.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(!active)return;setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*.005)}))};
   el.addEventListener('wheel',wheel,{passive:false});return ()=>el.removeEventListener('wheel',wheel);
  },[active]);
- useEffect(()=>{if(current?.city.background)void warmScene(current.city.background)},[current?.city.background]);
+ useEffect(()=>{if(current?.city?.background)void warmScene(current.city.background)},[current?.city?.background]);
  useLayoutEffect(()=>{
   if(!interactive){travelLock.current=false;setTravel(null);setSelected(null);pointers.current.clear();return}
   if(!travel)return;
@@ -49,7 +53,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onFailur
    if(!travelLock.current)return;if(document.hidden){cancel();return}
    start??=now;const p=travelProgress(now-start);setProgress(p);
    if(p<1){frame=requestAnimationFrame(tick);return}
-   travelLock.current=false;setTravel(null);setSelected(null);arrival.current(travel);
+   travelLock.current=false;setTravel(null);setSelected(null);arrival.current(travel as CityId);
   };
   document.addEventListener('visibilitychange',hidden);frame=requestAnimationFrame(tick);
   return ()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',hidden)};
@@ -61,36 +65,42 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onFailur
  function move(e:ReactPointerEvent<HTMLCanvasElement>){
   const p=pointers.current.get(e.pointerId);if(!p||!active)return;
   const before=[...pointers.current.values()],next={x:e.clientX,y:e.clientY};pointers.current.set(e.pointerId,next);
-  if(before.length===1)setCamera(c=>pan3D(c,next.x-p.x,next.y-p.y,size));
-  else{const after=[...pointers.current.values()],a=distance(before[0],before[1]),b=distance(after[0],after[1]);if(a>2)setCamera(c=>clampCamera({...c,zoom:c.zoom*b/a}))}
+  if(before.length===1)setCamera(c=>orbit?orbit3D(c,next.x-p.x,next.y-p.y):pan3D(c,next.x-p.x,next.y-p.y,size));
+  else{const after=[...pointers.current.values()],a=distance(before[0],before[1]),b=distance(after[0],after[1]);const angle=(ps:Pointer[])=>Math.atan2(ps[1].y-ps[0].y,ps[1].x-ps[0].x)*180/Math.PI;const twist=((angle(after)-angle(before)+540)%360)-180;if(a>2)setCamera(c=>clampCamera({...c,zoom:c.zoom*b/a,yaw:c.yaw+twist}))}
  }
  function up(e:ReactPointerEvent<HTMLCanvasElement>){pointers.current.delete(e.pointerId)}
  const zoom=(factor:number)=>{setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*factor}))};
  const rotate=(degrees:number)=>{setSelected(null);setCamera(c=>clampCamera({...c,yaw:c.yaw+degrees}))};
  const confirm=()=>{
-  if(!current||!active||travelLock.current)return;
-  if(!route.length||motion.reduced){setSelected(null);arrival.current(current.id);return}
-  travelLock.current=true;pointers.current.clear();setCamera(DEFAULT_CAMERA);setProgress(0);setTravel(current.id);
+  if(!current?.city||!playable(current)||!active||travelLock.current)return;
+  if(current.city.headquarters&&!current.city.background){setSelected(null);onHQ();return}
+  if(!route.length||motion.reduced){setSelected(null);arrival.current(current.city.id);return}
+  travelLock.current=true;pointers.current.clear();setCamera(c=>({...c,x:0,z:0,zoom:.8}));setProgress(0);setTravel(current.id);
  };
- const pin=current?project3D(pilotLabels[current.id],matrix,size):null,popup=pin?.visible?destinationPopup(pin,size):null;
+ const pin=current?project3D(worldLabels[current.id],matrix,size):null,popup=pin?.visible?destinationPopup(pin,size):null;
  const marker=travel?pointOnRoute(route,progress):null,m=marker?project3D([marker[0],marker[1]+.12,marker[2]],matrix,size):null;
- const line=route.map(p=>{const q=project3D(p,matrix,size);return q.x.toFixed(1)+','+q.y.toFixed(1)}).join(' ');
- const outside=!PILOT_IDS.includes(city as PilotId);
+ let line='',started=false;
+ for(const p of route){const q=project3D(p,matrix,size);if(!q.inFront){started=false;continue}const x=Math.max(-size.width*2,Math.min(size.width*3,q.x)),y=Math.max(-size.height*2,Math.min(size.height*3,q.y));line+=(started?' L ':' M ')+x.toFixed(1)+' '+y.toFixed(1);started=true}
+
+ const anchors=towns.map(town=>({...town,...project3D(worldLabels[town.id],matrix,size),priority:town.id===selected?3:town.id===city?2:playable(town)?1:0}));
+ const labels=layoutAtlasLabels(anchors,size.width,size.height);
  return <div className="atlas3d" aria-label={t('Carte 3D expérimentale','Experimental 3D map')}>
-  <canvas ref={canvas} aria-label={t('Relief 3D de la vallée','3D valley terrain')} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}/>
-  <div className="atlas3d-heading"><strong>Iron Hollow · The Valley</strong><small>{t('Prototype 3D · 4 villes','3D prototype · 4 towns')}</small>{outside&&<small>{t('Tu es hors de la zone test.','You are outside the test region.')}</small>}</div>
-  {!!route.length&&<svg className="atlas3d-route" width={size.width} height={size.height} aria-hidden="true"><polyline points={line} className="shadow"/><polyline points={line}/>{m?.visible&&<g transform={'translate('+m.x+' '+m.y+')'}><circle r="10" fill="#203b37" stroke="#ffe3a0" strokeWidth="2"/><circle r="3.5" fill="#fff5cf"/></g>}</svg>}
-  {towns.map(({id,city:town})=>{const p=project3D(pilotLabels[id],matrix,size);return p.visible&&p.y>38&&p.y<size.height-27&&p.x>30&&p.x<size.width-46&&<button key={id} className={'atlas3d-pin'+(city===id?' here':'')+(selected===id?' chosen':'')} style={{left:p.x,top:p.y}} aria-pressed={selected===id} disabled={!active} onClick={()=>setSelected(id)}><span className="atlas3d-dot"/>{town.name[lang]}</button>})}
+  <canvas ref={canvas} aria-label={t('Carte 3D du monde','3D world map')} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}/>
+  <div className="atlas3d-heading"><strong>{t('Monde 3D','3D world')}</strong><small>{WORLD_IDS.length} {t('villes','towns')} · {(triangles/1000).toFixed(1)}k △</small></div>
+  {!!route.length&&<svg className="atlas3d-route" width={size.width} height={size.height} aria-hidden="true"><path d={line} className="shadow"/><path d={line}/>{m?.visible&&<g transform={'translate('+m.x+' '+m.y+')'}><circle r="10" fill="#203b37" stroke="#ffe3a0" strokeWidth="2"/><circle r="3.5" fill="#fff5cf"/></g>}</svg>}
+  {anchors.filter(p=>p.visible&&p.y>40&&p.y<size.height-20&&p.x>12&&p.x<size.width-12).map(p=><button key={p.id} className={'atlas3d-pin'+(city===p.id?' here':'')+(selected===p.id?' chosen':'')+(playable(p)?' live':'')} style={{left:p.x,top:p.y,zIndex:3+p.priority}} aria-label={p.name} aria-pressed={selected===p.id} disabled={!active} onClick={()=>setSelected(p.id)}><span className="atlas3d-dot"/>{labels[p.id]&&selected!==p.id&&<span className="atlas3d-label" style={{left:labels[p.id].x-p.x+13,top:labels[p.id].y-p.y+13,width:labels[p.id].w}}>{p.name}</span>}</button>)}
   <div className="atlas3d-controls" aria-label={t('Contrôles 3D','3D controls')}>
-   <button disabled={!active||camera.zoom>=2.79} onClick={()=>zoom(1.28)} aria-label={t('Zoom avant','Zoom in')}>+</button>
-   <button disabled={!active||camera.zoom<=.86} onClick={()=>zoom(1/1.28)} aria-label={t('Zoom arrière','Zoom out')}>−</button>
-   <button disabled={!active||camera.yaw<=-40} onClick={()=>rotate(-15)} aria-label={t('Tourner à gauche','Rotate left')}>↶</button>
-   <button disabled={!active||camera.yaw>=40} onClick={()=>rotate(15)} aria-label={t('Tourner à droite','Rotate right')}>↷</button>
+   <button disabled={!active||camera.zoom>=5.99} onClick={()=>zoom(1.28)} aria-label={t('Zoom avant','Zoom in')}>+</button>
+   <button disabled={!active||camera.zoom<=.81} onClick={()=>zoom(1/1.28)} aria-label={t('Zoom arrière','Zoom out')}>−</button>
+   <button disabled={!active} onClick={()=>rotate(-15)} aria-label={t('Tourner à gauche','Rotate left')}>↶</button>
+   <button disabled={!active} onClick={()=>rotate(15)} aria-label={t('Tourner à droite','Rotate right')}>↷</button>
    <button disabled={!active} onClick={()=>{setSelected(null);setCamera(DEFAULT_CAMERA)}} aria-label={t('Recentrer','Reset view')}>⌂</button>
+   <button disabled={!active} onClick={()=>setOrbit(v=>!v)} aria-pressed={orbit} title={orbit?t("Glisser pour tourner","Drag to orbit"):t("Glisser pour déplacer","Drag to pan")} aria-label={t("Basculer entre rotation et déplacement","Toggle orbit and pan")}>{orbit?"↻":"✥"}</button>
+   <button disabled={!active} onClick={()=>setEco(v=>!v)} aria-pressed={eco} title={t("Mode fluide","Performance mode")} aria-label={t("Mode fluide","Performance mode")}>{eco?"SD":"HD"}</button>
    {motion.active&&<button disabled={!active} onClick={()=>void motion.authorize()} aria-label={t('Recalibrer les capteurs','Recalibrate sensors')} title={motion.sensor}>◈</button>}
   </div>
   <div className="atlas3d-sensor">{motion.sensor==='orientation'||motion.sensor==='accelerometer'?t('Capteurs actifs','Sensors active'):motion.active?t('Animation de démo','Demo motion'):t('Mouvement désactivé','Motion off')}</div>
-  {interactive&&!travel&&current&&popup&&<section className={'atlas-info '+popup.side} style={{left:popup.left,top:popup.top,width:popup.width,'--anchor':popup.arrow+'px'} as CSSProperties}><header><strong>{current.city.name[lang]}</strong><button onClick={()=>setSelected(null)} aria-label={t('Fermer','Close')}>×</button></header><button className="atlas-confirm" onClick={confirm}>{city===current.id?t('Entrer','Enter'):t('Voyager','Travel')} · {cost===0?t('Gratuit','Free'):cost+' '+t('tours','turns')}</button></section>}
-  {travel&&<div className="atlas-travel-status" role="status">{t('En route vers','Travelling to')} {current?.city.name[lang]}…</div>}
+  {interactive&&!travel&&current&&popup&&<section className={'atlas-info '+popup.side} style={{left:popup.left,top:popup.top,width:popup.width,'--anchor':popup.arrow+'px'} as CSSProperties}><header><strong>{current.name}</strong><button onClick={()=>setSelected(null)} aria-label={t('Fermer','Close')}>×</button></header><>{playable(current)?<button className="atlas-confirm" onClick={confirm}>{current.city?.headquarters&&!current.city?.background?"ZDA HQ":city===current.id?t('Entrer','Enter'):t('Voyager','Travel')} · {cost===0?t('Gratuit','Free'):cost+' '+t('tours','turns')}</button>:<p>{t("Ville en préparation.","City coming soon.")}</p>}</></section>}
+  {travel&&<div className="atlas-travel-status" role="status">{t('En route vers','Travelling to')} {current?.name}…</div>}
  </div>
 }
