@@ -1,0 +1,36 @@
+import {describe,expect,it} from 'vitest';
+import {easeTilt,FLAT_TILT,MAX_TILT,projectTilt,relativeTilt,screenAttitude,tiltTransform,unprojectTilt} from './mapTilt';
+describe('decorative map tilt',()=>{
+ it('uses a relative rest angle and limits the combined viewing angle to five degrees',()=>{
+  const rest=screenAttitude(20,15,0);
+  expect(relativeTilt(rest,rest)).toEqual(FLAT_TILT);
+  const tilt=relativeTilt(rest,screenAttitude(70,-30,0));
+  expect(Math.hypot(tilt.x,tilt.y)).toBeCloseTo(MAX_TILT);
+  expect(relativeTilt({x:179,y:0},{x:-179,y:0}).x).toBeCloseTo(.56);
+ });
+ it('rotates the sensor basis with both landscape orientations and portrait',()=>{
+  expect(screenAttitude(10,0,0).x).toBeCloseTo(10);
+  expect(screenAttitude(0,10,90).x).toBeCloseTo(10);
+  expect(screenAttitude(0,-10,270).x).toBeCloseTo(10);
+ });
+ it('smooths movement without overshooting and returns to the original neutral view',()=>{
+  const target={x:4,y:3},first=easeTilt(FLAT_TILT,target,16);
+  expect(first.x).toBeGreaterThan(0);expect(first.x).toBeLessThan(4);
+  let tilt=first;for(let i=0;i<100;i++)tilt=easeTilt(tilt,target,16);
+  expect(tilt).toEqual(target);
+  for(let i=0;i<100;i++)tilt=easeTilt(tilt,FLAT_TILT,16);
+  expect(tilt).toEqual(FLAT_TILT);
+  expect(tiltTransform(tilt)).toBe('none');
+ });
+ it('projects the map center downward when the screen top rises and inverts touch coordinates',()=>{
+  for(const v of [{width:844,height:390},{width:390,height:844},{width:640,height:360}]){
+   const t={x:4,y:3},center={x:v.width/2,y:v.height/2};
+   expect(projectTilt(center,v,t).y).toBeGreaterThan(center.y);
+   for(const p of [center,{x:0,y:0},{x:v.width,y:v.height},{x:v.width*.2,y:v.height*.9}]){
+    const result=unprojectTilt(projectTilt(p,v,t),v,t);
+    expect(result.x).toBeCloseTo(p.x,8);expect(result.y).toBeCloseTo(p.y,8);
+    expect(projectTilt(p,v,FLAT_TILT)).toEqual(p);
+   }
+  }
+ });
+});

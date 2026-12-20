@@ -56,3 +56,10 @@
 @media (orientation:landscape) and (min-aspect-ratio:3/2) and (max-aspect-ratio:12/5){.city-neighbor{left:clamp(calc((100% - 100cqw)/2 + 23px + env(safe-area-inset-left)),var(--exit-x),calc((100% + 100cqw)/2 - 23px - env(safe-area-inset-right)))}}
 .auxiliary.search{padding:5px 6px;gap:4px;max-height:calc(100% - var(--hud-height) - 16px - env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}.search-header{align-items:flex-start!important;gap:5px!important}.search-header p{flex:1;min-width:0;margin:2px 0;line-height:1.25;font-size:13px;font-weight:500}.search-controls{display:flex;gap:3px;flex-shrink:0}.search-controls button{height:28px;min-height:28px!important;min-width:28px;padding:2px 5px!important}.search .analysis-card{margin:0;gap:3px}.search .analysis-card p,.search>p{margin:0}.search .primary,.search .analysis-card button{min-height:30px;padding:3px 6px;font-size:12px;line-height:1.2}
 @media(orientation:portrait){.hud{gap:3px}.brand{font-size:13px}.turn,.where{font-size:10px}.tabs button{max-width:76px}.personal-tabs button{width:28px}.auxiliary.search{width:min(96%,390px)}}
+
+/* Keep dialogue opposite the speaker; portrait continues to use the full available width. */
+@media(orientation:landscape){.dialogue.dialogue-left{left:max(9px,env(safe-area-inset-left));right:auto}}
+/* One optical plane for the map, markers and routes; HUD and confirmation remain screen-flat. */
+.world-map-plane{position:absolute;inset:0;transform-origin:center}
+.atlas-controls button[aria-pressed=true]{background:#806637;border-color:#ffe1a0}
+@media(max-height:310px){.atlas-controls button{width:36px;height:36px}.atlas-controls{gap:3px;grid-template-columns:repeat(2,36px)}}

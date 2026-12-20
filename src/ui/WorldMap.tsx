@@ -1,4 +1,6 @@
 import {assetUrl} from './assetUrl';
+import {useMapTilt} from './useMapTilt';
+import {projectTilt,tiltTransform,unprojectTilt} from './mapTilt';
 import {useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
 import {atlasCities,atlasImage} from '../world/atlas';
 import {atlasRoute} from '../world/atlasRoutes';
@@ -10,16 +12,17 @@ const cityPoint=(id:CityId|null):Point=>{const c=atlasCities.find(c=>c.id===id);
 export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onHQ:()=>void}){
  const [selected,setSelected]=useState<string|null>(null),[viewport,setViewport]=useState<Size|null>(null),[camera,setCamera]=useState<Camera|null>(null);
  const surface=useRef<HTMLDivElement>(null),pointers=useRef(new Map<number,Point>()),start=useRef<Point|null>(null),suppressClick=useRef(false);
+ const motion=useMapTilt(()=>!interactive||!!selected||pointers.current.size>0),tilt=motion.tilt;
  const fr=lang==='fr',t=(a:string,b:string)=>fr?a:b,current=interactive?atlasCities.find(c=>c.id===selected):undefined,live=world.cities.find(c=>c.id===current?.id);
  useLayoutEffect(()=>{
   const el=surface.current!;const resize=()=>{const v={width:el.clientWidth,height:el.clientHeight};if(!v.width||!v.height)return;setViewport(v);setCamera(c=>c?clampCamera(c,v):initialCamera(v,cityPoint(city)))};
   resize();const observer=new ResizeObserver(resize);observer.observe(el);return ()=>observer.disconnect();
  },[city]);
  useLayoutEffect(()=>{
-  const el=surface.current!;const wheel=(e:WheelEvent)=>{if(!viewport)return;e.preventDefault();const r=el.getBoundingClientRect(),anchor={x:e.clientX-r.left,y:e.clientY-r.top};const factor=Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?viewport.height:1)))*.004);setCamera(c=>c?zoomCamera(c,viewport,factor,anchor):c)};
+  const el=surface.current!;const wheel=(e:WheelEvent)=>{if(!viewport)return;e.preventDefault();const r=el.getBoundingClientRect(),anchor=unprojectTilt({x:e.clientX-r.left,y:e.clientY-r.top},viewport,tilt);const factor=Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?viewport.height:1)))*.004);setCamera(c=>c?zoomCamera(c,viewport,factor,anchor):c)};
   el.addEventListener('wheel',wheel,{passive:false});return ()=>el.removeEventListener('wheel',wheel);
- },[viewport]);
- const point=(e:ReactPointerEvent<HTMLDivElement>)=>{const r=e.currentTarget.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+ },[viewport,tilt]);
+ const point=(e:ReactPointerEvent<HTMLDivElement>)=>{const r=e.currentTarget.getBoundingClientRect();const p={x:e.clientX-r.left,y:e.clientY-r.top};return viewport?unprojectTilt(p,viewport,tilt):p};
  function down(e:ReactPointerEvent<HTMLDivElement>){
   if(e.pointerType==='mouse'&&e.button!==0)return;
   if(!pointers.current.size){suppressClick.current=false;start.current=point(e)}
@@ -48,23 +51,24 @@ export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:Cit
  const frame=viewport&&camera?mapFrame(camera,viewport):null;
  const routePoints=useMemo(()=>atlasRoute(city,selected),[city,selected]);
  const route=frame&&live?.background&&current?routePath(routePoints,frame):'';
- const popup=frame&&viewport&&current?destinationPopup({x:frame.left+current.x/100*frame.width,y:frame.top+current.y/100*frame.height},viewport):null;
+ const popup=frame&&viewport&&current?destinationPopup(projectTilt({x:frame.left+current.x/100*frame.width,y:frame.top+current.y/100*frame.height},viewport,tilt),viewport):null;
  const cost=live?previewCost(city,live.id,live.travelCost,exploring):0;
  const labels=viewport&&camera?placeLabels(atlasCities.map(c=>({...c,x:c.x/100,y:c.y/100,priority:c.id===selected?3:c.id===city?2:liveIds.has(c.id)?1:0})),camera,viewport):{};
  const zoom=(factor:number)=>{if(viewport)setCamera(c=>c?zoomCamera(c,viewport,factor,{x:viewport.width/2,y:viewport.height/2}):c)};
  return <div className="world-map">
   <div ref={surface} className="world-map-surface" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={end} onLostPointerCapture={end} onClickCapture={e=>{if(suppressClick.current&&e.detail!==0){e.preventDefault();e.stopPropagation();suppressClick.current=false}}} onClick={e=>{if(!(e.target as Element).closest('button'))setSelected(null)}}>
-   {frame&&<div className="world-map-frame" style={frame}>
+   <div className="world-map-plane" style={{transform:tiltTransform(tilt)}}>{frame&&<div className="world-map-frame" style={frame}>
     <img src={assetUrl(atlasImage)} alt={t('Carte illustrée du monde de ZDA','Illustrated ZDA world map')} draggable={false}/>
     {route&&<svg className="atlas-route" viewBox={'0 0 '+frame.width+' '+frame.height} aria-hidden="true"><path d={route} className="route-shadow"/><path d={route} className="route-line"/></svg>}
-    {atlasCities.map(c=><button key={c.id} data-city={c.id} className={'atlas-pin'+(liveIds.has(c.id)?' atlas-live':'')+(city===c.id?' atlas-current':'')+(selected===c.id?' atlas-selected':'')} style={{left:c.x+'%',top:c.y+'%'}} aria-label={c.name} aria-pressed={current?.id===c.id} onFocus={e=>{if(viewport&&camera&&frame&&e.currentTarget.matches(':focus-visible')){const x=frame.left+c.x/100*frame.width,y=frame.top+c.y/100*frame.height;if(x<18||x>viewport.width-18||y<45||y>viewport.height-18)setCamera(clampCamera({...camera,...cityPoint(c.id)},viewport))}}} onClick={()=>setSelected(c.id)}><span className="atlas-dot"/>{labels[c.id]&&!(popup&&c.id===current?.id)&&<span className={'atlas-label '+labels[c.id].side} style={{width:labels[c.id].width}}>{c.name}</span>}</button>)}
-   </div>}
+    {atlasCities.map(c=><button key={c.id} data-city={c.id} className={'atlas-pin'+(liveIds.has(c.id)?' atlas-live':'')+(city===c.id?' atlas-current':'')+(selected===c.id?' atlas-selected':'')} style={{left:c.x+'%',top:c.y+'%'}} aria-label={c.name} aria-pressed={current?.id===c.id} onFocus={e=>{if(viewport&&camera&&frame&&e.currentTarget.matches(':focus-visible')){const {x,y}=projectTilt({x:frame.left+c.x/100*frame.width,y:frame.top+c.y/100*frame.height},viewport,tilt);if(x<18||x>viewport.width-18||y<45||y>viewport.height-18)setCamera(clampCamera({...camera,...cityPoint(c.id)},viewport))}}} onClick={()=>setSelected(c.id)}><span className="atlas-dot"/>{labels[c.id]&&!(popup&&c.id===current?.id)&&<span className={'atlas-label '+labels[c.id].side} style={{width:labels[c.id].width}}>{c.name}</span>}</button>)}
+   </div>}</div>
   </div>
   <div className="atlas-controls" aria-label={t('Contrôles de la carte','Map controls')}>
    <button onClick={()=>zoom(1.35)} disabled={!camera||!viewport||camera.zoom>=maximumZoom(viewport)-.001} aria-label={t('Agrandir la carte','Zoom in')} title={t('Agrandir','Zoom in')}>+</button>
    <button onClick={()=>zoom(1/1.35)} disabled={!camera||camera.zoom<=1.001} aria-label={t('Réduire la carte','Zoom out')} title={t('Réduire','Zoom out')}>−</button>
    <button onClick={()=>{if(viewport){setCamera({zoom:1,x:.5,y:.5})}}} aria-label={t('Voir le monde entier','Show entire world')} title={t('Monde entier','Entire world')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></button>
    <button onClick={()=>{if(viewport){setCamera(initialCamera(viewport,cityPoint(city)))}}} aria-label={t('Recentrer la carte','Center map')} title={t('Recentrer','Center')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button>
+   {motion.supported&&<button onClick={()=>void motion.toggle()} aria-pressed={motion.active} aria-label={t('Inclinaison de la carte','Map tilt')} title={motion.active?t('Désactiver l’inclinaison','Disable tilt'):t('Activer l’inclinaison','Enable tilt')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m4 7 13-3 3 13-13 3zM2 12a10 10 0 0 1 7-10M22 12a10 10 0 0 1-7 10"/></svg></button>}
   </div>
   {current&&popup&&<section className={'atlas-info '+popup.side} style={{left:popup.left,top:popup.top,width:popup.width,'--anchor':popup.arrow+'px'} as CSSProperties} aria-live="polite"><header><strong>{current.name}</strong><button aria-label={t('Fermer','Close')} onClick={()=>setSelected(null)}>×</button></header>
    {live&&(live.background||live.headquarters)?<button className="atlas-confirm" onClick={()=>{setSelected(null);live.headquarters&&!live.background?onHQ():onCity(live.id)}}>{live.headquarters&&!live.background?'ZDA HQ':(city===live.id?t('Entrer','Enter'):t('Voyager','Travel'))+' · '+(cost===0?t('Gratuit','Free'):cost+' '+(cost===1?t('tour','turn'):t('tours','turns')))}</button>:<p>{t('Ville en préparation.','City coming soon.')}</p>}

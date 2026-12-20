@@ -35,7 +35,7 @@ export type LabelPosition={side:'above'|'below'|'left'|'right';width:number};
 export function placeLabels(cities:LabelCity[],camera:Camera,viewport:Size):Record<string,LabelPosition>{
  const f=mapFrame(camera,viewport),points=cities.map(c=>({...c,px:f.left+c.x*f.width,py:f.top+c.y*f.height})).filter(p=>p.px>=0&&p.px<=viewport.width&&p.py>=0&&p.py<=viewport.height);
  const pins=points.map(p=>({id:p.id,left:p.px-11,right:p.px+11,top:p.py-11,bottom:p.py+11}));
- const compact=viewport.height<=310,used:Rect[]=[{left:viewport.width-56,right:viewport.width,top:44,bottom:94},{left:viewport.width-(compact?98:56),right:viewport.width,top:viewport.height-(compact?100:188),bottom:viewport.height}],result:Record<string,LabelPosition>={};
+ const compact=viewport.height<=310,used:Rect[]=[{left:viewport.width-56,right:viewport.width,top:44,bottom:94},{left:viewport.width-(compact?98:56),right:viewport.width,top:viewport.height-(compact?122:232),bottom:viewport.height}],result:Record<string,LabelPosition>={};
  for(const p of [...points].sort((a,b)=>b.priority-a.priority)){
   const width=Math.max(42,Math.ceil(p.name.length*6.7+12)),half=width/2;
   const options:{side:LabelPosition['side'];rect:Rect}[]=[
