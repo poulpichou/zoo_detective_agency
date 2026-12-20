@@ -33,10 +33,10 @@ export function easeTilt(current:Tilt,target:Tilt,ms:number):Tilt{
  return Math.hypot(next.x-target.x,next.y-target.y)<.015?target:next;
 }
 const translation=(t:Tilt,intensity:ReliefIntensity)=>{const gain=intensity==='strong'?7:3;return {x:t.y*gain,y:t.x*gain}};
-export function tiltTransform(t:Tilt,intensity:ReliefIntensity='strong',viewport?:Size):string{
- if(!t.x&&!t.y)return 'none';
+export function tiltTransform(t:Tilt,intensity:ReliefIntensity='strong',viewport?:Size,depth=0):string{
+ if(!t.x&&!t.y&&!depth)return 'none';
  const d=translation(t,intensity);
- return `perspective(${perspective(intensity,viewport)}px) translate3d(${d.x}px,${d.y}px,0) rotateX(${t.x}deg) rotateY(${t.y}deg)`;
+ return `perspective(${perspective(intensity,viewport)}px) translate3d(${d.x}px,${d.y}px,0) rotateX(${t.x}deg) rotateY(${t.y}deg)${depth?` translateZ(${depth}px)`:""}`;
 }
 // Exact projection for the CSS transform around the viewport center. The popup stays flat.
 function coefficients(t:Tilt,intensity:ReliefIntensity){

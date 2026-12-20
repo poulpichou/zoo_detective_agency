@@ -61,7 +61,7 @@
 @media(orientation:landscape){.dialogue.dialogue-left{left:max(9px,env(safe-area-inset-left));right:auto}}
 /* One optical plane for the map, markers and routes; HUD and confirmation remain screen-flat. */
 .world-map-plane{position:absolute;inset:0;transform-origin:center;isolation:isolate}
-.world-map-plane::before{content:"";position:absolute;inset:-35%;pointer-events:none;background:linear-gradient(180deg,#337ac9 0%,#2783be 48%,#105b94 100%),repeating-linear-gradient(165deg,#ffffff10 0 1px,transparent 1px 36px);background-blend-mode:soft-light}
+
 .travel-marker-layer{z-index:4}.atlas-traveling .world-map-surface{cursor:progress}.atlas-traveling .atlas-controls{opacity:.6}.atlas-traveling .atlas-pin:disabled{opacity:1}.atlas-travel-status{position:absolute;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);background:#203b37ee;border:1px solid #d4b77c;border-radius:8px;padding:6px 12px;color:#fff4d3;font-size:13px;pointer-events:none;white-space:nowrap}
 .atlas-controls button[aria-pressed=true]{background:#806637;border-color:#ffe1a0}
 @media(max-height:310px){.atlas-controls button{width:36px;height:36px}.atlas-controls{gap:3px;grid-template-columns:repeat(2,36px)}}
@@ -77,3 +77,18 @@
 .atlas-controls .atlas-motion-button{font-size:13px;position:relative;font-weight:800}.atlas-controls .motion-on{border-color:#f4ce7e;background:#3d604f}.sensor-dot{position:absolute;width:7px;height:7px;border-radius:50%;right:4px;top:4px;background:#898c83}.sensor-dot.sensor-live{background:#8de5bc}.sensor-dot.sensor-demo{background:#ffd27f}.atlas-motion-panel{position:absolute;z-index:8;right:max(55px,calc(env(safe-area-inset-right) + 50px));bottom:max(8px,env(safe-area-inset-bottom));width:min(255px,65%);padding:9px;display:grid;gap:5px;background:#203b37f5;border:1px solid #d4b77c;border-radius:9px;font-size:12px;box-shadow:0 4px 14px #172f3660}.atlas-motion-panel header{display:flex;align-items:center;justify-content:space-between}.atlas-motion-panel button{min-height:30px;padding:4px 9px}.atlas-motion-panel label{display:flex;align-items:center;gap:6px}.atlas-motion-panel p{margin:0;color:#ffe2a0}.atlas-motion-panel small{font-size:11px}.atlas-motion-panel input{accent-color:#dfbd76}@media(max-height:310px){.atlas-motion-panel{right:90px}}
 
 .atlas-motion-panel .relief-intensity{justify-content:space-between}.atlas-motion-panel select{min-height:29px;padding:3px 7px;background:#29483f;color:#fff1d0;border:1px solid #b99c66;border-radius:5px;font:inherit}
+
+/* Atlas v2: real water overscan is in the master image, not generated from its edges. */
+.world-map{background:#12467a}.atlas-water-layer,.atlas-clouds,.atlas-cloud-plane{position:absolute;inset:0;pointer-events:none}.atlas-water-layer{overflow:hidden}.atlas-clouds{z-index:3;overflow:hidden}.atlas-cloud-plane{transform-origin:center;will-change:transform}.atlas-cloud-plane img{position:absolute;transform:translate(-50%,-50%);animation:atlas-cloud-drift 32s ease-in-out infinite alternate;animation-delay:var(--cloud-delay);pointer-events:none}.atmosphere-paused img,.atmosphere-paused .depth-water{animation-play-state:paused}
+@keyframes atlas-cloud-drift{from{transform:translate(-60%,-50%)}to{transform:translate(-40%,-50%)}}
+/* Crossfade the game view only; HUD remains stable. Snapshot transition uses decoded art where possible. */
+.workspace{view-transition-name:zda-scene}.hud{view-transition-name:zda-hud}
+::view-transition-group(zda-hud){animation:none;z-index:10}::view-transition-old(zda-hud){display:none}::view-transition-new(zda-hud){animation:none}
+::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
+::view-transition-group(zda-scene){animation-duration:240ms;animation-timing-function:ease-out}
+::view-transition-old(zda-scene){animation:scene-fade-out 240ms ease-out both}
+::view-transition-new(zda-scene){animation:scene-fade-in 240ms ease-out both}
+@keyframes scene-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes scene-fade-in{from{opacity:0}to{opacity:1}}
+@supports not (view-transition-name:zda-scene){.scene{animation:scene-fade-in 180ms ease-out both}}
+@media(prefers-reduced-motion:reduce){.scene,.atlas-cloud-plane img{animation:none!important}}

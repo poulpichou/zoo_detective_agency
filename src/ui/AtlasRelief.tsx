@@ -1,33 +1,14 @@
 import {assetUrl} from './assetUrl';
-import {atlasImage} from '../world/atlas';
-import {waterPatches} from './atlasDepth';
-import {createDepthRenderer} from './atlasDepthRenderer';
+import {atlasArtwork,atlasClouds,atlasWater} from '../world/atlasLayout';
+import {tiltTransform,type ReliefIntensity,type Tilt} from './mapTilt';
 import type {Size} from './mapCamera';
-import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
-export function AtlasDepth({frame,active,paused,onReady}:{frame:Size;active:boolean;paused:boolean;onReady:(ready:boolean)=>void}){
- const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createDepthRenderer>>(null),latest=useRef({frame,paused}),phase=useRef(0);
- latest.current={frame,paused};
- const [ready,setReady]=useState(false);
- useEffect(()=>{onReady(active&&ready)},[active,ready,onReady]);
- const draw=()=>{const {frame}=latest.current;return renderer.current?.draw(frame,phase.current)??false};
- useEffect(()=>{
-  if(!active)return;
-  const el=canvas.current!;let cancelled=false;
-  const lost=()=>{renderer.current?.dispose();renderer.current=null;setReady(false)};
-  el.addEventListener('webglcontextlost',lost);
-  const img=new Image();img.onload=()=>{
-   if(cancelled)return;
-   try{renderer.current=createDepthRenderer(el,img);setReady(draw())}catch{setReady(false)}
-  };
-  img.src=assetUrl(atlasImage);
-  // Slow ambient cloud drift; global sensor projection belongs exclusively to the parent plane.
-  const timer=window.setInterval(()=>{if(!latest.current.paused&&!document.hidden&&renderer.current){phase.current=(phase.current+.035)%(Math.PI*2);draw()}},125);
-  return()=>{cancelled=true;img.onload=null;clearInterval(timer);el.removeEventListener('webglcontextlost',lost);renderer.current?.dispose();renderer.current=null;setReady(false)};
- },[active]);
- useLayoutEffect(()=>{if(active&&renderer.current&&!draw())setReady(false)},[active,frame.width,frame.height]);
- if(!active)return null;
- return <div className={'atlas-depth'+(paused?' depth-paused':'')} aria-hidden="true">
-  <canvas ref={canvas} className="depth-canvas" style={{visibility:ready?'visible':'hidden'}}/>
-  {ready&&waterPatches.map((p,i)=><div key={p.id} className="depth-water" style={{left:p.x*frame.width,top:p.y*frame.height,width:p.width*frame.width,height:p.height*frame.height,'--water-delay':(-i*3.1)+'s'} as CSSProperties}/>)}
- </div>;
+import type {CSSProperties} from 'react';
+type Frame=Size&{left:number;top:number};
+export function AtlasWater({paused}:{paused:boolean}){
+ return <div className={'atlas-water-layer'+(paused?' atmosphere-paused':'')} aria-hidden="true">{atlasWater.map((p,i)=><div key={i} className="depth-water" style={{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%','--water-delay':(-i*3.1)+'s'} as CSSProperties}/>)}</div>;
+}
+// Independent rigid planes at actual CSS perspective depths; the ground image is never warped.
+// Clouds have no hit targets and are intentionally sparse/translucent.
+export function AtlasClouds({frame,viewport,tilt,intensity,paused}:{frame:Frame;viewport:Size;tilt:Tilt;intensity:ReliefIntensity;paused:boolean}){
+ return <div className={'atlas-clouds'+(paused?' atmosphere-paused':'')} aria-hidden="true">{atlasClouds.map((p,i)=><div key={i} className="atlas-cloud-plane" style={{transform:tiltTransform(tilt,intensity,viewport,p.depth*(intensity==='soft'?.45:1))}}><img src={assetUrl(atlasArtwork.cloud)} alt="" draggable={false} style={{left:frame.left+p.x*frame.width/100,top:frame.top+p.y*frame.height/100,width:p.w*frame.width/100,opacity:p.opacity,'--cloud-delay':p.delay+'s'} as CSSProperties}/></div>)}</div>;
 }

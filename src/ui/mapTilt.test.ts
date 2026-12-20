@@ -35,6 +35,11 @@ describe('decorative map tilt',()=>{
   expect(strong.y-center.y).toBe(35);expect(soft.y-center.y).toBe(15);
   expect(tiltTransform(t,'strong',v)).toContain('perspective(320px)');
  });
+ it('places independent atmospheric layers in actual perspective depth without changing ground projection',()=>{
+  const v={width:844,height:390},t={x:3,y:2};
+  expect(tiltTransform(t,'strong',v,45)).toBe(tiltTransform(t,'strong',v)+' translateZ(45px)');
+  expect(tiltTransform(FLAT_TILT,'strong',v,45)).toContain('translateZ(45px)');
+ });
  it('projects the map center downward when the screen top rises and inverts touch coordinates',()=>{
   for(const intensity of ['soft','strong'] as const)for(const v of [{width:844,height:390},{width:390,height:844},{width:640,height:360},{width:3840,height:1080}]){
    const t={x:4,y:3},center={x:v.width/2,y:v.height/2};

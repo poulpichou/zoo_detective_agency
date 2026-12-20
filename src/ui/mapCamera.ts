@@ -1,9 +1,24 @@
-export const MAP_WIDTH=1872,MAP_HEIGHT=1053;
+import {atlasArtwork} from '../world/atlasLayout';
+import {MAX_TILT,unprojectTilt,projectTilt,type Tilt,type ReliefIntensity} from './mapTilt';
+export const MAP_WIDTH=atlasArtwork.width,MAP_HEIGHT=atlasArtwork.height;
 export type Point={x:number;y:number};
 export type Size={width:number;height:number};
 export type Camera={zoom:number;x:number;y:number};
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
-const fit=(v:Size)=>Math.min(v.width/MAP_WIDTH,v.height/MAP_HEIGHT);
+// Reserve actual painted pixels for every supported sensor angle, never synthesize an edge.
+const paddingCache=new WeakMap<Size,Point>();
+export function cameraPadding(v:Size):Point{
+ const cached=paddingCache.get(v);if(cached)return cached;
+ let x=0,y=0;
+ for(let i=0;i<64;i++){const a=i*Math.PI/32,t={x:MAX_TILT*Math.cos(a),y:MAX_TILT*Math.sin(a)};
+  for(const p of [{x:0,y:0},{x:v.width,y:0},{x:0,y:v.height},{x:v.width,y:v.height}]){
+   const q=unprojectTilt(p,v,t,'strong');x=Math.max(x,-q.x,q.x-v.width);y=Math.max(y,-q.y,q.y-v.height);
+  }
+ }
+ const result={x:Math.ceil(x+5),y:Math.ceil(y+5)};paddingCache.set(v,result);return result;
+}
+const fit=(v:Size)=>{const p=cameraPadding(v);return Math.max((v.width+2*p.x)/MAP_WIDTH,(v.height+2*p.y)/MAP_HEIGHT)};
+
 export const defaultZoom=(v:Size)=>Math.max(2,Math.max(v.width/MAP_WIDTH,v.height/MAP_HEIGHT)/fit(v));
 export const maximumZoom=(v:Size)=>Math.max(5,defaultZoom(v));
 export function mapFrame(c:Camera,v:Size){
@@ -12,7 +27,7 @@ export function mapFrame(c:Camera,v:Size){
 }
 export function clampCamera(c:Camera,v:Size):Camera{
  const zoom=clamp(c.zoom,1,maximumZoom(v)),f=mapFrame({...c,zoom},v);
- const x=Math.min(.5,v.width/(2*f.width)),y=Math.min(.5,v.height/(2*f.height));
+ const p=cameraPadding(v),x=Math.min(.5,(v.width/2+p.x)/f.width),y=Math.min(.5,(v.height/2+p.y)/f.height);
  return {zoom,x:clamp(c.x,x,1-x),y:clamp(c.y,y,1-y)};
 }
 export function initialCamera(v:Size,point:Point={x:.5,y:.5}):Camera{return clampCamera({zoom:defaultZoom(v),...point},v)}
@@ -24,6 +39,19 @@ export function zoomCamera(c:Camera,v:Size,factor:number,from:Point,to:Point=fro
  const x=c.x+(from.x-v.width/2)/f.width-(to.x-v.width/2)/next.width;
  const y=c.y+(from.y-v.height/2)/f.height-(to.y-v.height/2)/next.height;
  return clampCamera({zoom,x,y},v);
+}
+// Reframe only when needed; retain as much local detail as possible.
+export function fitRouteCamera(c:Camera,v:Size,points:Point[],tilt:Tilt,intensity:ReliefIntensity):Camera{
+ if(points.length<2)return c;
+ const f=mapFrame(c,v),inside=points.every(p=>{const q=projectTilt({x:f.left+p.x*f.width,y:f.top+p.y*f.height},v,tilt,intensity);return q.x>=24&&q.x<=v.width-58&&q.y>=46&&q.y<=v.height-24});
+ if(inside)return c;
+ const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x)),top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y)),base=mapFrame({zoom:1,x:.5,y:.5},v);
+ const zoom=clamp(Math.min(c.zoom,(v.width-115)/Math.max(1,(right-left)*base.width),(v.height-115)/Math.max(1,(bottom-top)*base.height)),1,c.zoom);
+ return clampCamera({zoom,x:(left+right)/2,y:(top+bottom)/2},v);
+}
+export function interpolateCamera(a:Camera,b:Camera,t:number,v:Size):Camera{
+ const p=clamp(t,0,1),e=p*p*(3-2*p);
+ return clampCamera({zoom:a.zoom+(b.zoom-a.zoom)*e,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e},v);
 }
 export const midpoint=(a:Point,b:Point):Point=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 export const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y);
