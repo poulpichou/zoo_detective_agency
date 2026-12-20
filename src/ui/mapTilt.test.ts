@@ -29,14 +29,20 @@ describe('decorative map tilt',()=>{
   expect(tilt).toEqual(FLAT_TILT);
   expect(tiltTransform(tilt)).toBe('none');
  });
+ it('makes the strong setting visibly more pronounced without increasing the five degree cap',()=>{
+  const v={width:844,height:390},center={x:422,y:195},t={x:5,y:0};
+  const soft=projectTilt(center,v,t,'soft'),strong=projectTilt(center,v,t,'strong');
+  expect(strong.y-center.y).toBe(35);expect(soft.y-center.y).toBe(15);
+  expect(tiltTransform(t,'strong',v)).toContain('perspective(320px)');
+ });
  it('projects the map center downward when the screen top rises and inverts touch coordinates',()=>{
-  for(const v of [{width:844,height:390},{width:390,height:844},{width:640,height:360}]){
+  for(const intensity of ['soft','strong'] as const)for(const v of [{width:844,height:390},{width:390,height:844},{width:640,height:360},{width:3840,height:1080}]){
    const t={x:4,y:3},center={x:v.width/2,y:v.height/2};
-   expect(projectTilt(center,v,t).y).toBeGreaterThan(center.y);
+   expect(projectTilt(center,v,t,intensity).y).toBeGreaterThan(center.y);
    for(const p of [center,{x:0,y:0},{x:v.width,y:v.height},{x:v.width*.2,y:v.height*.9}]){
-    const result=unprojectTilt(projectTilt(p,v,t),v,t);
+    const result=unprojectTilt(projectTilt(p,v,t,intensity),v,t,intensity);
     expect(result.x).toBeCloseTo(p.x,8);expect(result.y).toBeCloseTo(p.y,8);
-    expect(projectTilt(p,v,FLAT_TILT)).toEqual(p);
+    expect(projectTilt(p,v,FLAT_TILT,intensity)).toEqual(p);
    }
   }
  });

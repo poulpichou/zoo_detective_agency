@@ -1,6 +1,11 @@
 import type {Point,Size} from './mapCamera';
 export type Tilt=Point;
-export const FLAT_TILT:Tilt={x:0,y:0},MAX_TILT=5,PERSPECTIVE=600;
+export const FLAT_TILT:Tilt={x:0,y:0},MAX_TILT=5;
+export type ReliefIntensity='soft'|'strong';
+const INTENSITY_KEY='zda.map-relief-intensity';
+export function loadReliefIntensity():ReliefIntensity{try{return localStorage.getItem(INTENSITY_KEY)==='soft'?'soft':'strong'}catch{return 'strong'}}
+export function saveReliefIntensity(intensity:ReliefIntensity){try{localStorage.setItem(INTENSITY_KEY,intensity)}catch{}}
+const perspective=(intensity:ReliefIntensity,viewport?:Size)=>Math.max(intensity==='strong'?320:600,(viewport?.width??0)*.32);
 const rad=Math.PI/180,deg=180/Math.PI;
 const clampAngle=(a:number)=>((a+180)%360+360)%360-180;
 // DeviceOrientation supplies a sensor-fused attitude. Express the upward vector in screen axes,
@@ -27,24 +32,24 @@ export function easeTilt(current:Tilt,target:Tilt,ms:number):Tilt{
  const f=1-Math.exp(-Math.max(0,ms)/155),next={x:current.x+(target.x-current.x)*f,y:current.y+(target.y-current.y)*f};
  return Math.hypot(next.x-target.x,next.y-target.y)<.015?target:next;
 }
-const translation=(t:Tilt)=>({x:t.y*3,y:t.x*3});
-export function tiltTransform(t:Tilt):string{
+const translation=(t:Tilt,intensity:ReliefIntensity)=>{const gain=intensity==='strong'?7:3;return {x:t.y*gain,y:t.x*gain}};
+export function tiltTransform(t:Tilt,intensity:ReliefIntensity='strong',viewport?:Size):string{
  if(!t.x&&!t.y)return 'none';
- const d=translation(t);
- return `perspective(${PERSPECTIVE}px) translate3d(${d.x}px,${d.y}px,0) rotateX(${t.x}deg) rotateY(${t.y}deg)`;
+ const d=translation(t,intensity);
+ return `perspective(${perspective(intensity,viewport)}px) translate3d(${d.x}px,${d.y}px,0) rotateX(${t.x}deg) rotateY(${t.y}deg)`;
 }
 // Exact projection for the CSS transform around the viewport center. The popup stays flat.
-function coefficients(t:Tilt){
+function coefficients(t:Tilt,intensity:ReliefIntensity){
  const cx=Math.cos(t.x*rad),sx=Math.sin(t.x*rad),cy=Math.cos(t.y*rad),sy=Math.sin(t.y*rad);
- return {a:cy,b:0,c:sx*sy,d:cx,e:-cx*sy,f:sx,...translation(t)};
+ return {a:cy,b:0,c:sx*sy,d:cx,e:-cx*sy,f:sx,...translation(t,intensity)};
 }
-export function projectTilt(p:Point,v:Size,t:Tilt):Point{
- const m=coefficients(t),x=p.x-v.width/2,y=p.y-v.height/2,w=1-(m.e*x+m.f*y)/PERSPECTIVE;
+export function projectTilt(p:Point,v:Size,t:Tilt,intensity:ReliefIntensity='strong'):Point{
+ const m=coefficients(t,intensity),distance=perspective(intensity,v),x=p.x-v.width/2,y=p.y-v.height/2,w=1-(m.e*x+m.f*y)/distance;
  return {x:v.width/2+(m.a*x+m.b*y+m.x)/w,y:v.height/2+(m.c*x+m.d*y+m.y)/w};
 }
-// Invert the planar homography so pan/pinch/wheel retain their original map coordinates.
-export function unprojectTilt(p:Point,v:Size,t:Tilt):Point{
- const m=coefficients(t),x=p.x-v.width/2,y=p.y-v.height/2;
- const a=m.a+x*m.e/PERSPECTIVE,b=m.b+x*m.f/PERSPECTIVE,c=m.c+y*m.e/PERSPECTIVE,d=m.d+y*m.f/PERSPECTIVE,det=a*d-b*c;
+// Invert the exact planar homography, including the user-selected strength.
+export function unprojectTilt(p:Point,v:Size,t:Tilt,intensity:ReliefIntensity='strong'):Point{
+ const m=coefficients(t,intensity),distance=perspective(intensity,v),x=p.x-v.width/2,y=p.y-v.height/2;
+ const a=m.a+x*m.e/distance,b=m.b+x*m.f/distance,c=m.c+y*m.e/distance,d=m.d+y*m.f/distance,det=a*d-b*c;
  return {x:v.width/2+((x-m.x)*d-b*(y-m.y))/det,y:v.height/2+(a*(y-m.y)-c*(x-m.x))/det};
 }

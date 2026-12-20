@@ -3,14 +3,14 @@ import {atlasImage} from '../world/atlas';
 import {waterPatches} from './atlasDepth';
 import {createDepthRenderer} from './atlasDepthRenderer';
 import type {Size} from './mapCamera';
-import type {Tilt} from './mapTilt';
+import type {Tilt,ReliefIntensity} from './mapTilt';
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
-export function AtlasDepth({frame,tilt,active,paused,onReady}:{frame:Size;tilt:Tilt;active:boolean;paused:boolean;onReady:(ready:boolean)=>void}){
- const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createDepthRenderer>>(null),latest=useRef({frame,tilt,paused}),phase=useRef(0);
- latest.current={frame,tilt,paused};
+export function AtlasDepth({frame,tilt,active,paused,onReady,intensity}:{frame:Size;tilt:Tilt;active:boolean;paused:boolean;intensity:ReliefIntensity;onReady:(ready:boolean)=>void}){
+ const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createDepthRenderer>>(null),latest=useRef({frame,tilt,paused,intensity}),phase=useRef(0);
+ latest.current={frame,tilt,paused,intensity};
  const [ready,setReady]=useState(false);
  useEffect(()=>{onReady(active&&ready)},[active,ready,onReady]);
- const draw=()=>{const {frame,tilt}=latest.current;return renderer.current?.draw(frame,tilt,phase.current)??false};
+ const draw=()=>{const {frame,tilt,intensity}=latest.current;return renderer.current?.draw(frame,tilt,phase.current,intensity)??false};
  useEffect(()=>{
   if(!active)return;
   const el=canvas.current!;let cancelled=false;
@@ -25,7 +25,7 @@ export function AtlasDepth({frame,tilt,active,paused,onReady}:{frame:Size;tilt:T
   const timer=window.setInterval(()=>{if(!latest.current.paused&&!document.hidden&&renderer.current){phase.current=(phase.current+.035)%(Math.PI*2);draw()}},125);
   return()=>{cancelled=true;img.onload=null;clearInterval(timer);el.removeEventListener('webglcontextlost',lost);renderer.current?.dispose();renderer.current=null;setReady(false)};
  },[active]);
- useLayoutEffect(()=>{if(active&&renderer.current&&!draw())setReady(false)},[active,frame.width,frame.height,tilt.x,tilt.y]);
+ useLayoutEffect(()=>{if(active&&renderer.current&&!draw())setReady(false)},[active,frame.width,frame.height,tilt.x,tilt.y,intensity]);
  if(!active)return null;
  return <div className={'atlas-depth'+(paused?' depth-paused':'')} aria-hidden="true">
   <canvas ref={canvas} className="depth-canvas" style={{visibility:ready?'visible':'hidden'}}/>

@@ -1,5 +1,5 @@
 import type {Size} from './mapCamera';
-import type {Tilt} from './mapTilt';
+import type {Tilt,ReliefIntensity} from './mapTilt';
 export type DepthPatch={id:string;x:number;y:number;width:number;height:number;depth:number;kind:'cloud'|'terrain'|'foreground'};
 // Rectangles use the same normalized padded panorama as the atlas pins. A positive depth
 // brings a feature toward the viewer; negative depth makes the painted sky recede.
@@ -20,8 +20,8 @@ export const waterPatches=[
  {id:'island-water',x:.305,y:.855,width:.075,height:.035},
  {id:'south-water',x:.54,y:.895,width:.085,height:.04}
 ] as const;
-export function depthOffset(depth:number,tilt:Tilt,frame:Size){
- const gain=Math.max(.65,Math.min(1.2,frame.width/1300))*depth;
+export function depthOffset(depth:number,tilt:Tilt,frame:Size,intensity:ReliefIntensity='strong'){
+ const gain=(intensity==='strong'?Math.max(1.8,Math.min(2.7,frame.width/650)):Math.max(.65,Math.min(1.2,frame.width/1300)))*depth;
  return {x:tilt.y*gain,y:tilt.x*gain};
 }
 // Smooth depth field: each painted region blends into its neighbours instead of

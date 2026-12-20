@@ -19,7 +19,8 @@ describe('atlas relief layers',()=>{
   const t={x:4,y:3};
   for(const width of [600,1400,5000]){
    const frame={width,height:width*9/16},far=depthOffset(-1.25,t,frame),near=depthOffset(1.2,t,frame),middle=depthOffset(.4,t,frame);
-   expect(far.y).toBeLessThan(0);expect(near.y).toBeGreaterThan(middle.y);expect(Math.hypot(near.x,near.y)).toBeLessThan(8);
+   expect(far.y).toBeLessThan(0);expect(near.y).toBeGreaterThan(middle.y);expect(Math.hypot(near.x,near.y)).toBeLessThan(17);
+   const soft=depthOffset(1.2,t,frame,'soft');expect(Math.hypot(near.x,near.y)).toBeGreaterThanOrEqual(2*Math.hypot(soft.x,soft.y));
   }
  });
 });
