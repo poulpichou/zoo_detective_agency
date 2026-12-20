@@ -1,0 +1,10 @@
+# Atlas geography — four planning alternatives (2026-12-20)
+![Four schematic arrangements](world-map-options.png)
+Legend: colored groups collect neighboring city-level destinations; thick grey links describe primary traversable corridors, dashed blue links air/sea connections. Land shapes are illustrative planning silhouettes, not artwork. City names are compact planning labels from the family draft and latest notes; retain runtime IDs until a selected migration. Only essential clusters shown; the existing Turtle Lab/secret dock remains secret in gameplay. This is a design document, not an in-game map.
+| Option | Main idea | Trade-off |
+|---|---|---|
+| A — Family sketch | Preserve the family west/east placement, pirates southwest, school northwest, mine north, sand east. Strengthen the valley through Iron Gate and District. | Most faithful; long journeys from the northwest to the desert. |
+| B — Central crossroads | District / Main Street / Squirrel Park near the center; valley to its west, Iron above, sand to its east, Bearstone and jungle below. | Very legible trips and easy connections; changes the capital's earlier western-coast placement and makes the capital more central. |
+| C — Mountain spine | Ice and mine share a northern mountain ridge; Music Town sits directly south of Iron Gate. Valley forms the connecting corridor towards the desert and south. | Best physical geography and storytelling; more pronounced linear corridors and possible bottlenecks. |
+| D — Two shores | West contains ice, industry, valley and port capital; east contains the desert, jungle and Bearstone. A bridge/ferry corridor links them; circus flies near the eastern desert, pirates off the western shore. | Strong sense of travel and distinct regions; less direct land connectivity and more route art to design. |
+Recommendation for discussion: C gives the mine–Music Town relationship a strong natural rationale while retaining useful connections to the capital and southern regions. A is the least disruptive and closest to the family draft. No choice is implemented yet.

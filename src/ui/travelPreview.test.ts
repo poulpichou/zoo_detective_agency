@@ -4,7 +4,7 @@ import {atlasRoute} from '../world/atlasRoutes';
 import {world} from '../world/content';
 import {initial,reduce} from '../engine/game';
 import {EXPLORATION_ID} from '../cases/index';
-import {destinationPopup,previewCost,routePath} from './travelPreview';
+import {destinationPopup,previewCost,routePath,travelProgress,TRAVEL_DURATION_MS} from './travelPreview';
 test('every atlas city pair has a connected reversible visual route with exact endpoints',()=>{
  for(const a of atlasCities)for(const b of atlasCities){
   const route=atlasRoute(a.id,b.id);
@@ -43,3 +43,5 @@ test('preview cost matches actual legacy case and exploration turn deltas',()=>{
   }
  }
 });
+
+test("travel marker follows a bounded 1.5 second timeline",()=>{expect(TRAVEL_DURATION_MS).toBe(1500);expect([-10,0,750,1500,3000].map(travelProgress)).toEqual([0,0,.5,1,1])});

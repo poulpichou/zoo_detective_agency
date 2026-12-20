@@ -60,7 +60,9 @@
 /* Keep dialogue opposite the speaker; portrait continues to use the full available width. */
 @media(orientation:landscape){.dialogue.dialogue-left{left:max(9px,env(safe-area-inset-left));right:auto}}
 /* One optical plane for the map, markers and routes; HUD and confirmation remain screen-flat. */
-.world-map-plane{position:absolute;inset:0;transform-origin:center}
+.world-map-plane{position:absolute;inset:0;transform-origin:center;isolation:isolate}
+.world-map-plane::before{content:"";position:absolute;inset:-35%;pointer-events:none;background:linear-gradient(180deg,#337ac9 0%,#2783be 48%,#105b94 100%),repeating-linear-gradient(165deg,#ffffff10 0 1px,transparent 1px 36px);background-blend-mode:soft-light}
+.travel-marker-layer{z-index:4}.atlas-traveling .world-map-surface{cursor:progress}.atlas-traveling .atlas-controls{opacity:.6}.atlas-traveling .atlas-pin:disabled{opacity:1}.atlas-travel-status{position:absolute;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);background:#203b37ee;border:1px solid #d4b77c;border-radius:8px;padding:6px 12px;color:#fff4d3;font-size:13px;pointer-events:none;white-space:nowrap}
 .atlas-controls button[aria-pressed=true]{background:#806637;border-color:#ffe1a0}
 @media(max-height:310px){.atlas-controls button{width:36px;height:36px}.atlas-controls{gap:3px;grid-template-columns:repeat(2,36px)}}
 

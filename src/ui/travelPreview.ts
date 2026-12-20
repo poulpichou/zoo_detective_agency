@@ -22,3 +22,6 @@ export function destinationPopup(anchor:Point,viewport:Size):PopupLayout|null{
  const top=clamp(side==='below'?anchor.y+gap:anchor.y-gap-height,topSafe,Math.max(topSafe,bottomSafe-height));
  return {left,top,width,side,arrow:clamp(anchor.x-left,12,width-12)};
 }
+
+export const TRAVEL_DURATION_MS=1500;
+export const travelProgress=(elapsed:number)=>clamp(elapsed/TRAVEL_DURATION_MS,0,1);

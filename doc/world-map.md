@@ -35,3 +35,6 @@ This catalogue supersedes prior 30-city and 10/11-region proposals. Family-appro
 | Grand Central | Zootown — Main Avenue | Flagship High-top Sneaker Shop; Grand Toy Shop; Museum; Prestigious Hotel; Shopping Arcade; Hospital | Separate world-map destination in same metropolis; not a district navigation level. |
 ## Implementation boundary
 The approved panoramic artwork stays unchanged for now. P2.8 atlas now uses the 28 destinations and 9 regions, with provisional coordinates and planning graph. No changes to active cases, save IDs or case engine. The approved map painting is unchanged; some new landmarks are not depicted yet. Keep World > City > Location. No districts. The two Zootown destinations share a metropolitan identity. Keep the approved five pilot cities, treating Zootown Harbor as the HQ pilot.
+
+## 2026-12-20 — next atlas consolidation
+Latest family notes and pending city concepts: [world-consolidation.md](world-consolidation.md). Four comparable schematic layouts are in [world-map-options.md](world-map-options.md). These planning proposals supersede conflicting future themes but do not alter the current atlas or stable city IDs. Choose one before implementing geography/art/routes.

@@ -1,6 +1,5 @@
-import {depthOffset,makeDepthTexture} from './atlasDepth';
+import {makeDepthTexture} from './atlasDepth';
 import type {Size} from './mapCamera';
-import type {Tilt,ReliefIntensity} from './mapTilt';
 const vertex=`attribute vec2 a_position;
 varying vec2 v_uv;
 void main(){gl_Position=vec4(a_position,0.,1.);v_uv=vec2((a_position.x+1.)*.5,(1.-a_position.y)*.5);}`;
@@ -11,12 +10,11 @@ precision mediump float;
 #endif
 varying vec2 v_uv;
 uniform sampler2D u_art,u_depth;
-uniform vec2 u_shift;
 uniform float u_cloud;
 void main(){
  vec2 field=texture2D(u_depth,v_uv).rg;
- float depth=(field.r*255.-128.)/80.;
- vec2 uv=v_uv-depth*u_shift-vec2(field.g*u_cloud,0.);
+ // Only the cloud mask is animated; all terrain belongs to the same rigid optical plane.
+ vec2 uv=v_uv-vec2(field.g*u_cloud,0.);
  gl_FragColor=texture2D(u_art,clamp(uv,vec2(0.),vec2(1.)));
 }`;
 export function createDepthRenderer(canvas:HTMLCanvasElement,image:HTMLImageElement){
@@ -42,16 +40,15 @@ export function createDepthRenderer(canvas:HTMLCanvasElement,image:HTMLImageElem
  };
  const art=texture(0,'u_art');gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
  const map=makeDepthTexture(),field=texture(1,'u_depth');gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,map.width,map.height,0,gl.RGBA,gl.UNSIGNED_BYTE,map.bytes);
- const shift=gl.getUniformLocation(program,'u_shift'),cloud=gl.getUniformLocation(program,'u_cloud');let checked=false;
+ const cloud=gl.getUniformLocation(program,'u_cloud');let checked=false;
  return {
-  draw(frame:Size,tilt:Tilt,phase:number,intensity:ReliefIntensity){
+  draw(frame:Size,phase:number){
    if(gl.isContextLost()||frame.width<=0||frame.height<=0)return false;
    const scale=Math.min(window.devicePixelRatio||1,2048/frame.width,1152/frame.height);
    const width=Math.max(1,Math.round(frame.width*scale)),height=Math.max(1,Math.round(frame.height*scale));
    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}
    else gl.viewport(0,0,width,height);
-   const d=depthOffset(1,tilt,frame,intensity);
-   gl.uniform2f(shift,d.x/frame.width,d.y/frame.height);gl.uniform1f(cloud,Math.sin(phase)*2.4/frame.width);
+   gl.uniform1f(cloud,Math.sin(phase)*2.4/frame.width);
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!checked){checked=true;return gl.getError()===gl.NO_ERROR}return true;
   },
   dispose(){gl.deleteTexture(art);gl.deleteTexture(field);gl.deleteBuffer(buffer);gl.deleteProgram(program)}
