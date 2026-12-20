@@ -27,3 +27,6 @@ Family approved a deliberately simple experiment, not a full-world conversion. S
 The physically validated regional pilot has grown into a separate modular 3D world for free exploration. See [atlas-3d-world.md](atlas-3d-world.md) for the independent base, 11 model placements, all 35 anchors, material atlas, orbit controls, performance budget and removal instructions. The painted V2 atlas is unchanged, still used for cases and as a fallback.
 
 P3.27 adds full-color hand-painted terrain swatches and a generated soft biome mask to the separate true 3D renderer; default pitch is 48°. Texture placement follows region positions, geometry is unchanged, original 2D artwork and gameplay remain unchanged. See atlas-3d-world.md.
+
+## P3.28 — mobile-friendly composed 3D surface
+The 3D atlas alone gains an RGB/shore-distance texture composed from the modular biome swatches and current terrain on the CPU, with a PNG source, WebP fallback, binding/upload diagnostics, optional mipmaps and 512px/vertex-color fallbacks. Ocean foam, rivers, plateaus, islands and decorative objects share the 3D mesh and texture system; 2D/2.5D assets and camera are unchanged. See atlas-3d-world.md. Android failure is not reproduced here; confirm actual device status before further texture upgrades.

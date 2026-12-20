@@ -21,8 +21,8 @@ test('the cached mask encodes a small RGBA texture and keeps normalized weights 
  const mask=makeSurfaceMask();expect(mask.length).toBe(SURFACE_MASK_SIZE**2*4);expect(makeSurfaceMask()).toBe(mask);
  for(let i=0;i<mask.length;i+=4)expect(Math.abs(mask[i]+mask[i+1]+mask[i+2]+mask[i+3]-255)).toBeLessThanOrEqual(2);
 });
-test('only the base terrain uses the painted shader material; mesh and geometry count are unchanged',()=>{
- const m=assembleWorld();expect(m.triangles).toBe(33340);expect(m.vertices.byteLength).toBe(3600720);
+test('painted ground and foothills retain the mobile geometry budget',()=>{
+ const m=assembleWorld();expect(m.triangles).toBeLessThan(70000);expect(m.vertices.byteLength).toBeLessThan(7600000);
  let painted=0,foothills=0;
  for(let i=8;i<m.vertices.length;i+=STRIDE)if(m.vertices[i]===4){painted++;expect(i).toBeLessThan(m.groups[0].triangles*3*STRIDE)}else if(m.vertices[i]===5){foothills++;expect(i).toBeGreaterThan(m.groups[0].triangles*3*STRIDE)}
  expect(painted).toBeGreaterThan(30000);expect(foothills).toBeGreaterThan(0);

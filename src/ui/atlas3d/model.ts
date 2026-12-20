@@ -2,6 +2,8 @@
 import {Mesh,STRIDE,inverseXZ,transform,rgb,line,mix,type Transform} from './mesh';
 import {PLACEMENTS,EDGES,type Edge} from './layout';
 import {makeTerrain,ground,shore} from './terrain';
+import {channelAt} from './geography';
+import {buildDecor} from './decor';
 import {sub,type Vec3} from './math';
 export {ground} from './terrain';
 const placements=PLACEMENTS.map(p=>({...p,t:{x:p.x,y:p.altitude??Math.max(.14,ground(p.x,p.z)),z:p.z,yaw:p.yaw,scale:p.scale} satisfies Transform}));
@@ -9,7 +11,7 @@ export const WORLD_IDS=placements.flatMap(p=>p.model.nodes.map(n=>n.id));
 export const worldStops:Record<string,Vec3>=Object.fromEntries(placements.flatMap(p=>p.model.nodes.map(n=>[n.id,transform(n.at,p.t)])));
 export const worldLabels:Record<string,Vec3>=Object.fromEntries(placements.flatMap(p=>p.model.nodes.map(n=>[n.id,transform([n.at[0],n.at[1]+n.labelHeight,n.at[2]],p.t)])));
 export function heightAt(x:number,z:number){
- let y=Math.max(0,ground(x,z));
+ const ch=channelAt(x,z);let y=Math.max(0,ground(x,z),ch&&ch.distance<ch.width+.1?ch.level+.19:0);
  for(const p of placements){if(!p.model.relief)continue;const [lx,lz]=inverseXZ(x,z,p.t);if(Math.abs(lx)>13||Math.abs(lz)>15)continue;const h=p.model.relief(lx,lz);if(h>.03)y=Math.max(y,p.t.y+h*p.scale)}
  return y;
 }
@@ -45,9 +47,17 @@ export type MeshStat={id:string;triangles:number};
 export function assembleWorld(){
  const mesh=makeTerrain(),groups:MeshStat[]=[{id:'base-terrain',triangles:mesh.triangles}];
  // Only land portions receive permanent painted roads; sea crossing appears on selection.
- const before=mesh.triangles;
- for(const edge of EDGES){if(edge[2]==='sea')continue;const points=edgePoints(edge);for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(shore((a[0]+b[0])/2,(a[2]+b[2])/2)<-.5)line(mesh,a,b,.25,rgb(0xb8ad7d),1)}}
+ const before=mesh.triangles,roadPoints:Vec3[]=[];
+ for(const edge of EDGES){if(edge[2]==='sea')continue;const points=edgePoints(edge);roadPoints.push(...points);for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i],x=(a[0]+b[0])/2,z=(a[2]+b[2])/2,ch=channelAt(x,z);
+  if(ch&&ch.distance<ch.width+.12&&shore(x,z)<1.5){
+   const deck=(p:Vec3):Vec3=>[p[0],p[1]+.04,p[2]];line(mesh,deck(a),deck(b),.62,rgb(0xa98556),2);
+   const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1;
+   for(const side of [-1,1]){const q=(p:Vec3):Vec3=>[p[0]-dz/l*.31*side,p[1]+.16,p[2]+dx/l*.31*side];line(mesh,q(a),q(b),.06,rgb(0x725438),2)}
+  }else if(shore(x,z)<-.5)line(mesh,a,b,.25,rgb(0xb8ad7d),1)
+ }}
  groups.push({id:'roads',triangles:mesh.triangles-before});
  for(const p of placements){const local=p.model.build();mesh.append(local,p.t);groups.push({id:p.model.id,triangles:local.triangles})}
+ const scenery=buildDecor(Object.values(worldStops),roadPoints);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
  const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3)};
 }

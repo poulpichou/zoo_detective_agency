@@ -7,7 +7,7 @@ import {warmScene} from '../sceneTransition';
 import {useMapTilt} from '../useMapTilt';
 import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D,type Camera3D,type Viewport} from './math';
 import {WORLD_IDS,worldLabels,worldRoute,pointOnRoute} from './model';
-import {createAtlasRenderer} from './renderer';
+import {createAtlasRenderer,type TextureState} from './renderer';
 type Props={city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onHQ:()=>void;onFailure:()=>void};
 type Pointer={x:number;y:number};
 const towns=atlasCities.map(c=>({...c,city:world.cities.find(t=>t.id===c.id)}));
@@ -16,6 +16,7 @@ const distance=(a:Pointer,b:Pointer)=>Math.hypot(a.x-b.x,a.y-b.y);
 export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onFailure}:Props){
  const [camera,setCamera]=useState<Camera3D>(DEFAULT_CAMERA),[size,setSize]=useState<Viewport>({width:0,height:0});
  const [selected,setSelected]=useState<string|null>(null),[travel,setTravel]=useState<string|null>(null),[progress,setProgress]=useState(0);
+ const [textures,setTextures]=useState<TextureState>('loading'),[textureDetail,setTextureDetail]=useState('');
  const [orbit,setOrbit]=useState(false),[eco,setEco]=useState(false),[triangles,setTriangles]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createAtlasRenderer>|null>(null);
  const pointers=useRef(new Map<number,Pointer>()),travelLock=useRef(false),arrival=useRef(onCity);arrival.current=onCity;
@@ -27,7 +28,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
  const cost=current?.city?previewCost(city,current.city.id,current.city.travelCost,exploring):0;
  useLayoutEffect(()=>{
   const el=canvas.current!;const lost=(e:Event)=>{e.preventDefault();onFailure()};el.addEventListener('webglcontextlost',lost);
-  try{renderer.current=createAtlasRenderer(el);setTriangles(renderer.current.triangles)}catch{onFailure();return ()=>el.removeEventListener('webglcontextlost',lost)}
+  try{renderer.current=createAtlasRenderer(el,(status,detail)=>{setTextures(status);setTextureDetail(detail??"")});setTriangles(renderer.current.triangles)}catch{onFailure();return ()=>el.removeEventListener('webglcontextlost',lost)}
   const resize=()=>{const width=el.clientWidth,height=el.clientHeight;if(width&&height)setSize({width,height})};
   resize();const observer=new ResizeObserver(resize);observer.observe(el);
   return ()=>{observer.disconnect();el.removeEventListener('webglcontextlost',lost);renderer.current?.dispose();renderer.current=null};
@@ -86,7 +87,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
  const labels=layoutAtlasLabels(anchors,size.width,size.height);
  return <div className="atlas3d" aria-label={t('Carte 3D expérimentale','Experimental 3D map')}>
   <canvas ref={canvas} aria-label={t('Carte 3D du monde','3D world map')} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}/>
-  <div className="atlas3d-heading"><strong>{t('Monde 3D','3D world')}</strong><small>{WORLD_IDS.length} {t('villes','towns')} · {(triangles/1000).toFixed(1)}k △</small></div>
+  <div className="atlas3d-heading"><strong>{t('Monde 3D','3D world')}</strong><small>{WORLD_IDS.length} {t('villes','towns')} · {(triangles/1000).toFixed(1)}k △</small><small title={textureDetail}>{textures==='ready'?t('Textures OK','Textures OK'):textures==='loading'?t('Textures…','Textures…'):textures==='simplified'?t('Textures simplifiées','Simplified textures'):t('Textures indisponibles','Textures unavailable')} {textureDetail&&'· '+textureDetail.slice(0,48)}</small></div>
   {!!route.length&&<svg className="atlas3d-route" width={size.width} height={size.height} aria-hidden="true"><path d={line} className="shadow"/><path d={line}/>{m?.visible&&<g transform={'translate('+m.x+' '+m.y+')'}><circle r="10" fill="#203b37" stroke="#ffe3a0" strokeWidth="2"/><circle r="3.5" fill="#fff5cf"/></g>}</svg>}
   {anchors.filter(p=>p.visible&&p.y>40&&p.y<size.height-20&&p.x>12&&p.x<size.width-12).map(p=><button key={p.id} className={'atlas3d-pin'+(city===p.id?' here':'')+(selected===p.id?' chosen':'')+(playable(p)?' live':'')} style={{left:p.x,top:p.y,zIndex:3+p.priority}} aria-label={p.name} aria-pressed={selected===p.id} disabled={!active} onClick={()=>setSelected(p.id)}><span className="atlas3d-dot"/>{labels[p.id]&&selected!==p.id&&<span className="atlas3d-label" style={{left:labels[p.id].x-p.x+13,top:labels[p.id].y-p.y+13,width:labels[p.id].w}}>{p.name}</span>}</button>)}
   <div className="atlas3d-controls" aria-label={t('Contrôles 3D','3D controls')}>

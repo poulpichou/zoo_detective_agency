@@ -1,6 +1,6 @@
 import {cross,dot,sub,unit,type Vec3} from './math';
 export type Tint=Vec3;
-export type Material=0|1|2|3|4|5; // grass, masonry, wood, water, painted base terrain, painted foothills
+export type Material=0|1|2|3|4|5|6|7; // grass, masonry, wood, water, painted terrain, foothills, sea, rivers
 export const STRIDE=9;
 export const rgb=(hex:number):Tint=>[(hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255];
 export const mix=(a:Vec3,b:Vec3,t:number):Vec3=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];

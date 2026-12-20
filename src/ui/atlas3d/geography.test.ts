@@ -1,0 +1,34 @@
+import {expect,test} from 'vitest';
+import {channelAt,ground,rawGround,shore,RIVERS,riverSamples} from './geography';
+import {worldStops} from './model';
+import {bakeSurface,SURFACE_BOUNDS} from './terrainSurface';
+test('shared northern highlands, raised Bearstone and coastal underwater anchors',()=>{
+ expect(rawGround(-18,-19)).toBeGreaterThan(2.5);
+ expect(rawGround(-34,-16)).toBeGreaterThan(2.5);
+ expect(rawGround(-5,-17)).toBeGreaterThan(2.5);
+ expect(rawGround(34,17)).toBeGreaterThan(2.5);
+ expect(rawGround(18,17)).toBeLessThan(1);
+ for(const id of ['secret-dock','spy-turtle-lab']){const [x,,z]=worldStops[id];expect(shore(x,z)).toBeGreaterThan(0)}
+ expect(worldStops['spy-turtle-lab'][1]).toBeLessThan(0);
+ const [x,,z]=worldStops['penguin-port'];expect(Math.abs(shore(x,z))).toBeLessThan(2);
+ expect(worldStops['lions-rock'][1]).toBeGreaterThan(1);
+});
+test('rivers carve channels and descend continuously along their paths',()=>{
+ for(const r of RIVERS){const samples=riverSamples(r);expect(samples.length).toBeGreaterThan(20);
+  const [x,y,z]=samples[8].p;expect(channelAt(x,z)).not.toBeNull();expect(ground(x,z)).toBeLessThan(y);
+  expect(samples.every(s=>s.p.every(Number.isFinite))).toBe(true);
+ }
+ expect(riverSamples(RIVERS[2])[0].p[1]).toBeGreaterThan(1.5);
+ expect(riverSamples(RIVERS[2]).at(-1)!.p[1]).toBeLessThan(.2);
+});
+test('baked atlas preserves contrasting biome swatches and sea distance',()=>{
+ const n=32,source=new Uint8Array(n*n*4),size=128;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=(x>=n/2?1:0)+(y>=n/2?2:0),k=(y*n+x)*4;source.set([[40,200,40,255],[240,240,250,255],[240,170,30,255],[20,100,20,255]][c],k)}
+ const pixels=bakeSurface(source,n,size),b=SURFACE_BOUNDS;
+ const at=(x:number,z:number)=>{const i=(Math.floor((z-b.top)/b.depth*size)*size+Math.floor((x-b.left)/b.width*size))*4;return pixels.slice(i,i+4)};
+ expect(pixels.length).toBe(size*size*4);
+ expect(at(-34,-16)[2]).toBeGreaterThan(200);
+ expect(at(34,-9)[0]).toBeGreaterThan(200);
+ expect(at(-5,17)[1]).toBeGreaterThan(at(-5,17)[0]);
+ expect(at(64,42)[3]).toBe(255);expect(at(-34,-16)[3]).toBe(0);
+});

@@ -1,33 +1,48 @@
-import {assembleWorld} from './model';
+import {assembleWorld,worldStops} from './model';
 import {assetUrl} from '../assetUrl';
 import {STRIDE} from './mesh';
-import {makeSurfaceMask,SURFACE_MASK_SIZE,SURFACE_BOUNDS} from './terrainSurface';
+import {bakeSurface,BAKED_SIZE,SURFACE_BOUNDS} from './terrainSurface';
 export const VERTEX_SHADER=`attribute vec3 aPosition;attribute vec3 aColor;attribute vec2 aUV;attribute float aMaterial;
 uniform mat4 uViewProjection;varying mediump vec3 vColor;varying mediump vec2 vUV;varying mediump float vMaterial;varying mediump vec2 vWorld;
 void main(){vColor=aColor;vUV=aUV;vMaterial=aMaterial;vWorld=aPosition.xz;gl_Position=uViewProjection*vec4(aPosition,1.0);}`;
-const b=SURFACE_BOUNDS;
+const b=SURFACE_BOUNDS,lab=worldStops['spy-turtle-lab'];
 export const FRAGMENT_SHADER=`precision mediump float;
 varying mediump vec3 vColor;varying mediump vec2 vUV;varying mediump float vMaterial;varying mediump vec2 vWorld;
-uniform sampler2D uTexture;uniform sampler2D uTerrain;uniform sampler2D uSurfaceMask;uniform float uTerrainReady;
+uniform sampler2D uTexture;uniform sampler2D uTerrain;uniform float uTerrainReady;
 vec2 mirror(vec2 uv){return 1.0-abs(fract(uv*.5)*2.0-1.0);}
 vec2 swatch(vec2 uv,vec2 quadrant){return mirror(uv)*.47+quadrant*.5+.015;}
 void main(){
- float m=floor(vMaterial+.5),detail=m>3.5?0.0:m;
+ float m=floor(vMaterial+.5),detail=m>5.5?3.0:m>3.5?0.0:m;
  float grain=texture2D(uTexture,swatch(vUV,vec2(mod(detail,2.0),floor(detail/2.0)))).r;
  vec3 color=vColor*(.64+.72*grain);
- if(m>3.5&&uTerrainReady>.5){
-  vec2 q=(vWorld-vec2(${b.left.toFixed(1)},${b.top.toFixed(1)}))/vec2(${b.width.toFixed(1)},${b.depth.toFixed(1)});
-  vec4 w=texture2D(uSurfaceMask,q);w/=max(dot(w,vec4(1.0)),.001);
-  // Broad, distinct swatches use different orientations and world scales; micro-grain remains separate.
-  vec2 warped=vWorld+2.1*vec2(sin(vWorld.y*.21+vWorld.x*.05),cos(vWorld.x*.18-vWorld.y*.07));
-  vec3 meadow=texture2D(uTerrain,swatch(warped/20.0+vec2(.17,.43),vec2(0.,0.))).rgb;
-  vec3 snow=texture2D(uTerrain,swatch(vec2(-warped.y,warped.x)/28.0+vec2(.31,.16),vec2(1.,0.))).rgb;
-  vec3 sand=texture2D(uTerrain,swatch(warped/28.0+vec2(.23,.57),vec2(0.,1.))).rgb;
-  vec3 tropic=texture2D(uTerrain,swatch(vec2(warped.y,-warped.x)/15.0+vec2(.41,.22),vec2(1.,1.))).rgb;
-  vec3 paint=meadow*w.r+snow*w.g+sand*w.b+tropic*w.a;
-  color=mix(vColor,paint,.86)*(.84+.32*grain);
+ vec2 q=(vWorld-vec2(${b.left.toFixed(1)},${b.top.toFixed(1)}))/vec2(${b.width.toFixed(1)},${b.depth.toFixed(1)});
+ if(m>3.5&&m<5.5&&uTerrainReady>.5){
+  vec3 paint=texture2D(uTerrain,q).rgb;color=mix(vColor,paint,.86)*(.84+.32*grain);
   if(m>4.5)color*=clamp(vColor.r/.47,.70,1.08);
  }
+ if(m>5.5&&m<6.5){
+  // The submerged lab is exposed via a small schematic cutaway, not a floating building.
+  float hole=length(vWorld-vec2(${lab[0].toFixed(3)},${lab[2].toFixed(3)}));
+  if(hole<1.45)discard;
+  float a=sin(vWorld.x*.57+sin(vWorld.y*.21)*2.1),c=sin(vWorld.y*.86+vWorld.x*.41+sin(vWorld.x*.18)*1.8);
+  float ripple=smoothstep(.73,.98,a*.56+c*.44);
+  color=vColor*(.96+.045*a+.028*c)+vec3(.025,.042,.050)*ripple;
+  if(uTerrainReady>.5&&q.x>0.0&&q.x<1.0&&q.y>0.0&&q.y<1.0){
+   float d=texture2D(uTerrain,q).a,near=1.0-smoothstep(.05,.85,d);
+   color=mix(color,vec3(.28,.69,.70),near*.65);
+   float foam=(1.0-smoothstep(.025,.072,abs(d-.15-.023*a)))+.42*(1.0-smoothstep(.013,.04,abs(d-.35-.035*c)));
+   color=mix(color,vec3(.87,.95,.89),min(.63,foam)*near);
+  }
+  if(hole<1.72)color=mix(color,vec3(.51,.84,.85),.6*(1.72-hole)/.27);
+ }
+ if(m>6.5){
+  if(uTerrainReady>.5){
+   float d=texture2D(uTerrain,q).a;
+   if(d>.23)discard;
+   color=mix(color,vec3(.28,.69,.70),smoothstep(.035,.23,d));
+  }
+ }
+ if((m>2.5&&m<3.5)||m>6.5)color*=.94+.07*sin(vWorld.x*2.2+vWorld.y*.74);
  gl_FragColor=vec4(color,1.0);
 }`;
 function shader(gl:WebGLRenderingContext,type:number,source:string){
@@ -35,10 +50,24 @@ function shader(gl:WebGLRenderingContext,type:number,source:string){
  gl.shaderSource(result,source);gl.compileShader(result);
  if(!gl.getShaderParameter(result,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(result);gl.deleteShader(result);throw new Error(message||'Shader compilation failed')}return result;
 }
-export function createAtlasRenderer(canvas:HTMLCanvasElement){
+function readImage(path:string):Promise<{data:Uint8ClampedArray;size:number}>{
+ return new Promise((resolve,reject)=>{
+  const image=new Image();
+  image.onerror=()=>reject(new Error('image unavailable'));
+  image.onload=()=>{try{const canvas=document.createElement('canvas'),size=Math.min(1024,image.naturalWidth,image.naturalHeight);canvas.width=canvas.height=size;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx||!size)throw new Error('image decode');ctx.drawImage(image,0,0,size,size);resolve({data:ctx.getImageData(0,0,size,size).data,size})}catch(e){reject(e)}};
+  image.src=assetUrl(path);
+ });
+}
+export type TextureState='loading'|'ready'|'simplified'|'error';
+let bakedCache:Promise<Uint8Array>|undefined;
+function terrainPixels(){
+ if(!bakedCache)bakedCache=readImage('/assets/maps/3d-terrain-biomes-v2.png').catch(()=>readImage('/assets/maps/3d-terrain-biomes.webp')).then(({data,size})=>bakeSurface(data,size)).catch(e=>{bakedCache=undefined;throw e});
+ return bakedCache;
+}
+export function createAtlasRenderer(canvas:HTMLCanvasElement,onTextures:(status:TextureState,detail?:string)=>void=()=>{}){
  const gl=canvas.getContext('webgl',{alpha:false,antialias:true,depth:true,powerPreference:'low-power'});
  if(!gl)throw new Error('WebGL unavailable');
- const program=gl.createProgram(),buffer=gl.createBuffer(),textures=[gl.createTexture(),gl.createTexture(),gl.createTexture()];let vs:WebGLShader|undefined,fs:WebGLShader|undefined,disposed=false;
+ const program=gl.createProgram(),buffer=gl.createBuffer(),textures=[gl.createTexture(),gl.createTexture()];let vs:WebGLShader|undefined,fs:WebGLShader|undefined,disposed=false;
  const dispose=()=>{disposed=true;if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program);for(const t of textures)if(t)gl.deleteTexture(t)};
  try{
   if(!program||!buffer||textures.some(t=>!t))throw new Error('WebGL allocation failed');
@@ -46,26 +75,46 @@ export function createAtlasRenderer(canvas:HTMLCanvasElement){
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'WebGL link failed');
   const matrix=gl.getUniformLocation(program,'uViewProjection'),ready=gl.getUniformLocation(program,'uTerrainReady');
   if(!matrix||!ready)throw new Error('WebGL uniforms unavailable');
-  const {vertices,triangles,groups}=assembleWorld();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);gl.useProgram(program);
-  for(const [name,count,offset] of [['aPosition',3,0],['aColor',3,12],['aUV',2,24],['aMaterial',1,32]] as const){const location=gl.getAttribLocation(program,name);if(location<0)throw new Error('WebGL attributes unavailable');gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,count,gl.FLOAT,false,STRIDE*4,offset)}
-  for(const [i,name] of ['uTexture','uTerrain','uSurfaceMask'].entries()){
-   const sampler=gl.getUniformLocation(program,name);if(!sampler)throw new Error('WebGL texture uniform unavailable');
-   gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);gl.uniform1i(sampler,i);
-   const mask=i===2,n=mask?SURFACE_MASK_SIZE:1;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,mask?makeSurfaceMask():new Uint8Array([128,128,128,255]));
+  const {vertices,triangles,groups}=assembleWorld();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+  const attrs=[['aPosition',3,0],['aColor',3,12],['aUV',2,24],['aMaterial',1,32]].map(([name,count,offset])=>({location:gl.getAttribLocation(program,String(name)),count:Number(count),offset:Number(offset)}));
+  if(attrs.some(a=>a.location<0))throw new Error('WebGL attributes unavailable');
+  const samplers=['uTexture','uTerrain'].map(name=>gl.getUniformLocation(program,name));if(samplers.some(s=>!s))throw new Error('WebGL texture uniform unavailable');
+  const bind=(i:number)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i])};
+  const drain=()=>{for(let i=0;i<8&&gl.getError()!==gl.NO_ERROR;i++){}};
+  const upload=(i:number,size:number,data:Uint8Array|Uint8ClampedArray)=>{
+   drain();bind(i);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,size,size,0,gl.RGBA,gl.UNSIGNED_BYTE,data);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   const err=gl.getError();if(err!==gl.NO_ERROR)throw new Error('GPU '+err);
+   // Mipmapping is optional: if unsupported, linear filtering remains complete.
+   if(size>1&&(size&(size-1))===0){gl.generateMipmap(gl.TEXTURE_2D);if(gl.getError()===gl.NO_ERROR)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+  };
+  for(let i=0;i<2;i++)upload(i,1,new Uint8Array([128,128,128,255]));
+  let latest:Float32Array|undefined,terrainReady=false;
+  function draw(viewProjection:Float32Array){
+   latest=viewProjection;gl!.useProgram(program);gl!.bindBuffer(gl!.ARRAY_BUFFER,buffer);
+   for(const a of attrs){gl!.enableVertexAttribArray(a.location);gl!.vertexAttribPointer(a.location,a.count,gl!.FLOAT,false,STRIDE*4,a.offset)}
+   for(let i=0;i<2;i++){bind(i);gl!.uniform1i(samplers[i],i)}
+   gl!.uniform1f(ready,terrainReady?1:0);gl!.enable(gl!.DEPTH_TEST);gl!.clearColor(.22,.49,.60,1);gl!.viewport(0,0,canvas.width,canvas.height);gl!.clear(gl!.COLOR_BUFFER_BIT|gl!.DEPTH_BUFFER_BIT);gl!.uniformMatrix4fv(matrix,false,viewProjection);gl!.drawArrays(gl!.TRIANGLES,0,triangles*3);
   }
-  gl.uniform1f(ready,0);gl.enable(gl.DEPTH_TEST);gl.clearColor(.22,.49,.60,1);
-  let latest:Float32Array|undefined;
-  function draw(viewProjection:Float32Array){latest=viewProjection;gl!.viewport(0,0,canvas.width,canvas.height);gl!.clear(gl!.COLOR_BUFFER_BIT|gl!.DEPTH_BUFFER_BIT);gl!.uniformMatrix4fv(matrix,false,viewProjection);gl!.drawArrays(gl!.TRIANGLES,0,triangles*3)}
-  for(const [i,path] of ['/assets/maps/3d-materials.webp','/assets/maps/3d-terrain-biomes.webp'].entries()){
-   const image=new Image();image.onload=()=>{if(disposed)return;try{
-    gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-    if((image.width&(image.width-1))===0&&(image.height&(image.height-1))===0){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
-    if(i===1&&gl.getError()===gl.NO_ERROR)gl.uniform1f(ready,1);if(latest)draw(latest);
-   }catch{/* Old colored terrain remains usable if the new image cannot upload. */}};
-   image.src=assetUrl(path);
-  }
+  onTextures('loading');
+  void readImage('/assets/maps/3d-materials.webp').then(({data,size})=>{if(disposed)return;try{upload(0,size,data);if(latest)draw(latest)}catch{/* optional micro-grain */}}).catch(()=>{});
+  void terrainPixels().then(data=>{
+   if(disposed)return;
+   try{upload(1,BAKED_SIZE,data);terrainReady=true;onTextures('ready')}
+   catch(error){
+    try{
+     const size=BAKED_SIZE/2,small=new Uint8Array(size*size*4);
+     for(let z=0;z<size;z++)for(let x=0;x<size;x++){const i=(z*2*BAKED_SIZE+x*2)*4;small.set(data.subarray(i,i+4),(z*size+x)*4)}
+     upload(1,size,small);terrainReady=true;onTextures('ready','512px');
+    }catch{
+    // If the phone cannot upload the texture, use its RGB colors at mesh vertices as a visible, less detailed fallback.
+    for(let i=0;i<vertices.length;i+=STRIDE){const material=vertices[i+8];if(material!==4&&material!==5)continue;const x=Math.max(0,Math.min(BAKED_SIZE-1,Math.floor((vertices[i]-b.left)/b.width*BAKED_SIZE))),z=Math.max(0,Math.min(BAKED_SIZE-1,Math.floor((vertices[i+2]-b.top)/b.depth*BAKED_SIZE))),k=(z*BAKED_SIZE+x)*4;for(let c=0;c<3;c++)vertices[i+3+c]=data[k+c]/255*.86+vertices[i+3+c]*.14}
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);onTextures('simplified',String(error));
+    }
+   }
+   if(latest)draw(latest);
+  }).catch(error=>{if(!disposed)onTextures('error',String(error))});
   return {triangles,groups,vertexBytes:vertices.byteLength,draw,dispose};
  }catch(error){dispose();throw error}
 }
