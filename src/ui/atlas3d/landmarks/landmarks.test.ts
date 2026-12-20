@@ -5,10 +5,10 @@ import {assembleLandmark,part,type Landmark} from './types';
 import {Mesh,STRIDE,transform} from '../mesh';
 test('city landmarks have separate components and bounded geometry',()=>{
  const landmarks=PLACEMENTS.flatMap(p=>(p.model.landmarks??[]).map(l=>({p,l})));
- expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','bearstone-gate','dino-valley','iceberg-bay','iron-gate','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pine-valley','pirate-ship','pirate-village','secret-dock','snowflake','snowpeak','spy-turtle-lab','squirrel-park','turtle-bay','zootown']);
+ expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','banana-falls','bearstone-gate','canopy-city','dino-valley','iceberg-bay','iron-gate','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pilgrim-village','pine-valley','pirate-ship','pirate-village','secret-dock','snowflake','snowpeak','spy-turtle-lab','squirrel-park','stoneworks','tropico','turtle-bay','zootown']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
-  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':['iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':['acropolis','dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
+  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='banana-falls'?'doc/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
   expect(new Set(l.parts.map(q=>q.id)).size).toBe(l.parts.length);
   const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale},a=assembleLandmark(l,t,anchor.at,heightAt);
   expect(a.mesh.triangles).toBeLessThan(4500);expect(a.mesh.data.every(Number.isFinite)).toBe(true);
@@ -71,4 +71,14 @@ test('pirate/turtle landmarks keep the secret rooms beneath water and the ship a
   expect(Math.max(...local.data.filter((_,i)=>i%STRIDE===1))*placement.scale+p.fixedFloor!).toBeLessThan(0);
  }
  expect(all.find(l=>l.id==='pirate-ship')?.parts[0].fixedFloor).toBe(.015);
+});
+test('tropical and Bearstone settlements retain independent approved-reference components',()=>{
+ const all=PLACEMENTS.flatMap(p=>p.model.landmarks??[]),ids=(id:string)=>all.find(l=>l.id===id)!.parts.map(p=>p.id);
+ expect(ids('tropico')).toEqual(['fruit-market','mango-juice-factory','canopy-treehouses','monkey-inventors-workshop','banana-warehouse']);
+ expect(ids('stoneworks')).toEqual(['unfinished-guardian','great-crane','sculptors-workshop','architects-pavilion']);
+ expect(ids('pilgrim-village')).toEqual(['hall-of-five-teachings','sacred-kitchen','terraced-dwellings','circle-of-five','amulet-stall']);
+ const canopy=all.find(l=>l.id==='canopy-city')!,floating=new Mesh();
+ canopy.parts.find(p=>p.id==='floating-market-and-library')!.draw(floating);
+ expect(Math.min(...floating.data.filter((_,i)=>i%STRIDE===1))).toBeGreaterThan(0.9);
+ expect(all.find(l=>l.id==='banana-falls')?.reference).toBe('doc/world-map.md');
 });

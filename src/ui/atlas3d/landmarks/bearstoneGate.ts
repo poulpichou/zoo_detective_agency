@@ -59,15 +59,45 @@ export const bearstoneGate:Landmark={id:'bearstone-gate',reference:'assets/citie
  },[1.10,.9],0xa89d83)
 ]};
 
-// Five temples on the same continuous terrain as Bearstone Gate, individually movable.
-export const acropolis:Landmark={id:'acropolis',reference:'doc/world-consolidation.md',parts:[
- ...([[0,-.62,1.15],[-1.36,-.54,.84],[1.36,-.54,.84],[-.84,.70,.76],[.84,.70,.76]] as const).map(([x,z,s],i)=>part('temple-'+(i+1),x,z,m=>{
-  m.box(0,0,0,1.08*s,.14*s,.91*s,0xb5ad91,MAT.paving);
-  m.box(0,.15*s,-.03*s,.74*s,.79*s,.63*s,0xc6bda2,MAT.stone);
-  for(const d of [-1,1])pillar(m,d*.39*s,.13*s,.38*s,.11*s,.84*s,0xd1c8ae);
-  archPanel(m,0,.19*s,.31*s,.28*s,.54*s,0x615e51,0xc4b89b,MAT.carvedStone,.06*s);
-  m.box(0,.95*s,0,1.05*s,.13*s,.85*s,0xc0b69a,MAT.stone);
-  m.cone(0,1.08*s,0,.64*s,.43*s,0xbaad8e,4,.12*s,MAT.carvedStone);
-  stairs(m,0,.52*s,.49*s,.30*s,.14*s,3);
- },[1.15*s,1.25*s],0xb8ac90,i%2?7:-7))
+// Reference-based five-part Acropolis: central stepped Sun temple, Wise/Protector,
+// ancient library and solar observatory. All share the existing raised natural plateau.
+export const acropolis:Landmark={id:'acropolis',reference:'assets/cities/acropolis.webp',parts:[
+ part('temple-1',0,-.72,m=>{
+  for(let i=0;i<4;i++)m.box(0,i*.24,-i*.075,1.51-i*.26,.25,1.14-i*.12,0xc8b89a,i%2?MAT.carvedStone:MAT.stone);
+  m.box(0,.96,-.21,.72,.45,.63,0xd0bfa0,MAT.stone);
+  m.box(0,1.41,-.21,.82,.10,.71,0xbbae8c,MAT.carvedStone);
+  archPanel(m,0,.33,.58,.47,.59,0x745e3d,0xdacaac,MAT.carvedStone,.07);
+  disk(m,0,1.04,.27,.22,0xd9ae53,MAT.brass,12);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,r=.245;const x=r*Math.cos(a),y=1.04+r*Math.sin(a);disk(m,x,y,.278,.035,0xe2b95a,MAT.brass,5)}
+  stairs(m,0,.62,.70,.69,.34,5);
+  for(const d of [-1,1])banner(m,d*.51,.43,.50,.17,.40,0x54844c);
+ },[1.56,1.82],0xb8ac90),
+ ...([-1,1] as const).map((side,i)=>part('temple-'+(i+2),side*1.40,-.55,m=>{
+  m.box(0,0,0,.91,.14,.87,0xb4a98e,MAT.paving);
+  m.box(0,.14,-.10,.73,.73,.65,0xc2b496,MAT.stone);
+  for(let j=0;j<3;j++)m.box(0,.87+j*.12,-.10,.85-j*.18,.12,.74-j*.15,0xc4b797,MAT.carvedStone);
+  archPanel(m,0,.18,.25,.30,.55,0x665c47,0xcac0a4,MAT.carvedStone,.055);
+  // Small carved guardian on a raised plinth in front of the side sanctuary.
+  m.box(side*.25,.05,.40,.48,.21,.49,0xb6ab90,MAT.carvedStone);
+  m.ellipsoid(side*.25,.53,.41,.24,.29,.15,0xc1b79c,7,3,undefined,MAT.carvedStone);
+  m.ellipsoid(side*.25,.87,.42,.23,.20,.16,0xc8bfa3,7,3,undefined,MAT.carvedStone);
+  for(const d of [-1,1])m.ellipsoid(side*.25+d*.17,.99,.42,.067,.08,.06,0xc8bfa3,5,3,undefined,MAT.carvedStone);
+  m.ellipsoid(side*.25,.82,.55,.13,.08,.055,0xd0c7aa,6,3,undefined,MAT.carvedStone);
+  disk(m,side*.25,.52,.58,.17,0xac9e80,MAT.carvedStone,9);banner(m,-side*.29,.42,.28,.14,.30,0x54844c);
+ },[1.12,1.25],0xb8ac90,side*6)),
+ part('temple-4',-.91,.94,m=>{
+  // Ancient Library is the rounded, vaulted foreground portal.
+  m.cone(0,0,0,.52,.60,0xbfb297,12,.52,MAT.stone);
+  m.cone(0,.60,0,.59,.12,0xcac0a3,12,.53,MAT.carvedStone);
+  archPanel(m,0,.05,.49,.46,.53,0x69533d,0xd1c5a7,MAT.carvedStone,.08);
+  stairs(m,0,.52,.53,.31,.11,3);
+ },[1.18,1.15],0xb8ac90,-4),
+ part('temple-5',.91,.94,m=>{
+  // Round solar observatory with a brass sundial and a green standard.
+  m.cone(0,0,0,.53,.53,0xbeb294,12,.53,MAT.stone);
+  m.cone(0,.53,0,.58,.12,0xcfc4a6,12,.55,MAT.carvedStone);
+  m.tri([-.15,.66,-.10],[.18,.66,.11],[.18,1.09,.11],rgb(0xc4a14c),MAT.brass,true);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;const x=.39*Math.cos(a),z=.39*Math.sin(a);m.box(x,.65,z,.055,.025,.055,0xb5934d,MAT.brass)}
+  archPanel(m,0,.02,.51,.25,.39,0x6a604a,0xcfc4a6,MAT.carvedStone,.04);banner(m,.32,.21,.46,.17,.29,0x54844c);
+ },[1.15,1.13],0xb8ac90,5)
 ]};
