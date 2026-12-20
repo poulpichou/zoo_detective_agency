@@ -29,3 +29,12 @@ test('speech preference is enabled by default and persisted independently of cas
  const store=new Map<string,string>(),storage={getItem:(k:string)=>store.get(k)||null,setItem:(k:string,v:string)=>{store.set(k,v)}};
  expect(readSpeechEnabled(storage)).toBe(true);writeSpeechEnabled(storage,false);expect(readSpeechEnabled(storage)).toBe(false);writeSpeechEnabled(storage,true);expect(readSpeechEnabled(storage)).toBe(true);
 });
+test('even one installed voice has a faster detective and varied resident pitches and tempos',()=>{
+ const one=[voice('Local','fr-FR')],detective=voiceProfile(one,'detective','fr')!;
+ const residents=['morris','timus','pip','chief-baxter','rocky','dr-rosie','woody'].map(id=>voiceProfile(one,id,'fr')!);
+ expect(detective.rate).toBeGreaterThan(1);
+ expect(residents.every(p=>p.rate>=1&&p.voice===one[0])).toBe(true);
+ expect(new Set(residents.map(p=>p.pitch)).size).toBeGreaterThanOrEqual(4);
+ expect(new Set(residents.map(p=>p.rate)).size).toBeGreaterThanOrEqual(3);
+ expect(Math.max(...residents.map(p=>p.pitch))-Math.min(...residents.map(p=>p.pitch))).toBeGreaterThan(0.4);
+});

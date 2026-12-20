@@ -14,14 +14,19 @@ export function localVoices(voices:readonly SpeechSynthesisVoice[],language:Lang
 export function voiceProfile(voices:readonly SpeechSynthesisVoice[],speakerId:string,language:Language){
  const pool=localVoices(voices,language),n=hash(speakerId);
  if(!pool.length)return null;
- return {voice:pool[n%pool.length],pitch:speakerId==='detective'?1:0.84+((n>>>5)%7)*0.06,rate:speakerId==='detective'?0.94:0.88+((n>>>12)%5)*0.035};
+ // Keep the detective steady; use different local voices and stronger but intelligible profiles for residents.
+ const detectiveVoice=pool.find(v=>v.default)||pool[0];
+ if(speakerId==='detective')return {voice:detectiveVoice,pitch:1.04,rate:1.12};
+ const pitches=[0.70,0.80,0.90,1.15,1.28,1.42,1.55],rates=[1.02,1.08,1.14,1.20,1.26];
+ return {voice:pool[(n>>>8)%pool.length],pitch:pitches[(n>>>5)%pitches.length],rate:rates[(n>>>16)%rates.length]};
 }
 type SpeechPort=Pick<SpeechSynthesis,'getVoices'|'speak'|'cancel'|'addEventListener'|'removeEventListener'>;
 export class DeviceSpeech implements SpeechOutput{
  private pending=new Set<()=>void>();
  constructor(private readonly synth:SpeechPort|null,private readonly makeUtterance:((text:string)=>SpeechSynthesisUtterance)|null){}
  private voices(){try{return this.synth?.getVoices()||[]}catch{return []}}
- available(language:Language):boolean{return !!this.makeUtterance&&localVoices(this.voices(),language).length>0}
+ voiceCount(language:Language):number{return this.makeUtterance?localVoices(this.voices(),language).length:0}
+ available(language:Language):boolean{return this.voiceCount(language)>0}
  subscribe(callback:()=>void):()=>void{
   this.synth?.addEventListener('voiceschanged',callback);return ()=>this.synth?.removeEventListener('voiceschanged',callback);
  }
