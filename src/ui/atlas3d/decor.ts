@@ -39,11 +39,11 @@ export function overviewTree(m:Mesh,x:number,y:number,z:number,h:number,kind:Tre
 export function buildDecor(nodes:readonly Vec3[],roadPoints:readonly Vec3[]=[],protectedZones:readonly (readonly [Vec3,number])[]=[],overview?:Mesh){
  const m=new Mesh(),used:[number,number][]=[];
  const clear=(x:number,z:number)=>!wet(x,z)&&shore(x,z)<-.7&&!protectedZones.some(([n,r])=>Math.hypot(x-n[0],z-n[2])<r)&&!nodes.some(n=>Math.hypot(x-n[0],z-n[2])<1.7)&&!roadPoints.some(n=>Math.hypot(x-n[0],z-n[2])<.55);
- for(let g=0;g<GROVES.length;g++){const [cx,cz,r,count,kind]=GROVES[g];for(let i=0,placed=0;i<count*4&&placed<count;i++){
+ for(let g=0;g<GROVES.length;g++){const [cx,cz,r,baseCount,kind]=GROVES[g],count=Math.ceil(baseCount*1.22);for(let i=0,placed=0;i<count*5&&placed<count;i++){
   const seed=g*1000+i,a=rand(seed+11)*Math.PI*2,d=Math.sqrt(rand(seed+51))*r,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;
-  if(!clear(x,z)||used.some(([u,v])=>Math.hypot(x-u,z-v)<.60)||FIELDS.some(([u,v,w,d])=>Math.hypot(x-u,z-v)<Math.hypot(w,d)*.57))continue;
+  if(!clear(x,z)||used.some(([u,v])=>Math.hypot(x-u,z-v)<.85)||FIELDS.some(([u,v,w,d])=>Math.hypot(x-u,z-v)<Math.hypot(w,d)*.57))continue;
   const y=ground(x,z);if(Math.abs(ground(x+.3,z)-ground(x-.3,z))>.3||Math.abs(ground(x,z+.3)-ground(x,z-.3))>.3)continue;
-  const h=.65+rand(seed+79)*.65;tree(m,x,y,z,h,kind);if(overview)overviewTree(overview,x,y,z,h,kind);used.push([x,z]);placed++;
+  const h=(.65+rand(seed+79)*.65)*1.45;if(placed<baseCount)tree(m,x,y,z,h,kind);else overviewTree(m,x,y,z,h,kind);if(overview)overviewTree(overview,x,y,z,h,kind);used.push([x,z]);placed++;
  }}
  for(const [x,z,r,h] of MESAS)if(clear(x,z)&&nodes.every(n=>Math.hypot(x-n[0],z-n[2])>r+1)){mesa(m,x,z,r,h);if(overview)mesa(overview,x,z,r,h)}
  for(const [x,z,w,d,a] of FIELDS)if(clear(x,z)&&!channelAt(x,z)&&[[-1,-1],[1,-1],[1,1],[-1,1]].every(([u,v])=>!wet(x+u*w/2,z+v*d/2))){field(m,x,z,w,d,a);if(overview)field(overview,x,z,w,d,a)}

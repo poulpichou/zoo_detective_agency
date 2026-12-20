@@ -4,7 +4,7 @@ import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D} from '.
 import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt,smoothRoute,edgePoints} from './model';
 import {PLACEMENTS} from './layout';
 import {Mesh,STRIDE,transform,inverseXZ} from './mesh';
-import {layoutAtlasLabels} from './labelLayout';
+import {layoutAtlasLabels,stableAtlasLabels,labelDetail} from './labelLayout';
 import {createAtlasRenderer} from './renderer';
 test('every existing atlas destination has exactly one independently positioned model anchor',()=>{
  expect([...WORLD_IDS].sort()).toEqual(atlasCities.map(c=>c.id).sort());
@@ -63,4 +63,15 @@ test('road and direct travel share a curved path rather than a straight city cho
  const a=worldStops['snowflake'],b=worldStops['pine-valley'],points=edgePoints(['snowflake','pine-valley']);
  expect(points.some(p=>Math.abs((p[0]-a[0])*(b[2]-a[2])-(p[2]-a[2])*(b[0]-a[0]))>.1)).toBe(true);
  expect(worldRoute('snowflake','pine-valley')).toEqual(points);
+});
+test('ordinary labels wait for zoom, keep their side and require space before reappearing',()=>{
+ expect(labelDetail(1,false)).toBe(false);expect(labelDetail(1.28,false)).toBe(true);expect(labelDetail(1.25,true)).toBe(true);expect(labelDetail(1.11,true)).toBe(false);
+ const a={id:'a',name:'Pine Valley',x:200,y:150,priority:1,visible:true};
+ expect(stableAtlasLabels([a],640,360,{}, {},false).boxes.a).toBeUndefined();
+ const first=stableAtlasLabels([a],640,360);expect(first.boxes.a).toBeDefined();
+ const blocker={id:'b',name:'Snowflake',x:200,y:130,priority:0,visible:true};
+ const hidden=stableAtlasLabels([a,blocker],640,360,first.slots,first.boxes);
+ expect(hidden.boxes.a).toBeUndefined();expect(hidden.slots.a).toBe(first.slots.a);
+ const back=stableAtlasLabels([{...a,x:202}],640,360,hidden.slots,hidden.boxes);
+ expect(back.slots.a).toBe(first.slots.a);expect(back.boxes.a).toBeDefined();
 });

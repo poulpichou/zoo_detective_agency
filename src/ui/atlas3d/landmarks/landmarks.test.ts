@@ -82,3 +82,12 @@ test('tropical and Bearstone settlements retain independent approved-reference c
  expect(Math.min(...floating.data.filter((_,i)=>i%STRIDE===1))).toBeGreaterThan(0.9);
  expect(all.find(l=>l.id==='banana-falls')?.reference).toBe('doc/world-map.md');
 });
+
+test('Bearstone reliefs stay below the temple roofs and contain no separate gate structures',()=>{
+ const p=PLACEMENTS.find(q=>q.model.id==='bearstone')!,models=p.model.landmarks!,gate=models.find(l=>l.id==='bearstone-gate')!,temples=models.find(l=>l.id==='acropolis')!;
+ const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale};
+ const build=(l:Landmark)=>assembleLandmark(l,t,p.model.nodes.find(n=>n.id===l.id)!.at,heightAt);
+ expect(gate.parts.map(x=>x.id)).toEqual(['carved-cliff']);
+ const maxY=(l:Landmark)=>Math.max(...build(l).mesh.data.filter((_,i)=>i%STRIDE===1));
+ expect(maxY(gate)).toBeLessThan(maxY(temples));
+});

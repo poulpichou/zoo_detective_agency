@@ -1,7 +1,7 @@
 // The surface is independent of geometry: four painted biome swatches and a small generated blend map.
 // Moving a region in layout.ts also moves its corresponding biome center.
 import {PLACEMENTS} from './layout';
-import {shore,marsh} from './geography';
+import {shore,marsh,bearstoneTerrace} from './geography';
 export const SURFACE_BOUNDS={left:-66,top:-54,width:132,depth:98} as const;
 export const SURFACE_MASK_SIZE=256;
 export type BiomeWeights=readonly [number,number,number,number]; // meadow, snow, sand, tropical
@@ -57,7 +57,9 @@ export function bakeSurface(source:Uint8Array|Uint8ClampedArray,sourceSize:numbe
   for(let c=0;c<4;c++){const w=sample(mask,n,4,u,v,c);if(w<.2)continue;const [xx,yy]=coords[c],px=mirrored(xx)*.47+(c%2)*.5+.015,py=mirrored(yy)*.47+Math.floor(c/2)*.5+.015;
    r+=sample(source,sourceSize,4,px,py,0)*w;g+=sample(source,sourceSize,4,px,py,1)*w;bl+=sample(source,sourceSize,4,px,py,2)*w;total+=w
   }
-  const gloom=marsh(x,z)*.55;out[k]=r/Math.max(1,total)*(1-gloom);out[k+1]=g/Math.max(1,total)*(1-gloom*.73);out[k+2]=bl/Math.max(1,total)*(1-gloom*.55);out[k+3]=sample(coast,n,1,u,v,0);
+  const gloom=marsh(x,z)*.55,rock=bearstoneTerrace(x,z)*.84;
+  const grain=(r+g+bl)/Math.max(1,total*3),rockTint=[143+grain*.22,136+grain*.22,116+grain*.19];
+  out[k]=(r/Math.max(1,total)*(1-rock)+rockTint[0]*rock)*(1-gloom);out[k+1]=(g/Math.max(1,total)*(1-rock)+rockTint[1]*rock)*(1-gloom*.73);out[k+2]=(bl/Math.max(1,total)*(1-rock)+rockTint[2]*rock)*(1-gloom*.55);out[k+3]=sample(coast,n,1,u,v,0);
  }
  return out;
 }

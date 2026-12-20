@@ -2,8 +2,9 @@
 import {Mesh,STRIDE,inverseXZ,transform,rgb,line,mix,type Transform} from './mesh';
 import {PLACEMENTS,EDGES,type Edge} from './layout';
 import {makeTerrain,ground,shore} from './terrain';
-import {channelAt,rawGround} from './geography';
+import {channelAt,rawGround,bearstoneTerrace} from './geography';
 import {assembleLandmark} from './landmarks/types';
+import {biomeWeights} from './terrainSurface';
 import {buildDecor} from './decor';
 import {sub,type Vec3} from './math';
 export {ground} from './terrain';
@@ -32,6 +33,11 @@ function segment(a:Vec3,b:Vec3):Vec3[]{
  return points;
 }
 // One deterministic gentle bend per edge. Roads and travel previews share control points.
+export function roadTint(x:number,z:number){
+ const w=biomeWeights(x,z),colors=[rgb(0xb8ad7d),rgb(0xa4b9ba),rgb(0xcaa171),rgb(0x9a8762)];
+ const tint=colors[0].map((_,i)=>colors.reduce((v,c,j)=>v+c[i]*w[j],0)) as [number,number,number];
+ return mix(tint,rgb(0xb9ac91),bearstoneTerrace(x,z)*.8);
+}
 function edgeControls(edge:Edge):Vec3[]{
  const [a,b,mode]=edge,A=worldStops[a],B=worldStops[b],dx=B[0]-A[0],dz=B[2]-A[2],len=Math.hypot(dx,dz);
  if(a==='main-street'&&b==='zootown'||b==='main-street'&&a==='zootown')return [A,[-32.65,0,2.8],B];
@@ -87,7 +93,7 @@ export function assembleWorld(withOverview=false){
    const deck=(p:Vec3):Vec3=>[p[0],p[1]+.04,p[2]];line(mesh,deck(a),deck(b),.62,rgb(0xa98556),2);
    const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1;
    for(const side of [-1,1]){const q=(p:Vec3):Vec3=>[p[0]-dz/l*.31*side,p[1]+.16,p[2]+dx/l*.31*side];line(mesh,q(a),q(b),.06,rgb(0x725438),2)}
-  }else if(shore(x,z)<-.5)line(mesh,a,b,.25,rgb(0xb8ad7d),1)
+  }else if(shore(x,z)<-.5)line(mesh,a,b,.25,roadTint(x,z),1)
  }}
  groups.push({id:'roads',triangles:mesh.triangles-before});
  for(const p of placements){const local=p.model.build();mesh.append(local,p.t,p.followTerrain?q=>[q[0],q[1]+baseAt(p,q[0],q[2]),q[2]]:undefined);groups.push({id:p.model.id,triangles:local.triangles});

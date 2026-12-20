@@ -13,7 +13,7 @@ export const ISLANDS:readonly (readonly [number,number,number,number])[]=[
  [-36,29,6.6,4.5],[-21,30,3.3,3.4],[-46,26,2.8,2.1],[-44,34,2.1,1.5],[-30,36,2.9,1.7],[-27,29,1.4,1.2],[-51,33,1.3,.8],[-26,37,1.0,.7],[-54,22,1.7,1.1],[51,31,1.7,1.1],[57,24,1.0,.8],[59,13,1.2,1.0],[-48,-43,2.6,1.4],[-36,-49,2.1,1.25],[51,23,3.0,1.8],[56,-17,2.0,1.1]
 ];
 // Ocean inlets carve out the bays without changing local region geometry.
-export const INLETS:readonly (readonly [number,number,number,number])[]=[[-49,11,15,7],[-38,10,8,3.4],[-30,8.6,5.3,2.25],[-32.65,6.8,.83,4.7],[15,37,8,13],[-22,-34,5,7],[58,-1,8,9],[14,-35,9,6],[-1,36,7,7],[58,26,6,8]];
+export const INLETS:readonly (readonly [number,number,number,number])[]=[[-49,11,15,7],[-38,10,8,3.4],[-30,8.6,5.3,2.25],[-32.65,6.8,.83,4.7],[15,37,8,13],[-16.8,-37.0,5.0,9.0],[58,-1,8,9],[14,-35,9,6],[-1,36,7,7],[58,26,6,8]];
 export const PLACEMENTS:readonly Placement[]=[
  {model:frost,x:-34,z:-29,yaw:0,scale:1.12,followTerrain:true},
  {model:iron,x:-5,z:-17,yaw:0,scale:1.15,followTerrain:true},

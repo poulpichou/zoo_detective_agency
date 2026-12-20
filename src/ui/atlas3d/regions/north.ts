@@ -6,8 +6,8 @@ import {ridge,ridgeHeight} from './kit';
 const icePeaks=[[-3,-4.5,4.9,3.1,2.6],[3,-5.7,6.1,3.1,3.0],[7,-3.5,4,2.6,2.4]] as const;
 const iceHeight=(x:number,z:number)=>ridgeHeight(icePeaks,x,z);
 export const frost=region('frostlands',[
- node('penguin-port',-17.0,1.6,1.6,0),node('snowflake',3,1.9,1.7),node('iceberg-bay',-2,2.1,1.8),
- node('snowpeak',3,-5.6,3.6,iceHeight(3,-5.6)),node('pine-valley',6,3.9,2.4),node('marmot-hill',8.4,4.8,1.1)
+ node('penguin-port',-17.0,1.6,1.6,0),node('snowflake',3,1.9,1.7),node('iceberg-bay',11.6,-1.5,1.8),
+ node('snowpeak',3,-5.6,3.6,iceHeight(3,-5.6)),node('pine-valley',9.5,3.9,2.4),node('marmot-hill',3.1,8.0,1.1)
 ],m=>{
  ridge(m,icePeaks,[-10,12,-11,1]);
 },iceHeight,[snowflake,snowpeak,penguinPort,icebergBay,pineValley,marmotHill]);

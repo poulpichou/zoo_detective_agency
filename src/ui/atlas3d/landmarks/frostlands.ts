@@ -89,12 +89,13 @@ export const penguinPort:Landmark={id:'penguin-port',reference:draft,parts:[
  }),fixedFloor:.04}
 ]};
 export const icebergBay:Landmark={id:'iceberg-bay',reference:draft,parts:[
- {...part('frozen-inlet',0,.28,m=>{
-  pond(m,0,.035,0,1.10,.88,0x75b7c9);
-  for(const [x,z,w,h] of [[-.50,.04,.34,.75],[.16,-.33,.44,.98],[.70,.21,.25,.40]])crystal(m,x,.04,z,w,h,0x96cedd);
- },[2.34,1.84],0xc6d5d9),foundationShape:'ellipse'},
- part('shell-museum',-.76,-.89,m=>{snowyCabin(m,.78,.66,.63,0xd6b792);disk(m,0,.81,.36,.12,0xded4b1,MAT.carvedStone,9)},[.93,.82],0xc0c8c6),
- part('lookout',.97,-.61,m=>{m.box(0,0,0,.59,.16,.49,0x957452,MAT.timber);for(const x of [-.24,.24])m.box(x,.16,.17,.06,.33,.06,wood,MAT.timber);m.box(0,.44,.17,.54,.06,.06,wood,MAT.timber);m.box(0,.18,0,.075,.36,.075,wood,MAT.timber);m.box(0,.53,0,.31,.09,.11,0xc49b52,MAT.brass)},[.64,.54],0xaebebd)
+ {...part('frozen-inlet',1.35,-.8,m=>{
+  // Icebergs sit in the actual ocean inlet; no isolated artificial raised pond.
+  for(const [x,z,w,h] of [[-.48,.10,.36,.62],[.28,-.48,.52,.88],[.83,.21,.28,.35]]){m.ellipsoid(x,.02,z,w*1.2,.08,w*.92,0xc3e0e5,7,3,undefined,MAT.plaster);crystal(m,x,.04,z,w,h,0x96cedd)}
+ }),fixedFloor:.025},
+ part('shell-museum',-1.20,.48,m=>{snowyCabin(m,.78,.66,.63,0xd6b792);disk(m,0,.81,.36,.12,0xded4b1,MAT.carvedStone,9)},[.93,.82],0xc0c8c6),
+ part('lookout',-.23,1.30,m=>{m.box(0,0,0,.59,.16,.49,0x957452,MAT.timber);for(const x of [-.24,.24])m.box(x,.16,.17,.06,.33,.06,wood,MAT.timber);m.box(0,.44,.17,.54,.06,.06,wood,MAT.timber);m.box(0,.18,0,.075,.36,.075,wood,MAT.timber);m.box(0,.53,0,.31,.09,.11,0xc49b52,MAT.brass)},[.64,.54],0xaebebd)
+
 ]};
 export const pineValley:Landmark={id:'pine-valley',reference:draft,parts:[
  part('highland-castle',.14,-.13,m=>{

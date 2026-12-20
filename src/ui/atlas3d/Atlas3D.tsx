@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
 import {world,type CityId,type Language} from '../../world/content';
 import {atlasCities} from '../../world/atlas';
-import {layoutAtlasLabels} from './labelLayout';
+import {labelDetail,stableAtlasLabels,type LabelSlots} from './labelLayout';
 import {destinationPopup,previewCost,travelProgress} from '../travelPreview';
 import {warmScene} from '../sceneTransition';
 import {useMapTilt} from '../useMapTilt';
@@ -19,7 +19,8 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
  const [textures,setTextures]=useState<TextureState>('loading'),[textureDetail,setTextureDetail]=useState('');
  const [orbit,setOrbit]=useState(false),[eco,setEco]=useState(false),[triangles,setTriangles]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createAtlasRenderer>|null>(null);
- const lod=useRef(true);
+ const lod=useRef(true),labelMemory=useRef<{slots:LabelSlots;boxes:ReturnType<typeof stableAtlasLabels>['boxes'];detail:boolean}>({slots:{},boxes:{},detail:false});
+ const resetLabels=()=>{labelMemory.current={slots:{},boxes:{},detail:labelMemory.current.detail}};
  const pointers=useRef(new Map<number,Pointer>()),travelLock=useRef(false),arrival=useRef(onCity);arrival.current=onCity;
  const motion=useMapTilt(()=>!interactive||!!selected||travelLock.current||pointers.current.size>0);
  const t=(fr:string,en:string)=>lang==='fr'?fr:en;
@@ -41,7 +42,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
   try{lod.current=overviewLOD(camera.zoom,eco,lod.current);setTriangles(draw.draw(matrix,lod.current))}catch{onFailure()}
  },[matrix,size,onFailure,eco,camera.zoom]);
  useEffect(()=>{
-  const el=canvas.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(!active)return;setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*.005)}))};
+  const el=canvas.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(!active)return;resetLabels();setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*.005)}))};
   el.addEventListener('wheel',wheel,{passive:false});return ()=>el.removeEventListener('wheel',wheel);
  },[active]);
  useEffect(()=>{if(current?.city?.background)void warmScene(current.city.background)},[current?.city?.background]);
@@ -62,7 +63,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
  },[travel,interactive]);
  function down(e:ReactPointerEvent<HTMLCanvasElement>){
   if(!active||(e.pointerType==='mouse'&&e.button!==0))return;
-  setSelected(null);pointers.current.set(e.pointerId,{x:e.clientX,y:e.clientY});e.currentTarget.setPointerCapture(e.pointerId);
+  resetLabels();setSelected(null);pointers.current.set(e.pointerId,{x:e.clientX,y:e.clientY});e.currentTarget.setPointerCapture(e.pointerId);
  }
  function move(e:ReactPointerEvent<HTMLCanvasElement>){
   const p=pointers.current.get(e.pointerId);if(!p||!active)return;
@@ -71,8 +72,8 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
   else{const after=[...pointers.current.values()],a=distance(before[0],before[1]),b=distance(after[0],after[1]);const angle=(ps:Pointer[])=>Math.atan2(ps[1].y-ps[0].y,ps[1].x-ps[0].x)*180/Math.PI;const twist=((angle(after)-angle(before)+540)%360)-180;if(a>2)setCamera(c=>clampCamera({...c,zoom:c.zoom*b/a,yaw:c.yaw+twist}))}
  }
  function up(e:ReactPointerEvent<HTMLCanvasElement>){pointers.current.delete(e.pointerId)}
- const zoom=(factor:number)=>{setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*factor}))};
- const rotate=(degrees:number)=>{setSelected(null);setCamera(c=>clampCamera({...c,yaw:c.yaw+degrees}))};
+ const zoom=(factor:number)=>{resetLabels();setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*factor}))};
+ const rotate=(degrees:number)=>{resetLabels();setSelected(null);setCamera(c=>clampCamera({...c,yaw:c.yaw+degrees}))};
  const confirm=()=>{
   if(!current?.city||!playable(current)||!active||travelLock.current)return;
   if(current.city.headquarters&&!current.city.background){setSelected(null);onHQ();return}
@@ -85,7 +86,8 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
  for(const p of route){const q=project3D(p,matrix,size);if(!q.inFront){started=false;continue}const x=Math.max(-size.width*2,Math.min(size.width*3,q.x)),y=Math.max(-size.height*2,Math.min(size.height*3,q.y));line+=(started?' L ':' M ')+x.toFixed(1)+' '+y.toFixed(1);started=true}
 
  const anchors=towns.map(town=>({...town,...project3D(worldLabels[town.id],matrix,size),priority:town.id===selected?3:town.id===city?2:playable(town)?1:0}));
- const labels=layoutAtlasLabels(anchors,size.width,size.height);
+ const detail=labelDetail(camera.zoom,labelMemory.current.detail),layout=stableAtlasLabels(anchors,size.width,size.height,labelMemory.current.slots,labelMemory.current.boxes,detail),labels=layout.boxes;
+ useLayoutEffect(()=>{labelMemory.current={...layout,detail}});
  return <div className="atlas3d" aria-label={t('Carte 3D expérimentale','Experimental 3D map')}>
   <canvas ref={canvas} aria-label={t('Carte 3D du monde','3D world map')} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}/>
   <div className="atlas3d-heading"><strong>{t('Monde 3D','3D world')}</strong><small>{WORLD_IDS.length} {t('villes','towns')} · {(triangles/1000).toFixed(1)}k △</small><small title={textureDetail}>{textures==='ready'?t('Textures OK','Textures OK'):textures==='loading'?t('Textures…','Textures…'):textures==='simplified'?t('Textures simplifiées','Simplified textures'):t('Textures indisponibles','Textures unavailable')} {textureDetail&&'· '+textureDetail.slice(0,48)}</small></div>
@@ -96,7 +98,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
    <button disabled={!active||camera.zoom<=.81} onClick={()=>zoom(1/1.28)} aria-label={t('Zoom arrière','Zoom out')}>−</button>
    <button disabled={!active} onClick={()=>rotate(-15)} aria-label={t('Tourner à gauche','Rotate left')}>↶</button>
    <button disabled={!active} onClick={()=>rotate(15)} aria-label={t('Tourner à droite','Rotate right')}>↷</button>
-   <button disabled={!active} onClick={()=>{setSelected(null);setCamera(DEFAULT_CAMERA)}} aria-label={t('Recentrer','Reset view')}>⌂</button>
+   <button disabled={!active} onClick={()=>{resetLabels();setSelected(null);setCamera(DEFAULT_CAMERA)}} aria-label={t('Recentrer','Reset view')}>⌂</button>
    <button disabled={!active} onClick={()=>setOrbit(v=>!v)} aria-pressed={orbit} title={orbit?t("Glisser pour tourner","Drag to orbit"):t("Glisser pour déplacer","Drag to pan")} aria-label={t("Basculer entre rotation et déplacement","Toggle orbit and pan")}>{orbit?"↻":"✥"}</button>
    <button disabled={!active} onClick={()=>setEco(v=>!v)} aria-pressed={eco} title={t("Mode fluide","Performance mode")} aria-label={t("Mode fluide","Performance mode")}>{eco?"SD":"HD"}</button>
    {motion.active&&<button disabled={!active} onClick={()=>void motion.authorize()} aria-label={t('Recalibrer les capteurs','Recalibrate sensors')} title={motion.sensor}>◈</button>}

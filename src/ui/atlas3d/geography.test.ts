@@ -53,3 +53,11 @@ test('refined atlas places neighboring city pairs and the Acropolis plateau cohe
  expect(shore(-32.65,2.8)).toBeGreaterThan(0);
  expect(distance('zootown','main-street')).toBeLessThan(6);
 });
+test('northern bay is connected to open sea and local towns no longer overlap',()=>{
+ const f=worldStops.snowflake,p=worldStops['pine-valley'],m=worldStops['marmot-hill'],b=worldStops['iceberg-bay'];
+ expect(p[0]-f[0]).toBeGreaterThan(6);
+ expect(m[2]-f[2]).toBeGreaterThan(5);expect(Math.abs(m[0]-f[0])).toBeLessThan(2);expect(m[1]).toBeLessThan(f[1]);
+ expect(b[2]).toBeLessThan(p[2]-4);
+ for(let z=-32;z>=-46;z-=.5)expect(shore(-17,z)).toBeGreaterThan(0);
+ expect(shore(b[0]+1.35*1.12,b[2]-.8*1.12)).toBeGreaterThan(0);
+});

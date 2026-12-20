@@ -4,7 +4,7 @@ import {MAT,disk,archPanel,roof,banner,pillar,stairs,wheel} from './kit';
 import {cliff,tree} from '../regions/kit';
 import type {Vec3} from '../math';
 const stone=0xc3b89c,edge=0xd0c5aa,shade=0x9b947d,wood=0x8e653b,green=0x547d46,gold=0xc49c47;
-const groundPart=(...args:Parameters<typeof part>):Part=>({...part(...args),foundationShape:'tapered'});
+const groundPart=(...args:Parameters<typeof part>):Part=>({...part(...args),foundationShape:'tapered',groundBlend:true});
 // Reusable simplified relief heads based on the fictional Bearstone guardians, not standalone statues.
 export function bearRelief(m:Mesh,x:number,y:number,z:number,s:number){
  m.ellipsoid(x,y+.34*s,z,.31*s,.36*s,.18*s,stone,8,3,undefined,MAT.carvedStone);

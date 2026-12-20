@@ -13,15 +13,21 @@ export function shore(x:number,z:number){
 // Coordinates are world geography, never dependent on the placement of a city mesh.
 const hill=(x:number,z:number,cx:number,cz:number,rx:number,rz:number)=>Math.exp(-(((x-cx)/rx)**2+((z-cz)/rz)**2));
 export function marsh(x:number,z:number){return hill(x,z,15,-19,8,6)}
+// Smooth northern shoulder and irregular, steeper south-facing terrace edge.
+export function bearstoneTerrace(x:number,z:number){
+ const offset=.45*Math.sin(x*.8)+.22*Math.sin(x*1.6);
+ return (1-smooth(3.4,7.3,Math.abs(x-29.65)))*smooth(5.0,10.5,z)*(1-smooth(16.8+offset,19.0+offset,z));
+}
 export function rawGround(x:number,z:number){
  const d=shore(x,z),base=d<-1.1?.42:Math.max(-.68,.42-(d+1.1)*.48);
  if(d>=.1)return base;
  const u=x+1.8*Math.sin(z*.18)+.75*Math.sin(z*.63+x*.16),v=z+2.2*Math.sin(x*.15)+.65*Math.cos(x*.55);
  const northern=Math.max(2.6*hill(u,v,-29,-20,25,13),2.65*hill(u,v,-32,-30,21,14))+1.5*hill(u,v,-4,-20,19,11)+.70*hill(u,v,14,-18,10,8);
- const southeast=3.2*hill(u,v,36,21,18,19)+.45*hill(u,v,25,25,11,10)+1.48*hill(x,z,29.65,11.8,4.9,4.2)+1.40*hill(x,z,39.9,-10.85,4.5,3.4);
+ const southeast=3.2*hill(u,v,36,21,18,19)+.45*hill(u,v,25,25,11,10)+2.35*bearstoneTerrace(x,z)+1.40*hill(x,z,39.9,-10.85,4.5,3.4);
+ const valleyDip=.78*hill(x,z,-30.53,-20.04,3.6,2.4);
  const detail=(.10*Math.sin(u*.53)*Math.cos(v*.39)+.10*Math.sin(u*.24+v*.31))*smooth(.1,1.1,northern+southeast);
  // Inland gradients slope into the lowlands, coastal cliffs retain height until the final few units.
- const coast=-d,high=northern*smooth(.1,5.8,coast)+southeast*smooth(.05,1.75+.40*Math.sin(x*.66+z*.3),coast);
+ const coast=-d,high=Math.max(0,northern-valleyDip)*smooth(.1,5.8,coast)+southeast*smooth(.05,1.75+.40*Math.sin(x*.66+z*.3),coast);
  const isles=.85*hill(x,z,-44,34,1.5,1.2)+1.05*hill(x,z,-30,36,2.0,1.2);
  return base+high+detail*smooth(.1,2,coast)+isles*smooth(.05,.8,coast);
 }
