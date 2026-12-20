@@ -132,3 +132,5 @@ P3.23: beta launch/cache recovery and background staged build/restart, version s
 P3.24: two experimental stronger relief profiles, 9°/14° maximum rendered tilt with per-profile genuine overscan and aligned pointer/route projection. Family V3 art corrections and optional bounded 3D renderer plan documented. Existing V2 art/anchor/route config and all gameplay remain unchanged pending art validation.
 
 Validation: 100 unit tests, production build and offline PWA verification passed (231 verified precache assets); physical phone not tested.
+
+P3.25: optional small true 3D regional experiment, exploration-only, isolated under src/ui/atlas3d; existing 2D/2.5D atlas remains default and fallback. Four real city IDs, lightweight procedural geometry, bounded camera and existing travel callback. 107 tests, build, precache verifier and native software-rendered geometry smoke passed; physical S23/browser interaction still to validate. No final world geography or art changes. See atlas-3d-experiment.md.
