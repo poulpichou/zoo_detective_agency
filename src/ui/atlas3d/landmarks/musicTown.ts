@@ -1,6 +1,7 @@
 import {part,type Landmark} from './types';
 import {archPanel,window,roof,stairs,pillar,banner,disk,frontBar,cabin} from './kit';
 import {rgb} from '../mesh';
+import {MAT} from '../architectureMaterials';
 export const musicTown:Landmark={id:'music-town',reference:'assets/cities/music-town.webp',parts:[
  part('opera',-.63,-.64,m=>{
   // The opera dominates the town: slate roof, gilded entrance and warm sandstone wings.
@@ -8,10 +9,10 @@ export const musicTown:Landmark={id:'music-town',reference:'assets/cities/music-
   roof(m,0,1.58,0,3.80,1.48,.62,0x526971,10);
   m.box(0,.10,.60,1.30,1.76,.43,0xe1bb8c,9);roof(m,0,1.86,.60,1.40,.62,.40,0x526971,10);
   archPanel(m,0,.28,.84,.74,1.39,0x7c4e28,0xebc98d,11,.12);
-  for(const d of [-1,1]){m.box(d*.15,.30,.875,.26,.87,.035,0xa76d32,11);m.box(d*.10,.52,.90,.035,.06,.022,0xe0b66b,14);pillar(m,d*.59,.18,.91,.12,1.63,0xe7cba3);banner(m,d*.45,.92,.945,.15,.49,0xb34b35)}
+  for(const d of [-1,1]){m.box(d*.15,.30,.875,.26,.87,.035,0xa76d32,11);m.box(d*.10,.52,.90,.035,.06,.022,0xe0b66b,MAT.brass);pillar(m,d*.59,.18,.91,.12,1.63,0xe7cba3);banner(m,d*.45,.92,.945,.15,.49,0xb34b35)}
   for(const x of [-1.53,-1.14,-.77,.77,1.14,1.53]){window(m,x,.65,.722,.23,.62,true);m.box(x,.4,.73,.30,.075,.13,0xe4c18f,9)}
   for(const x of [-1.6,-.95,.95,1.6]){m.box(x,1.63,.1,.19,.47,.20,0xe0ba82,9);roof(m,x,2.06,.1,.30,.30,.18,0x637a7e,10)}
-  disk(m,0,1.88,.948,.115,0xe4ba61,14,12);stairs(m,0,1.01,1.43,.64,.31,5,true);
+  disk(m,0,1.88,.948,.115,0xe4ba61,MAT.brass,12);stairs(m,0,1.01,1.43,.64,.31,5,true);
  },[3.95,2.52],0xbaa382),
  part('stadium',2.17,1.55,m=>{
   // Covered wooden grandstand, tower and striped grass playing field.
@@ -24,9 +25,9 @@ export const musicTown:Landmark={id:'music-town',reference:'assets/cities/music-
   m.box(-1.48,0,-.46,.48,1.56,.54,0xc7a374,9);roof(m,-1.48,1.56,-.46,.56,.62,.25,0x62797d,10);window(m,-1.48,.85,-.17,.18,.36,true);
  },[3.18,2.24],0xb4a27b),
  part('instrument-workshops',-2.72,1.38,m=>{
-  for(const x of [-.51,.51]){m.box(x,0,0,.91,.78,.78,0xc99a5e,11);roof(m,x,.78,0,.97,.83,.29,x<0?0xa55b3d:0x61767b,10);archPanel(m,x,.10,.406,.61,.62,0x71512e,0xd2a664,11,.075);m.box(x,.18,.48,.67,.08,.24,0xac804a,11)}
-  m.cone(-.50,.29,.45,.075,.31,0xc99640,7,.07,14);m.cone(-.50,.58,.45,.07,.23,0xe1ba61,8,.21,14);
-  m.box(.51,.42,.46,.42,.10,.045,0xe1c48c,14);for(const d of [-1,1])frontBar(m,[.51,.47,.47],[.51+d*.28,.64,.47],.10,0xeccf8d,14);
+  for(const x of [-.51,.51]){m.box(x,0,0,.91,.78,.78,0xc99a5e,11);roof(m,x,.78,0,.97,.83,.29,x<0?0xa55b3d:0x61767b,x<0?MAT.terracotta:MAT.slate);archPanel(m,x,.10,.406,.61,.62,0x71512e,0xd2a664,11,.075);m.box(x,.18,.48,.67,.08,.24,0xac804a,11)}
+  m.cone(-.50,.29,.45,.075,.31,0xc99640,7,.07,MAT.brass);m.cone(-.50,.58,.45,.07,.23,0xe1ba61,8,.21,MAT.brass);
+  m.box(.51,.42,.46,.42,.10,.045,0xe1c48c,MAT.brass);for(const d of [-1,1])frontBar(m,[.51,.47,.47],[.51+d*.28,.64,.47],.10,0xeccf8d,MAT.brass);
  },[2.10,1.02],0xaf9064),
- part('townhouses',2.25,-1.32,m=>{for(const [x,z,c] of [[-.44,0,0xb35b3c],[.52,-.04,0xb57142]] as const){m.box(x,0,z,.84,.79,.79,0xe3c295,9);roof(m,x,.79,z,.87,.84,.39,c,10);window(m,x,.35,z+.42,.25,.28);m.box(x,.11,z+.42,.23,.23,.045,0x87613a,11)}},[1.95,1.12],0xbba181)
+ part('townhouses',2.25,-1.32,m=>{for(const [x,z,c] of [[-.44,0,0xb35b3c],[.52,-.04,0xb57142]] as const){m.box(x,0,z,.84,.79,.79,0xe3c295,MAT.plaster);roof(m,x,.79,z,.87,.84,.39,c,MAT.terracotta);window(m,x,.35,z+.42,.25,.28);m.box(x,.11,z+.42,.23,.23,.045,0x87613a,11)}},[1.95,1.12],0xbba181)
 ]};

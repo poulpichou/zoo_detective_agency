@@ -90,6 +90,6 @@ export function assembleWorld(){
    mesh.append(placed.mesh,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:landmark.id,triangles:placed.mesh.triangles});
   }
  }
- const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
+ const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3],[worldStops['snowflake'],3.1],[worldStops['snowpeak'],2.2],[worldStops['iceberg-bay'],2.0],[worldStops['pine-valley'],2.0],[worldStops['marmot-hill'],1.2],[worldStops['penguin-port'],2.0]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
  const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3)};
 }

@@ -16,6 +16,8 @@ for(const icon of manifest.icons){
  requireCheck(data.readUInt32BE(16)===w&&data.readUInt32BE(20)===h,'Icon dimensions differ: '+icon.src);
 }
 requireCheck(manifest.icons.some(i=>i.sizes==='192x192')&&manifest.icons.some(i=>i.sizes==='512x512'&&i.purpose==='any')&&manifest.icons.some(i=>i.purpose==='maskable'),'Missing required PNG icons');
+const architecture=readFileSync(join(dist,'assets/maps/3d-architecture-materials.png'));
+requireCheck(architecture.readUInt32BE(16)===1024&&architecture.readUInt32BE(20)===1024,'Invalid architecture atlas dimensions');
 const files=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]);
 const sw=readFileSync(join(dist,'sw.js'),'utf8'),urls=new Set([...sw.matchAll(/url:"([^"]+)"/g)].map(m=>m[1].replace(/^\.\//,'')));
 requireCheck(!urls.has('build-info.json'),'Server release metadata must not be precached');

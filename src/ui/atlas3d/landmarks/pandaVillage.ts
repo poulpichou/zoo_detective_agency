@@ -2,11 +2,12 @@ import {part,type Landmark} from './types';
 import {bamboo,cabin,roof,frontBar,window,disk} from './kit';
 import {pond,tree} from '../regions/kit';
 import {rgb} from '../mesh';
+import {MAT} from '../architectureMaterials';
 export const pandaVillage:Landmark={id:'panda-village',reference:'assets/cities/panda-village.webp',parts:[
  part('sushi-house',-.56,-.12,m=>{
   cabin(m,1.05,.83,.74,0xc7a271,0x626e50);
-  m.box(0,.32,.455,.56,.19,.045,0xe0c692,11);for(const x of [-.15,.15]){m.box(x,.36,.487,.22,.08,.025,0xc46f42,11);m.box(x,.32,.49,.22,.045,.025,0xf0dfb2,11)}
-  for(const x of [-.38,.38])m.ellipsoid(x,.64,.49,.07,.095,.065,0xeac16a,6,3,undefined,14);
+  m.box(0,.32,.455,.56,.19,.045,0xe0c692,MAT.panel);for(const x of [-.15,.15]){m.box(x,.36,.487,.22,.08,.025,0xc46f42,11);m.box(x,.32,.49,.22,.045,.025,0xf0dfb2,11)}
+  for(const x of [-.38,.38])m.ellipsoid(x,.64,.49,.07,.095,.065,0xeac16a,6,3,undefined,MAT.brass);
  },[1.20,1.18],0xa3906b),
  part('peanut-workshop',1.2,1.02,m=>{
   cabin(m,1.05,.85,.78,0xb58b51,0x9e7248,true);m.ellipsoid(0,1.19,.34,.23,.13,.07,0xd0a367,8,4);m.ellipsoid(.18,1.14,.34,.17,.10,.07,0xd5b47b,8,4);
@@ -20,7 +21,7 @@ export const pandaVillage:Landmark={id:'panda-village',reference:'assets/cities/
  },[1.25,1.05],0xa88e62),
  part('treehouses',.24,-1.9,m=>{
   for(const x of [-.64,.62]){
-   m.box(x,0,0,.16,1.54,.17,0x745c38,11);m.ellipsoid(x,1.66,-.12,.69,.66,.58,0x719545,8,4,0x5b853e,0);
+   m.box(x,0,0,.16,1.54,.17,0x745c38,MAT.bark);m.ellipsoid(x,1.66,-.12,.69,.66,.58,0x719545,8,4,0x5b853e,0);
    m.box(x,1.05,.17,.69,.14,.61,0x9a7441,11);m.box(x,1.19,.17,.51,.46,.49,0xc4a268,11);roof(m,x,1.65,.17,.59,.56,.27,0xb69a54,12,true);
    window(m,x,1.32,.43,.18,.19);
   }

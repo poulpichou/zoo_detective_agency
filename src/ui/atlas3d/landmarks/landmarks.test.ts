@@ -3,12 +3,12 @@ import {PLACEMENTS} from '../layout';
 import {assembleWorld,heightAt} from '../model';
 import {assembleLandmark,part,type Landmark} from './types';
 import {Mesh,STRIDE,transform} from '../mesh';
-test('four city landmarks have separate reference-driven components and bounded geometry',()=>{
+test('city landmarks have separate components and bounded geometry',()=>{
  const landmarks=PLACEMENTS.flatMap(p=>(p.model.landmarks??[]).map(l=>({p,l})));
- expect(landmarks.map(({l})=>l.id).sort()).toEqual(['bearstone-gate','iron-gate','music-town','panda-village']);
+ expect(landmarks.map(({l})=>l.id).sort()).toEqual(['bearstone-gate','iceberg-bay','iron-gate','marmot-hill','music-town','panda-village','penguin-port','pine-valley','snowflake','snowpeak']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
-  expect(l.reference).toBe('assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(4);
+  expect(l.reference).toBe(l.id==='snowflake'?'assets/cities/snowflake-official.webp':['iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
   expect(new Set(l.parts.map(q=>q.id)).size).toBe(l.parts.length);
   const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale},a=assembleLandmark(l,t,anchor.at,heightAt);
   expect(a.mesh.triangles).toBeLessThan(4500);expect(a.mesh.data.every(Number.isFinite)).toBe(true);
@@ -28,4 +28,30 @@ test('foundation adapts to slope while preserving rigid geometry, even after rel
   expect(mesh.data.slice(i,i+3)).toEqual([...target]);
  }
  expect(mesh.triangles).toBe(local.triangles+8);expect(floor).toBeGreaterThan(sample(origin[0],origin[2]));
+});
+
+test('north keeps underground sites hidden, a single academy, and coastal components at water level',()=>{
+ const frost=PLACEMENTS.find(p=>p.model.id==='frostlands')!,iron=PLACEMENTS.find(p=>p.model.id==='iron-hollow')!;
+ expect(iron.model.landmarks!.map(l=>l.id)).toEqual(['iron-gate']);
+ const academy=frost.model.landmarks!.find(l=>l.id==='snowpeak')!;
+ expect(academy.parts.map(p=>p.id)).toEqual(['single-mountaintop-academy']);
+ const port=frost.model.landmarks!.find(l=>l.id==='penguin-port')!;
+ const anchor=frost.model.nodes.find(n=>n.id===port.id)!;
+ const result=assembleLandmark(port,{x:frost.x,z:frost.z,y:0,scale:frost.scale,yaw:frost.yaw},anchor.at,()=>5);
+ expect(result.components.find(p=>p.id==='wooden-pier')?.floor).toBe(.39);
+ expect(result.components.find(p=>p.id==='small-icebreaker')?.floor).toBe(.04);
+ const w=assembleWorld();expect(w.triangles).toBeLessThan(58000);
+ expect(w.groups.filter(g=>['toyforge','iron-mine'].includes(g.id))).toHaveLength(0);
+});
+test('elliptic foundations have a level top and a terrain-following tapered bank',()=>{
+ const p={...part('rink',0,0,m=>m.box(0,0,0,.5,.1,.5,0xc8dfdf,3),[3,2],0xcdd8df),foundationShape:'ellipse' as const};
+ const model:Landmark={id:'rink',reference:'test',parts:[p]};
+ const ground=(x:number,z:number)=>.25*x+.10*z;
+ const result=assembleLandmark(model,{x:0,y:0,z:0,scale:1,yaw:0},[0,0,0],ground);
+ const local=new Mesh();p.draw(local);
+ expect(result.mesh.triangles-local.triangles).toBe(72);
+ const bank=result.mesh.data.slice(local.data.length);
+ const heights=bank.filter((_,i)=>i%STRIDE===1);
+ for(let i=0;i<heights.length;i+=9)for(let j=0;j<3;j++)expect(heights[i+j]).toBeCloseTo(result.components[0].floor);
+ expect(Math.min(...heights)).toBeLessThan(result.components[0].floor-.5);
 });

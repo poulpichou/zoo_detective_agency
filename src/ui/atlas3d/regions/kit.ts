@@ -1,5 +1,6 @@
 import {Mesh,rgb,mix,rand,line,type Material} from '../mesh';
 import type {Vec3} from '../math';
+import {MAT} from '../architectureMaterials';
 export const palette={plaster:0xead0a0,stone:0xbeb19b,roof:0xb56b43,wood:0x8b5c34,thatch:0xc6a35a,leaf:0x508547,pine:0x3e694d,snow:0xe1e9df};
 export function house(m:Mesh,x:number,y:number,z:number,w=1.4,d=1.15,h=1.1,wall=palette.plaster,roof=palette.roof,material:Material=1){
  m.box(x,y,z,w,h,d,wall,material);const a=x-w*.57,b=x+w*.57,l=z-d*.57,r=z+d*.57,t=y+h,top=t+w*.36,rc=rgb(roof);
@@ -35,13 +36,13 @@ export function platform(m:Mesh,x:number,y:number,z:number,w:number,d:number,hex
 export function pond(m:Mesh,x:number,y:number,z:number,rx:number,rz:number,hex=0x4b98ad){
  for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;m.tri([x,y,z],[x+rx*Math.cos(b),y,z+rz*Math.sin(b)],[x+rx*Math.cos(a),y,z+rz*Math.sin(a)],rgb(hex),3,true)}
 }
-export function cliff(m:Mesh,x:number,y:number,z:number,w:number,h:number,d:number,hex=0x9e9787){m.ellipsoid(x,y+h*.36,z,w*.5,h*.64,d*.5,hex,7,4,0xb8ab93)}
+export function cliff(m:Mesh,x:number,y:number,z:number,w:number,h:number,d:number,hex=0x9e9787,material:Material=1){m.ellipsoid(x,y+h*.36,z,w*.5,h*.64,d*.5,hex,7,4,0xb8ab93,material)}
 export function ridgeHeight(peaks:readonly (readonly [number,number,number,number,number])[],x:number,z:number){
  let h=0;for(const [px,pz,v,sx,sz] of peaks){const d=((x-px)/sx)**2+((z-pz)/sz)**2;h=Math.max(h,v*Math.exp(-d))}return Math.max(0,h-.16)*(1+.09*Math.sin(x*2.8+z*1.7)*Math.cos(z*2.3));
 }
 export function ridge(m:Mesh,peaks:readonly (readonly [number,number,number,number,number])[],bounds:readonly [number,number,number,number],snow=true){
  const height=(x:number,z:number)=>ridgeHeight(peaks,x,z),[left,right,front,back]=bounds,step=.72;
- const p=(x:number,z:number):Vec3=>[x,height(x,z),z],face=(a:Vec3,b:Vec3,c:Vec3,i:number)=>{const y=(a[1]+b[1]+c[1])/3;if(y<.025)return;const base=snow?mix(rgb(0xaebbc1),rgb(0xf0f5eb),Math.min(1,.47+y*.16)):y>1.4?rgb(0x918d83):rgb(0x74884d);m.tri(a,b,c,mix(base,rgb(0xb9b5a3),.09*rand(i)),snow?1:y<1.4?5:1)};
+ const p=(x:number,z:number):Vec3=>[x,height(x,z),z],face=(a:Vec3,b:Vec3,c:Vec3,i:number)=>{const y=(a[1]+b[1]+c[1])/3;if(y<.025)return;const base=snow?mix(rgb(0xaebbc1),rgb(0xf0f5eb),Math.min(1,.47+y*.16)):y>1.4?rgb(0x918d83):rgb(0x74884d);m.tri(a,b,c,mix(base,rgb(0xb9b5a3),.09*rand(i)),snow?1:y<1.4?5:MAT.cliff)};
  for(let x=left;x<right;x+=step)for(let z=front;z<back;z+=step){const a=p(x,z),b=p(x,z+step),c=p(x+step,z+step),d=p(x+step,z),i=(x+20)*71+(z+20);face(a,b,c,i);face(a,c,d,i+1000)}
 }
 export function rails(m:Mesh,x:number,y:number,z:number,length:number){for(const s of [-1,1])m.box(x+s*.23,y+.01,z,.055,.045,length,0x615b4d);for(let i=0;i<5;i++)m.box(x,y,z-length/2+length*i/4,.66,.055,.09,0x795c42,2)}
