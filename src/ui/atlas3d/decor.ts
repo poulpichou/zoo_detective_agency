@@ -27,16 +27,25 @@ export function field(m:Mesh,x:number,z:number,w:number,d:number,yaw:number){
  for(let i=0;i<8;i++){const l=-w/2+i*w/8,r=l+w/8-.025;m.quad(p(l,-d/2),p(r,-d/2),p(r,d/2),p(l,d/2),rgb(cols[i%4]),2,true)}
  for(const v of [-d/2,d/2])line(m,p(-w/2,v),p(w/2,v),.09,rgb(0x9a8558),1);
 }
-export function buildDecor(nodes:readonly Vec3[],roadPoints:readonly Vec3[]=[],protectedZones:readonly (readonly [Vec3,number])[]=[]){
+
+// Distant trees keep their exact position, height and species silhouette with fewer faces.
+export function overviewTree(m:Mesh,x:number,y:number,z:number,h:number,kind:TreeKind){
+ const root:Vec3=[x,y-.05,z],top:Vec3=[x,y+h*.70,z],r=h*.065;
+ for(const [dx,dz] of [[r,0],[0,r]])m.quad([root[0]-dx,root[1],root[2]-dz],[root[0]+dx,root[1],root[2]+dz],[top[0]+dx,top[1],top[2]+dz],[top[0]-dx,top[1],top[2]-dz],rgb(0x775635),2,true);
+ if(kind==='pine'){m.cone(x,y+h*.26,z,h*.32,h*.78,0x3f754b,4,0,0);m.cone(x,y+h*.56,z,h*.24,h*.68,0x538653,4,0,0)}
+ else if(kind==='palm'){for(let i=0;i<5;i++){const a=i*2*Math.PI/5;m.tri([x,y+h,z],[x+Math.cos(a+.65)*h*.31,y+h*.99,z+Math.sin(a+.65)*h*.31],[x+Math.cos(a)*h*.6,y+h*.76,z+Math.sin(a)*h*.6],rgb(0x4b8240),0,true)}}
+ else m.ellipsoid(x,y+h*.82,z,h*.39,h*.46,h*.39,0x618d43,4,3,0x53833e,0);
+}
+export function buildDecor(nodes:readonly Vec3[],roadPoints:readonly Vec3[]=[],protectedZones:readonly (readonly [Vec3,number])[]=[],overview?:Mesh){
  const m=new Mesh(),used:[number,number][]=[];
  const clear=(x:number,z:number)=>!wet(x,z)&&shore(x,z)<-.7&&!protectedZones.some(([n,r])=>Math.hypot(x-n[0],z-n[2])<r)&&!nodes.some(n=>Math.hypot(x-n[0],z-n[2])<1.7)&&!roadPoints.some(n=>Math.hypot(x-n[0],z-n[2])<.55);
  for(let g=0;g<GROVES.length;g++){const [cx,cz,r,count,kind]=GROVES[g];for(let i=0,placed=0;i<count*4&&placed<count;i++){
   const seed=g*1000+i,a=rand(seed+11)*Math.PI*2,d=Math.sqrt(rand(seed+51))*r,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;
   if(!clear(x,z)||used.some(([u,v])=>Math.hypot(x-u,z-v)<.60)||FIELDS.some(([u,v,w,d])=>Math.hypot(x-u,z-v)<Math.hypot(w,d)*.57))continue;
   const y=ground(x,z);if(Math.abs(ground(x+.3,z)-ground(x-.3,z))>.3||Math.abs(ground(x,z+.3)-ground(x,z-.3))>.3)continue;
-  tree(m,x,y,z,.65+rand(seed+79)*.65,kind);used.push([x,z]);placed++;
+  const h=.65+rand(seed+79)*.65;tree(m,x,y,z,h,kind);if(overview)overviewTree(overview,x,y,z,h,kind);used.push([x,z]);placed++;
  }}
- for(const [x,z,r,h] of MESAS)if(clear(x,z)&&nodes.every(n=>Math.hypot(x-n[0],z-n[2])>r+1))mesa(m,x,z,r,h);
- for(const [x,z,w,d,a] of FIELDS)if(clear(x,z)&&!channelAt(x,z)&&[[-1,-1],[1,-1],[1,1],[-1,1]].every(([u,v])=>!wet(x+u*w/2,z+v*d/2)))field(m,x,z,w,d,a);
+ for(const [x,z,r,h] of MESAS)if(clear(x,z)&&nodes.every(n=>Math.hypot(x-n[0],z-n[2])>r+1)){mesa(m,x,z,r,h);if(overview)mesa(overview,x,z,r,h)}
+ for(const [x,z,w,d,a] of FIELDS)if(clear(x,z)&&!channelAt(x,z)&&[[-1,-1],[1,-1],[1,1],[-1,1]].every(([u,v])=>!wet(x+u*w/2,z+v*d/2))){field(m,x,z,w,d,a);if(overview)field(overview,x,z,w,d,a)}
  return m;
 }

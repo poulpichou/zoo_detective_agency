@@ -7,7 +7,7 @@ import {warmScene} from '../sceneTransition';
 import {useMapTilt} from '../useMapTilt';
 import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D,type Camera3D,type Viewport} from './math';
 import {WORLD_IDS,worldLabels,worldRoute,pointOnRoute} from './model';
-import {createAtlasRenderer,type TextureState} from './renderer';
+import {createAtlasRenderer,overviewLOD,type TextureState} from './renderer';
 type Props={city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onHQ:()=>void;onFailure:()=>void};
 type Pointer={x:number;y:number};
 const towns=atlasCities.map(c=>({...c,city:world.cities.find(t=>t.id===c.id)}));
@@ -19,6 +19,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
  const [textures,setTextures]=useState<TextureState>('loading'),[textureDetail,setTextureDetail]=useState('');
  const [orbit,setOrbit]=useState(false),[eco,setEco]=useState(false),[triangles,setTriangles]=useState(0);
  const canvas=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createAtlasRenderer>|null>(null);
+ const lod=useRef(true);
  const pointers=useRef(new Map<number,Pointer>()),travelLock=useRef(false),arrival=useRef(onCity);arrival.current=onCity;
  const motion=useMapTilt(()=>!interactive||!!selected||travelLock.current||pointers.current.size>0);
  const t=(fr:string,en:string)=>lang==='fr'?fr:en;
@@ -37,8 +38,8 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
   const el=canvas.current,draw=renderer.current;if(!el||!draw||!size.width||!size.height)return;
   const scale=Math.min(window.devicePixelRatio||1,eco?1:1.5,(eco?900:1400)/size.width,(eco?500:800)/size.height),w=Math.round(size.width*scale),h=Math.round(size.height*scale);
   if(el.width!==w||el.height!==h){el.width=w;el.height=h}
-  try{draw.draw(matrix)}catch{onFailure()}
- },[matrix,size,onFailure,eco]);
+  try{lod.current=overviewLOD(camera.zoom,eco,lod.current);setTriangles(draw.draw(matrix,lod.current))}catch{onFailure()}
+ },[matrix,size,onFailure,eco,camera.zoom]);
  useEffect(()=>{
   const el=canvas.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(!active)return;setSelected(null);setCamera(c=>clampCamera({...c,zoom:c.zoom*Math.exp(-Math.max(-100,Math.min(100,e.deltaY))*.005)}))};
   el.addEventListener('wheel',wheel,{passive:false});return ()=>el.removeEventListener('wheel',wheel);

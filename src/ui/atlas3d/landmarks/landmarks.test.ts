@@ -5,7 +5,7 @@ import {assembleLandmark,part,type Landmark} from './types';
 import {Mesh,STRIDE,transform} from '../mesh';
 test('city landmarks have separate components and bounded geometry',()=>{
  const landmarks=PLACEMENTS.flatMap(p=>(p.model.landmarks??[]).map(l=>({p,l})));
- expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','bearstone-gate','dino-valley','iceberg-bay','iron-gate','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pine-valley','snowflake','snowpeak','squirrel-park','zootown']);
+ expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','bearstone-gate','dino-valley','iceberg-bay','iron-gate','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pine-valley','pirate-ship','pirate-village','secret-dock','snowflake','snowpeak','spy-turtle-lab','squirrel-park','turtle-bay','zootown']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
   expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':['iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':['acropolis','dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
@@ -60,4 +60,15 @@ test('Acropolis has five independent temples and Iron Gate uses a tapered approa
  const all=PLACEMENTS.flatMap(p=>p.model.landmarks??[]);
  expect(all.find(l=>l.id==='acropolis')?.parts.map(p=>p.id)).toEqual(['temple-1','temple-2','temple-3','temple-4','temple-5']);
  expect(all.find(l=>l.id==='iron-gate')?.parts[0].foundationShape).toBe('tapered');
+});
+test('pirate/turtle landmarks keep the secret rooms beneath water and the ship at sea level',()=>{
+ const all=PLACEMENTS.flatMap(p=>p.model.landmarks??[]);
+ expect(all.find(l=>l.id==='pirate-village')?.parts.map(p=>p.id)).toContain('open-shipyard');
+ expect(all.find(l=>l.id==='turtle-bay')?.parts.map(p=>p.id)).toContain('hidden-coastal-cave');
+ for(const id of ['secret-dock','spy-turtle-lab'])for(const p of all.find(l=>l.id===id)!.parts.filter(p=>p.id!=='periscope')){
+  const local=new Mesh();p.draw(local);
+  const placement=PLACEMENTS.find(q=>q.model.landmarks?.some(l=>l.id===id))!;
+  expect(Math.max(...local.data.filter((_,i)=>i%STRIDE===1))*placement.scale+p.fixedFloor!).toBeLessThan(0);
+ }
+ expect(all.find(l=>l.id==='pirate-ship')?.parts[0].fixedFloor).toBe(.015);
 });

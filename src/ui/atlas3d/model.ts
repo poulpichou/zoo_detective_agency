@@ -77,7 +77,7 @@ export function pointOnRoute(points:readonly Vec3[],progress:number):Vec3|null{
  for(let i=0;i<lengths.length;i++){if(distance<=lengths[i]&&lengths[i]>0)return mix(points[i],points[i+1],distance/lengths[i]);distance-=lengths[i]}return points[points.length-1];
 }
 export type MeshStat={id:string;triangles:number};
-export function assembleWorld(){
+export function assembleWorld(withOverview=false){
  const mesh=makeTerrain(),groups:MeshStat[]=[{id:'base-terrain',triangles:mesh.triangles}];
  // Only land portions receive permanent painted roads; sea crossing appears on selection.
  const before=mesh.triangles,roadPoints:Vec3[]=[];
@@ -97,6 +97,7 @@ export function assembleWorld(){
    mesh.append(placed.mesh,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:landmark.id,triangles:placed.mesh.triangles});
   }
  }
- const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3],[worldStops['snowflake'],3.1],[worldStops['snowpeak'],2.2],[worldStops['iceberg-bay'],2.0],[worldStops['pine-valley'],2.0],[worldStops['marmot-hill'],1.2],[worldStops['penguin-port'],2.0],[worldStops['zootown'],3.4],[worldStops['main-street'],3.1],[worldStops['squirrel-park'],2.4],[worldStops['acropolis'],3.1],[worldStops['oasis-town'],2.6],[worldStops['dino-valley'],2.3],[worldStops['lions-rock'],2.5]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
- const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3)};
+ const sharedTriangles=mesh.triangles,overview=withOverview?new Mesh():undefined;
+ const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3],[worldStops['snowflake'],3.1],[worldStops['snowpeak'],2.2],[worldStops['iceberg-bay'],2.0],[worldStops['pine-valley'],2.0],[worldStops['marmot-hill'],1.2],[worldStops['penguin-port'],2.0],[worldStops['zootown'],3.4],[worldStops['main-street'],3.1],[worldStops['squirrel-park'],2.4],[worldStops['acropolis'],3.1],[worldStops['oasis-town'],2.6],[worldStops['dino-valley'],2.3],[worldStops['lions-rock'],2.5],[worldStops['pirate-village'],3.1],[worldStops['turtle-bay'],2.1]],overview);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
+ const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3),sharedTriangles,overviewVertices:overview?.toArray()};
 }

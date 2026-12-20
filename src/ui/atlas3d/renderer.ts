@@ -71,6 +71,8 @@ function readImage(path:string,maxSize=1024):Promise<{data:Uint8ClampedArray;siz
   image.src=assetUrl(path);
  });
 }
+// Hysteresis prevents flickering between scenery meshes while pinch-zooming near the threshold.
+export function overviewLOD(zoom:number,eco:boolean,wasOverview:boolean){return zoom<(eco?(wasOverview?2.85:2.45):(wasOverview?1.95:1.65))}
 export type TextureState='loading'|'ready'|'simplified'|'error';
 let bakedCache:Promise<Uint8Array>|undefined;
 function terrainPixels(){
@@ -88,7 +90,9 @@ export function createAtlasRenderer(canvas:HTMLCanvasElement,onTextures:(status:
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'WebGL link failed');
   const matrix=gl.getUniformLocation(program,'uViewProjection'),ready=gl.getUniformLocation(program,'uTerrainReady'),architectureReadyUniform=gl.getUniformLocation(program,'uArchitectureReady');
   if(!matrix||!ready||!architectureReadyUniform)throw new Error('WebGL uniforms unavailable');
-  const {vertices,triangles,groups}=assembleWorld();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+  const {vertices,triangles,groups,sharedTriangles,overviewVertices}=assembleWorld(true),overview=overviewVertices!,overviewTriangles=overview.length/(STRIDE*3);
+  // Shared world and both scenery levels in one buffer. The full view is contiguous; distant view uses two ranges.
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices.byteLength+overview.byteLength,gl.STATIC_DRAW);gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);gl.bufferSubData(gl.ARRAY_BUFFER,vertices.byteLength,overview);
   const attrs=[['aPosition',3,0],['aColor',3,12],['aUV',2,24],['aMaterial',1,32]].map(([name,count,offset])=>({location:gl.getAttribLocation(program,String(name)),count:Number(count),offset:Number(offset)}));
   if(attrs.some(a=>a.location<0))throw new Error('WebGL attributes unavailable');
   const samplers=['uTexture','uTerrain','uArchitecture'].map(name=>gl.getUniformLocation(program,name));if(samplers.some(s=>!s))throw new Error('WebGL texture uniform unavailable');
@@ -103,15 +107,17 @@ export function createAtlasRenderer(canvas:HTMLCanvasElement,onTextures:(status:
    if(size>1&&(size&(size-1))===0){gl.generateMipmap(gl.TEXTURE_2D);if(gl.getError()===gl.NO_ERROR)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
   };
   for(let i=0;i<textures.length;i++)upload(i,1,new Uint8Array([128,128,128,255]));
-  let latest:Float32Array|undefined,terrainReady=false,architectureReady=false;
+  let latest:Float32Array|undefined,latestOverview=false,terrainReady=false,architectureReady=false;
   let terrainStatus:TextureState='loading',terrainDetail='',archDetail='Arch…';
   const report=()=>onTextures(terrainStatus,[archDetail,terrainDetail].filter(Boolean).join(' · '));
   const reportTerrain=(status:TextureState,detail='')=>{terrainStatus=status;terrainDetail=detail;report()};
-  function draw(viewProjection:Float32Array){
-   latest=viewProjection;gl!.useProgram(program);gl!.bindBuffer(gl!.ARRAY_BUFFER,buffer);
+  function draw(viewProjection:Float32Array,useOverview=latestOverview){
+   latest=viewProjection;latestOverview=useOverview;gl!.useProgram(program);gl!.bindBuffer(gl!.ARRAY_BUFFER,buffer);
    for(const a of attrs){gl!.enableVertexAttribArray(a.location);gl!.vertexAttribPointer(a.location,a.count,gl!.FLOAT,false,STRIDE*4,a.offset)}
    for(let i=0;i<textures.length;i++){bind(i);gl!.uniform1i(samplers[i],i)}
-   gl!.uniform1f(ready,terrainReady?1:0);gl!.uniform1f(architectureReadyUniform,architectureReady?1:0);gl!.enable(gl!.DEPTH_TEST);gl!.clearColor(.22,.49,.60,1);gl!.viewport(0,0,canvas.width,canvas.height);gl!.clear(gl!.COLOR_BUFFER_BIT|gl!.DEPTH_BUFFER_BIT);gl!.uniformMatrix4fv(matrix,false,viewProjection);gl!.drawArrays(gl!.TRIANGLES,0,triangles*3);
+   gl!.uniform1f(ready,terrainReady?1:0);gl!.uniform1f(architectureReadyUniform,architectureReady?1:0);gl!.enable(gl!.DEPTH_TEST);gl!.clearColor(.22,.49,.60,1);gl!.viewport(0,0,canvas.width,canvas.height);gl!.clear(gl!.COLOR_BUFFER_BIT|gl!.DEPTH_BUFFER_BIT);gl!.uniformMatrix4fv(matrix,false,viewProjection);if(useOverview){gl!.drawArrays(gl!.TRIANGLES,0,sharedTriangles*3);gl!.drawArrays(gl!.TRIANGLES,triangles*3,overviewTriangles*3)}
+   else gl!.drawArrays(gl!.TRIANGLES,0,triangles*3);
+   return useOverview?sharedTriangles+overviewTriangles:triangles;
   }
   report();
   void (async()=>{
@@ -132,11 +138,11 @@ export function createAtlasRenderer(canvas:HTMLCanvasElement,onTextures:(status:
     }catch{
     // If the phone cannot upload the texture, use its RGB colors at mesh vertices as a visible, less detailed fallback.
     for(let i=0;i<vertices.length;i+=STRIDE){const material=vertices[i+8];if(material!==4&&material!==5)continue;const x=Math.max(0,Math.min(BAKED_SIZE-1,Math.floor((vertices[i]-b.left)/b.width*BAKED_SIZE))),z=Math.max(0,Math.min(BAKED_SIZE-1,Math.floor((vertices[i+2]-b.top)/b.depth*BAKED_SIZE))),k=(z*BAKED_SIZE+x)*4;for(let c=0;c<3;c++)vertices[i+3+c]=data[k+c]/255*.86+vertices[i+3+c]*.14}
-    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);reportTerrain('simplified',String(error));
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);reportTerrain('simplified',String(error));
     }
    }
    if(latest)draw(latest);
   }).catch(error=>{if(!disposed)reportTerrain('error',String(error))});
-  return {triangles,groups,vertexBytes:vertices.byteLength,draw,dispose};
+  return {triangles,overviewTriangles:sharedTriangles+overviewTriangles,groups,vertexBytes:vertices.byteLength+overview.byteLength,draw,dispose};
  }catch(error){dispose();throw error}
 }
