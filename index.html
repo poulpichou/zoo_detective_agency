@@ -1,1 +1,23 @@
-<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142d32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="%BASE_URL%icons/raccoon-192.png" type="image/png"><link rel="apple-touch-icon" href="%BASE_URL%icons/raccoon-apple-180.png"><title>Zoo Detective Agency</title><style>html,body{margin:0;background:#142d32;color:#fff5d8;font-family:system-ui,sans-serif}.launch-screen{display:grid;place-content:center;justify-items:center;gap:12px;height:100dvh;text-align:center}.launch-screen img{width:86px;height:86px}.launch-screen strong{font-size:20px}.launch-screen small{opacity:.8}</style></head><body><div id="root"><div class="launch-screen" role="status"><img src="%BASE_URL%icons/raccoon-192.png" alt=""><strong>Zoo Detective Agency</strong><small>Chargement… / Loading…</small></div></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142d32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="%BASE_URL%icons/raccoon-192.png" type="image/png"><link rel="apple-touch-icon" href="%BASE_URL%icons/raccoon-apple-180.png"><title>Zoo Detective Agency</title><style>html,body{margin:0;background:#142d32;color:#fff5d8;font-family:system-ui,sans-serif}.launch-screen{display:grid;place-content:center;justify-items:center;gap:12px;min-height:100dvh;text-align:center;padding:12px;box-sizing:border-box}.launch-screen img{width:86px;height:86px}.launch-screen strong{font-size:20px}.launch-screen small{opacity:.8}.launch-icon{display:grid;place-items:center;position:relative;width:86px;height:86px;font-size:58px}.launch-icon img{position:absolute;inset:0;background:#142d32;border-radius:14px}.launch-fix{max-width:420px;font-size:13px}.launch-fix button{font:inherit;background:#284853;color:#fff5d8;border:1px solid #bba875;border-radius:8px;padding:8px 14px;margin:4px;cursor:pointer}</style></head>
+<body><div id="root"><div class="launch-screen" role="status"><div class="launch-icon" aria-hidden="true">🦝<img src="%BASE_URL%icons/raccoon-192.png" alt="" onerror="this.hidden=true;this.style.display='none'"></div><strong>Zoo Detective Agency</strong><small>Chargement… / Loading…</small><div class="launch-fix" id="launch-fix" hidden><p>Le jeu ne démarre pas. Vérifie le réseau ou répare le cache de démarrage.<br>Startup failed. Check your network or repair the launch cache.</p><button type="button" id="launch-retry">Relancer / Reload</button><button type="button" id="launch-repair">Réparer / Repair</button><p>Les sauvegardes sont conservées. / Saves are kept.</p><small id="launch-detail"></small></div></div></div>
+<script>
+(function(){
+ const fix=document.getElementById('launch-fix'),detail=document.getElementById('launch-detail');
+ const show=()=>{if(fix.isConnected)fix.hidden=false};
+ window.addEventListener('error',e=>{if(e.target instanceof HTMLScriptElement||e instanceof ErrorEvent)show()},true);
+ window.addEventListener('unhandledrejection',show);setTimeout(show,8000);
+ const appRoot=()=>{const href=new URL(location.href);const match=href.pathname.match(/^(.*?)\/(?:assets|icons)\//);if(match)href.pathname=match[1]+'/';else href.pathname=new URL('.',href).pathname;href.search='';href.hash='';return href};
+ const reload=scope=>{const target=new URL(scope||appRoot());target.searchParams.set('zda-reload',Date.now());location.replace(target.href)};
+ document.getElementById('launch-retry').onclick=()=>reload();
+ document.getElementById('launch-repair').onclick=async()=>{
+  detail.textContent='Réparation… / Repairing…';
+  let scope=appRoot().href;
+  try{
+   if(navigator.serviceWorker){const registration=await navigator.serviceWorker.getRegistration();if(registration){const worker=registration.active||registration.waiting||registration.installing;if(worker&&new URL(worker.scriptURL).pathname===new URL('sw.js',registration.scope).pathname&&new URL(registration.scope).origin===location.origin){scope=registration.scope;await registration.unregister()}}}
+   // Deliberately keep all localStorage, IndexedDB and caches. Only unregister this application's worker.
+  }catch{detail.textContent='Relance manuellement si nécessaire. / Reload manually if needed.'}
+  reload(scope);
+ };
+})();
+</script><script type="module" src="/src/main.tsx"></script></body></html>
