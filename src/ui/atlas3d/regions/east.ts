@@ -1,17 +1,11 @@
 import {oasisTown,dinoValley,desertsBird} from '../landmarks/desert';
+import {pumpkinHollow} from '../landmarks/pumpkinHollow';
 import {region,node} from './types';
-import {house,tower,platform,cliff,arch,trees,pond} from './kit';
-import {rgb,Mesh} from '../mesh';
+
 export const desert=region('golden-dunes',[
  node('oasis-town',-4,1.8,2.0),node('dino-valley',.6,1.1,2.2),node('lions-rock',4.8,-1.5,3.3)
 ],m=>{},undefined,[oasisTown,dinoValley,desertsBird]);
-export const wastelands=region('deadlands',[node('pumpkin-hollow',0,0,3.4)],m=>{
- house(m,-.7,0,.0,1.45,1.05,1.75,0x70645b,0x4c4148);tower(m,-1.27,0,-.25,.68,2.38,0x817262,0x50404b);house(m,.9,0,-.4,.85,.85,.76,0x82795f,0x514d42);
- for(const [x,z,s] of [[-.4,1.1,.36],[.45,1.25,.40],[1.1,.8,.30]]){m.ellipsoid(x,s*.7,z,s,s*.74,s,0xd38738,9,4);m.box(x,s*1.4,z,.08,.15,.08,0x596940,2)}
- // Marsh pools and bare twisted trees are small local objects.
- for(const [x,z,rx,rz] of [[-2.7,1.8,1.2,.65],[2.5,1.7,1.1,.65],[.8,-2.1,.9,.55]]){m.cone(x,-.06,z,rx,.12,0x59644e,10,rx*.9);pond(m,x,.085,z,rx*.85,rz,0x405d58)}
- for(const x of [-2,2]){m.box(x,0,-.4,.13,1.2,.13,0x4e4739,2);m.box(x+.25,.77,-.4,.5,.10,.10,0x72614e,2)}
-});
+export const wastelands=region('deadlands',[node('pumpkin-hollow',0,0,3.6)],()=>{},undefined,[pumpkinHollow]);
 export const circus=region('piou-circus',[],m=>{
  // Airborne visual module only until the three scene destinations are authored.
  const ship=(x:number,y:number,z:number,s:number,flagship=false)=>{

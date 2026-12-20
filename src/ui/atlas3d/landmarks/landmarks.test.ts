@@ -5,10 +5,10 @@ import {assembleLandmark,part,type Landmark} from './types';
 import {Mesh,STRIDE,transform} from '../mesh';
 test('city landmarks have separate components and bounded geometry',()=>{
  const landmarks=PLACEMENTS.flatMap(p=>(p.model.landmarks??[]).map(l=>({p,l})));
- expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','banana-falls','bearstone-gate','canopy-city','dino-valley','iceberg-bay','iron-gate','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pilgrim-village','pine-valley','pirate-ship','pirate-village','secret-dock','snowflake','snowpeak','spy-turtle-lab','squirrel-park','stoneworks','tropico','turtle-bay','zootown']);
+ expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','banana-falls','bearstone-gate','canopy-city','dino-valley','freiroom','honey-hollow','iceberg-bay','iron-gate','kangaroo-springs','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pilgrim-village','pine-valley','pirate-ship','pirate-village','pumpkin-hollow','secret-dock','sneaker-city','snowflake','snowpeak','spy-turtle-lab','squirrel-park','stoneworks','tropico','turtle-bay','woodwork','zootown']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
-  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='banana-falls'?'doc/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
+  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='honey-hollow'?'doc/world-identity.md':['banana-falls','pumpkin-hollow','woodwork','freiroom','sneaker-city','kangaroo-springs'].includes(l.id)?'doc/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
   expect(new Set(l.parts.map(q=>q.id)).size).toBe(l.parts.length);
   const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale},a=assembleLandmark(l,t,anchor.at,heightAt);
   expect(a.mesh.triangles).toBeLessThan(4500);expect(a.mesh.data.every(Number.isFinite)).toBe(true);
@@ -90,4 +90,21 @@ test('Bearstone reliefs stay below the temple roofs and contain no separate gate
  expect(gate.parts.map(x=>x.id)).toEqual(['carved-cliff']);
  const maxY=(l:Landmark)=>Math.max(...build(l).mesh.data.filter((_,i)=>i%STRIDE===1));
  expect(maxY(gate)).toBeLessThan(maxY(temples));
+});
+
+test('Valley provisional landmarks have three movable parts each and conservative detail',()=>{
+ const valley=PLACEMENTS.find(p=>p.model.id==='valley')!,models=valley.model.landmarks!,ids=['woodwork','freiroom','sneaker-city','honey-hollow','kangaroo-springs'];
+ const expected=[['sawmill','llama-carving-workshop','crate-yard'],['great-food-court','open-food-stalls','strawberry-farm'],['high-top-museum','cobblers-and-sneaker-market','comfort-contest'],['confectionery-factory','sweet-shop','confectionery-garden'],['engineering-laboratory','clockwork-test-yard','hot-springs']];
+ for(const [i,id] of ids.entries()){
+  const model=models.find(l=>l.id===id)!;
+  expect(model.parts.map(p=>p.id)).toEqual(expected[i]);
+  const a=assembleLandmark(model,{x:valley.x,y:0,z:valley.z,yaw:valley.yaw,scale:valley.scale},valley.model.nodes.find(n=>n.id===id)!.at,heightAt);
+  expect(a.mesh.triangles).toBeLessThan(650);
+  expect(a.components.every(c=>c.floor>=0)).toBe(true);
+ }
+});
+
+test('all visible atlas destinations have modular landmarks, except intentionally hidden mine and forge',()=>{
+ const hidden=['toyforge','iron-mine'];
+ for(const p of PLACEMENTS)for(const n of p.model.nodes)expect(!!p.model.landmarks?.some(l=>l.id===n.id)).toBe(!hidden.includes(n.id));
 });
