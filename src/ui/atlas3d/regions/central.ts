@@ -2,10 +2,14 @@ import {region,node} from './types';
 import {house,pavilion,tower,pond,trees,tree,platform,boat,cliff,arch} from './kit';
 import {rgb} from '../mesh';
 export const valley=region('valley',[
- node('music-town',-1,-4.8,2.0),node('woodwork',-7,-.4,1.8),node('freiroom',1.1,2.5,1.7),node('sneaker-city',-5.8,5.3,1.8),node('honey-hollow',7.0,5.0,1.5),node('kangaroo-springs',8,-3.7,1.2)
+ node('music-town',-.4,-5.15,3.0),node('woodwork',-7,-.4,1.8),node('freiroom',1.1,2.5,1.7),node('sneaker-city',-5.8,5.3,1.8),node('honey-hollow',7.0,5.0,1.5),node('kangaroo-springs',8,-3.7,1.2)
 ],m=>{
  // Music Town: miniature opera, workshop horn and flying-harmonica field.
- house(m,-2.2,0,-5.2,1.35,1,.95,0xe4c18d,0xb66a46);house(m,-.5,0,-5.3,1.7,1.25,1.25,0xe5c48e,0x5d8980);house(m,1.1,0,-5.15,1.05,.9,.83,0xd8b98c,0xa45c3c);
+ house(m,-2.8,0,-5.2,1.05,1,.95,0xe4c18d,0xb66a46);m.box(-.4,0,-5.5,3.35,1.65,1.65,0xe6c28f);m.box(-.4,1.65,-5.5,3.55,.18,1.85,0xd5ab6b);
+ m.cone(-.4,1.83,-5.5,1.75,.67,0x717a71,4,.60,2);arch(m,-.4,0,-4.61,1.04,1.14,0xc49044,true);
+ for(const x of [-1.62,.82]){m.box(x,.5,-4.64,.30,.72,.13,0x795d40);m.box(x,.35,-4.55,.09,1.13,.12,0xd5ac69)}
+ for(let i=0;i<4;i++)m.box(-.4,i*.10,-3.96-i*.19,1.65,.13,.26,0xc5ac7f);
+ house(m,2.0,0,-5.15,1.05,.9,.83,0xd8b98c,0xa45c3c);
  platform(m,-.7,0,-3.75,2.5,1.20,0x86a35b);for(const x of [-1.4,-.7,0])m.box(x,.08,-3.75,.035,.02,1.1,0xe7e8d6);
  m.cone(-1.7,0,-4.45,.13,.83,0xa98546,7,.10);m.cone(-1.7,.82,-4.45,.11,.42,0xd7b15a,8,.34);
  // Woodworks: simple lumber workshop plus carved tree trunk.

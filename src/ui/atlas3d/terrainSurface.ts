@@ -1,7 +1,7 @@
 // The surface is independent of geometry: four painted biome swatches and a small generated blend map.
 // Moving a region in layout.ts also moves its corresponding biome center.
 import {PLACEMENTS} from './layout';
-import {shore} from './geography';
+import {shore,marsh} from './geography';
 export const SURFACE_BOUNDS={left:-66,top:-44,width:132,depth:88} as const;
 export const SURFACE_MASK_SIZE=256;
 export type BiomeWeights=readonly [number,number,number,number]; // meadow, snow, sand, tropical
@@ -14,7 +14,7 @@ function influence(x:number,z:number,p:{x:number;z:number},rx:number,rz:number){
 export function biomeWeights(x:number,z:number):BiomeWeights{
  // Broad non-periodic-looking transitions, deliberately not a single painted world map.
  const u=x+2.4*Math.sin(z*.20+x*.07)+1.1*Math.sin(x*.51+z*.24),v=z+2.1*Math.sin(x*.19-z*.09)+.9*Math.cos(z*.57-x*.18);
- const snow=Math.max(influence(u,v,frost,32,22),.68*influence(u,v,iron,20,15)),sand=Math.max(influence(u,v,desert,29,22),.55*influence(u,v,dead,19,13));
+ const snow=Math.max(influence(u,v,frost,32,22),.68*influence(u,v,iron,20,15)),sand=Math.max(influence(u,v,desert,29,22),.12*influence(u,v,dead,19,13));
  const tropical=Math.max(influence(u,v,jungle,21,15),influence(u,v,bear,23,17),influence(u,v,pirates,9,7),influence(u,v,turtle,8,7));
  const beach=smooth(-1.65,-.2,shore(x,z))*.83*(1-snow);
  const w0=(1-snow)*(1-sand)*(1-tropical),w1=snow,w2=(1-snow)*sand,w3=(1-snow)*(1-sand)*tropical;
@@ -57,7 +57,7 @@ export function bakeSurface(source:Uint8Array|Uint8ClampedArray,sourceSize:numbe
   for(let c=0;c<4;c++){const w=sample(mask,n,4,u,v,c);if(w<.2)continue;const [xx,yy]=coords[c],px=mirrored(xx)*.47+(c%2)*.5+.015,py=mirrored(yy)*.47+Math.floor(c/2)*.5+.015;
    r+=sample(source,sourceSize,4,px,py,0)*w;g+=sample(source,sourceSize,4,px,py,1)*w;bl+=sample(source,sourceSize,4,px,py,2)*w;total+=w
   }
-  out[k]=r/Math.max(1,total);out[k+1]=g/Math.max(1,total);out[k+2]=bl/Math.max(1,total);out[k+3]=sample(coast,n,1,u,v,0);
+  const gloom=marsh(x,z)*.55;out[k]=r/Math.max(1,total)*(1-gloom);out[k+1]=g/Math.max(1,total)*(1-gloom*.73);out[k+2]=bl/Math.max(1,total)*(1-gloom*.55);out[k+3]=sample(coast,n,1,u,v,0);
  }
  return out;
 }

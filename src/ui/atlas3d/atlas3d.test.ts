@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest';
 import {atlasCities} from '../../world/atlas';
 import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D} from './math';
-import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt} from './model';
+import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt,smoothRoute} from './model';
 import {PLACEMENTS} from './layout';
 import {Mesh,STRIDE,transform,inverseXZ} from './mesh';
 import {layoutAtlasLabels} from './labelLayout';
@@ -56,3 +56,5 @@ test('labels prioritize the selected pin and do not overlap',()=>{
  const boxes=Object.values(labels);for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];expect(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y).toBe(false)}
 });
 test('missing WebGL falls back to the original map',()=>expect(()=>createAtlasRenderer({getContext:()=>null} as unknown as HTMLCanvasElement)).toThrow('WebGL unavailable'));
+
+test('route rounding retains endpoints and rounds a right angle',()=>{const a=[-4,1,0] as const,b=[0,1,0] as const,c=[0,1,4] as const;const p=smoothRoute([a,b,c]);expect(p[0].slice(0,1)).toEqual(a.slice(0,1));expect(p.at(-1)![2]).toBe(c[2]);expect(p.length).toBeGreaterThan(3);expect(p.some(v=>v[0]<0&&v[2]>0)).toBe(true);expect(p.some(v=>v[0]===0&&v[2]===0)).toBe(false)});

@@ -4,14 +4,21 @@ import {worldStops} from './model';
 import {bakeSurface,SURFACE_BOUNDS} from './terrainSurface';
 test('shared northern highlands, raised Bearstone and coastal underwater anchors',()=>{
  expect(rawGround(-18,-19)).toBeGreaterThan(2.5);
- expect(rawGround(-34,-16)).toBeGreaterThan(2.5);
- expect(rawGround(-5,-17)).toBeGreaterThan(2.5);
+ expect(rawGround(-34,-16)).toBeGreaterThan(2.0);
+ expect(rawGround(-5,-17)).toBeGreaterThan(2.0);
  expect(rawGround(34,17)).toBeGreaterThan(2.5);
- expect(rawGround(18,17)).toBeLessThan(1);
+ expect(rawGround(18,17)).toBeLessThan(2);
  for(const id of ['secret-dock','spy-turtle-lab']){const [x,,z]=worldStops[id];expect(shore(x,z)).toBeGreaterThan(0)}
  expect(worldStops['spy-turtle-lab'][1]).toBeLessThan(0);
  const [x,,z]=worldStops['penguin-port'];expect(Math.abs(shore(x,z))).toBeLessThan(2);
  expect(worldStops['lions-rock'][1]).toBeGreaterThan(1);
+ expect(worldStops['panda-village'][0]).toBeGreaterThan(worldStops['banana-falls'][0]+3);
+ expect(shore(worldStops['pirate-ship'][0],worldStops['pirate-ship'][2])).toBeGreaterThan(0);
+ expect(rawGround(15,-19)).toBeGreaterThan(1);
+ for(const [x,z] of [[-30,-10],[-5,-10],[23,15],[27,8]]){
+  for(let i=0;i<6;i++){const xx=x+i*.5;expect(Math.abs(rawGround(xx,z+.5)-rawGround(xx,z))).toBeLessThan(.45)}
+ }
+ for(const [id,[x,,z]] of Object.entries(worldStops))if(!['pirate-ship','secret-dock','spy-turtle-lab'].includes(id))expect(shore(x,z),id).toBeLessThan(0);
 });
 test('rivers carve channels and descend continuously along their paths',()=>{
  for(const r of RIVERS){const samples=riverSamples(r);expect(samples.length).toBeGreaterThan(20);
@@ -20,6 +27,8 @@ test('rivers carve channels and descend continuously along their paths',()=>{
  }
  expect(riverSamples(RIVERS[2])[0].p[1]).toBeGreaterThan(1.5);
  expect(riverSamples(RIVERS[2]).at(-1)!.p[1]).toBeLessThan(.2);
+ const deep=riverSamples(RIVERS[2]);expect(deep.every((s,i)=>i===0||s.p[1]<=deep[i-1].p[1]+.10)).toBe(true);
+ expect(deep.some((s,i)=>i>0&&deep[i-1].p[1]-s.p[1]>.30)).toBe(true);
 });
 test('baked atlas preserves contrasting biome swatches and sea distance',()=>{
  const n=32,source=new Uint8Array(n*n*4),size=128;

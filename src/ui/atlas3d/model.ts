@@ -2,17 +2,26 @@
 import {Mesh,STRIDE,inverseXZ,transform,rgb,line,mix,type Transform} from './mesh';
 import {PLACEMENTS,EDGES,type Edge} from './layout';
 import {makeTerrain,ground,shore} from './terrain';
-import {channelAt} from './geography';
+import {channelAt,rawGround} from './geography';
 import {buildDecor} from './decor';
 import {sub,type Vec3} from './math';
 export {ground} from './terrain';
-const placements=PLACEMENTS.map(p=>({...p,t:{x:p.x,y:p.altitude??Math.max(.14,ground(p.x,p.z)),z:p.z,yaw:p.yaw,scale:p.scale} satisfies Transform}));
+const placements=PLACEMENTS.map(p=>({...p,t:{x:p.x,y:p.followTerrain?0:p.altitude??Math.max(.14,ground(p.x,p.z)),z:p.z,yaw:p.yaw,scale:p.scale} satisfies Transform}));
+// Local models use the same elevation transform for labels, geometry and route anchors.
+type Placed=typeof placements[number];
+function baseAt(p:Placed,x:number,z:number){
+ if(!p.followTerrain)return 0;
+ // Penguin Port is a coastal landing, not part of the mountain ridge.
+ if(p.model.id==='frostlands'&&inverseXZ(x,z,p.t)[0]<-11)return .42;
+ return Math.max(.15,rawGround(x,z));
+}
+function place(p:Placed,local:Vec3):Vec3{const q=transform(local,p.t);return [q[0],q[1]+baseAt(p,q[0],q[2]),q[2]]}
 export const WORLD_IDS=placements.flatMap(p=>p.model.nodes.map(n=>n.id));
-export const worldStops:Record<string,Vec3>=Object.fromEntries(placements.flatMap(p=>p.model.nodes.map(n=>[n.id,transform(n.at,p.t)])));
-export const worldLabels:Record<string,Vec3>=Object.fromEntries(placements.flatMap(p=>p.model.nodes.map(n=>[n.id,transform([n.at[0],n.at[1]+n.labelHeight,n.at[2]],p.t)])));
+export const worldStops:Record<string,Vec3>=Object.fromEntries(placements.flatMap(p=>p.model.nodes.map(n=>[n.id,place(p,n.at)])));
+export const worldLabels:Record<string,Vec3>=Object.fromEntries(placements.flatMap(p=>p.model.nodes.map(n=>[n.id,place(p,[n.at[0],n.at[1]+n.labelHeight,n.at[2]])])));
 export function heightAt(x:number,z:number){
  const ch=channelAt(x,z);let y=Math.max(0,ground(x,z),ch&&ch.distance<ch.width+.1?ch.level+.19:0);
- for(const p of placements){if(!p.model.relief)continue;const [lx,lz]=inverseXZ(x,z,p.t);if(Math.abs(lx)>13||Math.abs(lz)>15)continue;const h=p.model.relief(lx,lz);if(h>.03)y=Math.max(y,p.t.y+h*p.scale)}
+ for(const p of placements){if(!p.model.relief)continue;const [lx,lz]=inverseXZ(x,z,p.t);if(Math.abs(lx)>13||Math.abs(lz)>15)continue;const h=p.model.relief(lx,lz);if(h>.03)y=Math.max(y,p.t.y+baseAt(p,x,z)+h*p.scale)}
  return y;
 }
 const length=(a:Vec3,b:Vec3)=>Math.hypot(...sub(a,b));
@@ -34,9 +43,25 @@ export function worldRoute(from:string|null,to:string):Vec3[]{
   for(const step of adjacent.get(current)!){const n=dist.get(current)!+step.cost;if(n<(dist.get(step.to)??Infinity)){dist.set(step.to,n);prev.set(step.to,{from:current,edge:step.edge})}}
  }
  if(!prev.has(to))return [];
- const route:Vec3[][]=[];let id=to;
- while(id!==from){const step=prev.get(id)!;const points=edgePoints(step.edge);route.unshift(step.edge[0]===step.from?points:points.reverse());id=step.from}
- return route.flatMap((p,i)=>i?p.slice(1):p);
+ const route:Vec3[]=[worldStops[to]];let id=to;
+ while(id!==from){const step=prev.get(id)!;route.unshift(worldStops[step.from]);id=step.from}
+ return smoothRoute(route);
+}
+// Round the actual junctions before terrain sampling, keeping the endpoints and the graph.
+export function smoothRoute(points:readonly Vec3[]):Vec3[]{
+ if(points.length<2)return [...points];
+ const result:Vec3[]=[];
+ const at=(p:Vec3):Vec3=>[p[0],heightAt(p[0],p[2])+.11,p[2]];
+ let cursor=points[0];
+ for(let i=1;i<points.length-1;i++){
+  const a=points[i-1],b=points[i],c=points[i+1],lenA=Math.hypot(a[0]-b[0],a[2]-b[2]),lenB=Math.hypot(c[0]-b[0],c[2]-b[2]),radius=Math.min(1.8,lenA*.28,lenB*.28);
+  if(radius<.05)continue;
+  const p=mix(b,a,radius/lenA),q=mix(b,c,radius/lenB);
+  result.push(...segment(cursor,p).slice(result.length?1:0));
+  for(let j=1;j<=8;j++){const t=j/8;result.push(at(mix(mix(p,b,t),mix(b,q,t),t)))}
+  cursor=q;
+ }
+ result.push(...segment(cursor,points[points.length-1]).slice(result.length?1:0));return result;
 }
 export function pointOnRoute(points:readonly Vec3[],progress:number):Vec3|null{
  if(!points.length)return null;if(progress<=0)return points[0];if(progress>=1)return points[points.length-1];
@@ -57,7 +82,7 @@ export function assembleWorld(){
   }else if(shore(x,z)<-.5)line(mesh,a,b,.25,rgb(0xb8ad7d),1)
  }}
  groups.push({id:'roads',triangles:mesh.triangles-before});
- for(const p of placements){const local=p.model.build();mesh.append(local,p.t);groups.push({id:p.model.id,triangles:local.triangles})}
- const scenery=buildDecor(Object.values(worldStops),roadPoints);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
+ for(const p of placements){const local=p.model.build();mesh.append(local,p.t,p.followTerrain?q=>[q[0],q[1]+baseAt(p,q[0],q[2]),q[2]]:undefined);groups.push({id:p.model.id,triangles:local.triangles})}
+ const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],4.8],[worldStops['music-town'],3.0],[worldStops['iron-gate'],3.0]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
  const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3)};
 }

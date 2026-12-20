@@ -1,18 +1,18 @@
-import {assembleWorld,worldStops} from './model';
+import {assembleWorld} from './model';
 import {assetUrl} from '../assetUrl';
 import {STRIDE} from './mesh';
 import {bakeSurface,BAKED_SIZE,SURFACE_BOUNDS} from './terrainSurface';
 export const VERTEX_SHADER=`attribute vec3 aPosition;attribute vec3 aColor;attribute vec2 aUV;attribute float aMaterial;
 uniform mat4 uViewProjection;varying mediump vec3 vColor;varying mediump vec2 vUV;varying mediump float vMaterial;varying mediump vec2 vWorld;
 void main(){vColor=aColor;vUV=aUV;vMaterial=aMaterial;vWorld=aPosition.xz;gl_Position=uViewProjection*vec4(aPosition,1.0);}`;
-const b=SURFACE_BOUNDS,lab=worldStops['spy-turtle-lab'];
+const b=SURFACE_BOUNDS;
 export const FRAGMENT_SHADER=`precision mediump float;
 varying mediump vec3 vColor;varying mediump vec2 vUV;varying mediump float vMaterial;varying mediump vec2 vWorld;
 uniform sampler2D uTexture;uniform sampler2D uTerrain;uniform float uTerrainReady;
 vec2 mirror(vec2 uv){return 1.0-abs(fract(uv*.5)*2.0-1.0);}
 vec2 swatch(vec2 uv,vec2 quadrant){return mirror(uv)*.47+quadrant*.5+.015;}
 void main(){
- float m=floor(vMaterial+.5),detail=m>5.5?3.0:m>3.5?0.0:m;
+ float m=floor(vMaterial+.5),detail=m>7.5?1.0:m>5.5?3.0:m>3.5?0.0:m;
  float grain=texture2D(uTexture,swatch(vUV,vec2(mod(detail,2.0),floor(detail/2.0)))).r;
  vec3 color=vColor*(.64+.72*grain);
  vec2 q=(vWorld-vec2(${b.left.toFixed(1)},${b.top.toFixed(1)}))/vec2(${b.width.toFixed(1)},${b.depth.toFixed(1)});
@@ -21,9 +21,6 @@ void main(){
   if(m>4.5)color*=clamp(vColor.r/.47,.70,1.08);
  }
  if(m>5.5&&m<6.5){
-  // The submerged lab is exposed via a small schematic cutaway, not a floating building.
-  float hole=length(vWorld-vec2(${lab[0].toFixed(3)},${lab[2].toFixed(3)}));
-  if(hole<1.45)discard;
   float a=sin(vWorld.x*.57+sin(vWorld.y*.21)*2.1),c=sin(vWorld.y*.86+vWorld.x*.41+sin(vWorld.x*.18)*1.8);
   float ripple=smoothstep(.73,.98,a*.56+c*.44);
   color=vColor*(.96+.045*a+.028*c)+vec3(.025,.042,.050)*ripple;
@@ -33,16 +30,16 @@ void main(){
    float foam=(1.0-smoothstep(.025,.072,abs(d-.15-.023*a)))+.42*(1.0-smoothstep(.013,.04,abs(d-.35-.035*c)));
    color=mix(color,vec3(.87,.95,.89),min(.63,foam)*near);
   }
-  if(hole<1.72)color=mix(color,vec3(.51,.84,.85),.6*(1.72-hole)/.27);
  }
- if(m>6.5){
+ if(m>6.5&&m<7.5){
   if(uTerrainReady>.5){
    float d=texture2D(uTerrain,q).a;
    if(d>.23)discard;
    color=mix(color,vec3(.28,.69,.70),smoothstep(.035,.23,d));
   }
  }
- if((m>2.5&&m<3.5)||m>6.5)color*=.94+.07*sin(vWorld.x*2.2+vWorld.y*.74);
+ if((m>2.5&&m<3.5)||(m>6.5&&m<7.5))color*=.94+.07*sin(vWorld.x*2.2+vWorld.y*.74);
+ if(m>7.5){float strata=.94+.06*sin(vUV.y*12.0+sin(vWorld.x*2.0+vWorld.y*.8)*1.3);color=vColor*(.72+.52*grain)*strata;}
  gl_FragColor=vec4(color,1.0);
 }`;
 function shader(gl:WebGLRenderingContext,type:number,source:string){

@@ -8,7 +8,7 @@ import {atlasCities,atlasImage} from '../world/atlas';
 import {atlasRoute} from '../world/atlasRoutes';
 import {destinationPopup,previewCost,routePath,travelProgress} from './travelPreview';
 import {world,type Language,type CityId} from '../world/content';
-import {clampCamera,distance,fitRouteCamera,initialCamera,interpolateCamera,mapFrame,maximumZoom,midpoint,panCamera,placeLabels,zoomCamera,type Camera,type Point,type Size} from './mapCamera';
+import {clampCamera,distance,initialCamera,interpolateCamera,mapFrame,maximumZoom,midpoint,panCamera,placeLabels,zoomCamera,type Camera,type Point,type Size} from './mapCamera';
 const liveIds=new Set(world.cities.filter(c=>c.background||c.headquarters).map(c=>c.id));
 const cityPoint=(id:CityId|null):Point=>{const c=atlasCities.find(c=>c.id===id);return c?{x:c.x/100,y:c.y/100}:{x:.5,y:.5}};
 export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onHQ:()=>void}){
@@ -71,15 +71,14 @@ export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:Cit
  useLayoutEffect(()=>{if(live?.background)void warmScene(live.background)},[live?.background]);
  const cost=live?previewCost(city,live.id,live.travelCost,exploring):0;
  const labels=useMemo(()=>viewport&&camera?placeLabels(atlasCities.map(c=>({...c,x:c.x/100,y:c.y/100,priority:c.id===selected?3:c.id===city?2:liveIds.has(c.id)?1:0})),camera,viewport,intensity):{},[viewport,camera,selected,city,intensity]);
- // Start only on confirmation. If the current view clips the itinerary, zoom out to reveal it.
+ // Preserve the current zoom and position throughout confirmed travel.
  const confirm=()=>{
   if(!live||travelRef.current||!interactive)return;
   cancelCamera();
   if(live.headquarters&&!live.background){setSelected(null);onHQ();return}
   if(!route||motion.reduced){setSelected(null);onCity(live.id);return}
   travelRef.current=true;setTraveling(true);suppressClick.current=false;pointers.current.clear();
-  if(camera&&viewport)animateCamera(fitRouteCamera(camera,viewport,routePoints,tilt,intensity),()=>{if(travelRef.current)setMoving(true)});
-  else setMoving(true);
+  setMoving(true);
  };
  useLayoutEffect(()=>{
   if(!traveling)return;

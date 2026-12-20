@@ -76,7 +76,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
   if(!current?.city||!playable(current)||!active||travelLock.current)return;
   if(current.city.headquarters&&!current.city.background){setSelected(null);onHQ();return}
   if(!route.length||motion.reduced){setSelected(null);arrival.current(current.city.id);return}
-  travelLock.current=true;pointers.current.clear();setCamera(c=>({...c,x:0,z:0,zoom:.8}));setProgress(0);setTravel(current.id);
+  travelLock.current=true;pointers.current.clear();setProgress(0);setTravel(current.id);
  };
  const pin=current?project3D(worldLabels[current.id],matrix,size):null,popup=pin?.visible?destinationPopup(pin,size):null;
  const marker=travel?pointOnRoute(route,progress):null,m=marker?project3D([marker[0],marker[1]+.12,marker[2]],matrix,size):null;

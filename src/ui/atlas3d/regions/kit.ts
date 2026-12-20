@@ -41,7 +41,7 @@ export function ridgeHeight(peaks:readonly (readonly [number,number,number,numbe
 }
 export function ridge(m:Mesh,peaks:readonly (readonly [number,number,number,number,number])[],bounds:readonly [number,number,number,number],snow=true){
  const height=(x:number,z:number)=>ridgeHeight(peaks,x,z),[left,right,front,back]=bounds,step=.72;
- const p=(x:number,z:number):Vec3=>[x,height(x,z),z],face=(a:Vec3,b:Vec3,c:Vec3,i:number)=>{const y=(a[1]+b[1]+c[1])/3;if(y<.025)return;const base=y>4.1&&snow?rgb(0xe5e9df):y>1.4?rgb(0x918d83):rgb(0x74884d);m.tri(a,b,c,mix(base,rgb(0xb9b5a3),.13*rand(i)),y<1.4?5:1)};
+ const p=(x:number,z:number):Vec3=>[x,height(x,z),z],face=(a:Vec3,b:Vec3,c:Vec3,i:number)=>{const y=(a[1]+b[1]+c[1])/3;if(y<.025)return;const base=snow?mix(rgb(0xaebbc1),rgb(0xf0f5eb),Math.min(1,.47+y*.16)):y>1.4?rgb(0x918d83):rgb(0x74884d);m.tri(a,b,c,mix(base,rgb(0xb9b5a3),.09*rand(i)),snow?1:y<1.4?5:1)};
  for(let x=left;x<right;x+=step)for(let z=front;z<back;z+=step){const a=p(x,z),b=p(x,z+step),c=p(x+step,z+step),d=p(x+step,z),i=(x+20)*71+(z+20);face(a,b,c,i);face(a,c,d,i+1000)}
 }
 export function rails(m:Mesh,x:number,y:number,z:number,length:number){for(const s of [-1,1])m.box(x+s*.23,y+.01,z,.055,.045,length,0x615b4d);for(let i=0;i<5;i++)m.box(x,y,z-length/2+length*i/4,.66,.055,.09,0x795c42,2)}

@@ -30,3 +30,5 @@ P3.27 adds full-color hand-painted terrain swatches and a generated soft biome m
 
 ## P3.28 — mobile-friendly composed 3D surface
 The 3D atlas alone gains an RGB/shore-distance texture composed from the modular biome swatches and current terrain on the CPU, with a PNG source, WebP fallback, binding/upload diagnostics, optional mipmaps and 512px/vertex-color fallbacks. Ocean foam, rivers, plateaus, islands and decorative objects share the 3D mesh and texture system; 2D/2.5D assets and camera are unchanged. See atlas-3d-world.md. Android failure is not reproduced here; confirm actual device status before further texture upgrades.
+
+P3.29: continuous base terrain with irregular uplands and coastal cliffs; 3D region meshes/anchor heights follow the same field. A confirmed travel leaves the camera unchanged in both atlas modes, with rounded terrain-following route junctions in 3D. Disable native page pinch/double-tap scaling in the game viewport while keeping custom map gestures and ordinary scroll. Browser/OS zoom overrides are outside game control; Android device validation pending.
