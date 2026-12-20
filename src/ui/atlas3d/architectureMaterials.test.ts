@@ -19,5 +19,5 @@ test('all material IDs remain used with a bounded world geometry budget',()=>{
   for(const m of materials)all.add(m);
  }
  for(const m of Object.values(MAT))expect(all.has(m)).toBe(true);
- const world=assembleWorld();expect(world.triangles).toBeLessThan(58000);expect(world.vertices.byteLength).toBe(world.triangles*3*STRIDE*4);
+ const world=assembleWorld();expect(world.triangles).toBeLessThan(63000);expect(world.vertices.byteLength).toBe(world.triangles*3*STRIDE*4);
 });

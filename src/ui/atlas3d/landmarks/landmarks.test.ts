@@ -5,10 +5,10 @@ import {assembleLandmark,part,type Landmark} from './types';
 import {Mesh,STRIDE,transform} from '../mesh';
 test('city landmarks have separate components and bounded geometry',()=>{
  const landmarks=PLACEMENTS.flatMap(p=>(p.model.landmarks??[]).map(l=>({p,l})));
- expect(landmarks.map(({l})=>l.id).sort()).toEqual(['bearstone-gate','iceberg-bay','iron-gate','marmot-hill','music-town','panda-village','penguin-port','pine-valley','snowflake','snowpeak']);
+ expect(landmarks.map(({l})=>l.id).sort()).toEqual(['bearstone-gate','iceberg-bay','iron-gate','main-street','marmot-hill','music-town','panda-village','penguin-port','pine-valley','snowflake','snowpeak','squirrel-park','zootown']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
-  expect(l.reference).toBe(l.id==='snowflake'?'assets/cities/snowflake-official.webp':['iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
+  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':['iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
   expect(new Set(l.parts.map(q=>q.id)).size).toBe(l.parts.length);
   const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale},a=assembleLandmark(l,t,anchor.at,heightAt);
   expect(a.mesh.triangles).toBeLessThan(4500);expect(a.mesh.data.every(Number.isFinite)).toBe(true);
@@ -40,7 +40,7 @@ test('north keeps underground sites hidden, a single academy, and coastal compon
  const result=assembleLandmark(port,{x:frost.x,z:frost.z,y:0,scale:frost.scale,yaw:frost.yaw},anchor.at,()=>5);
  expect(result.components.find(p=>p.id==='wooden-pier')?.floor).toBe(.39);
  expect(result.components.find(p=>p.id==='small-icebreaker')?.floor).toBe(.04);
- const w=assembleWorld();expect(w.triangles).toBeLessThan(58000);
+ const w=assembleWorld();expect(w.triangles).toBeLessThan(63000);
  expect(w.groups.filter(g=>['toyforge','iron-mine'].includes(g.id))).toHaveLength(0);
 });
 test('elliptic foundations have a level top and a terrain-following tapered bank',()=>{

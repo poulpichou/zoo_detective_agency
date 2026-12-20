@@ -1,2 +1,2 @@
 // Shared by the compiled game and the uncached build-information endpoint.
-export const RELEASE='P3.32';
+export const RELEASE='P3.33';

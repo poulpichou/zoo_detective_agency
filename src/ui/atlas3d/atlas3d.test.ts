@@ -9,7 +9,7 @@ import {createAtlasRenderer} from './renderer';
 test('every existing atlas destination has exactly one independently positioned model anchor',()=>{
  expect([...WORLD_IDS].sort()).toEqual(atlasCities.map(c=>c.id).sort());
  expect(new Set(PLACEMENTS.map(p=>p.model.id)).size).toBe(PLACEMENTS.length);
- for(const p of PLACEMENTS){expect(p.model.build().triangles).toBeGreaterThan(10);for(const n of p.model.nodes)expect(worldLabels[n.id].every(Number.isFinite)).toBe(true)}
+ for(const p of PLACEMENTS){expect(p.model.build().triangles>10||!!p.model.landmarks?.length).toBe(true);for(const n of p.model.nodes)expect(worldLabels[n.id].every(Number.isFinite)).toBe(true)}
 });
 test('full-world mesh is finite, deterministic and fits the static mobile geometry budget',()=>{
  const m=assembleWorld();expect(m.vertices.length% (STRIDE*3)).toBe(0);expect(m.triangles).toBeGreaterThan(10000);expect(m.triangles).toBeLessThan(70000);expect(m.vertices.byteLength).toBeLessThan(7600000);

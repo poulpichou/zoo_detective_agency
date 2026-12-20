@@ -1,3 +1,4 @@
+import {mainStreet,district,squirrelPark} from '../landmarks/grandCentral';
 import {musicTown} from '../landmarks/musicTown';
 import {region,node} from './types';
 import {house,pavilion,tower,pond,trees,tree,platform,boat,cliff,arch} from './kit';
@@ -14,19 +15,5 @@ export const valley=region('valley',[
  trees(m,[[-8,1],[-5,-2],[2,-1],[4,5],[5,-5],[8,2],[-4,3]],'round',1.1);
 },undefined,[musicTown]);
 export const capital=region('grand-central',[
- node('zootown',-4.5,0,2.8),node('main-street',.3,-.7,3.5),node('squirrel-park',4.3,1.7,1.25)
-],m=>{
- // District harbour, Art Deco ZDA headquarters, streets and bridge.
- platform(m,-4.5,0,1.45,5.1,1.8,0xcfb895);house(m,-5.8,0,-.1,1.4,1.25,1.35,0xd9b274,0xb66c45);
- tower(m,-4.3,0,-.5,1.12,2.4,0xe7c386,0x6d998b);house(m,-2.95,0,.05,1.4,1.1,1.25,0xd8b97d,0xb26041);
- m.box(-5.2,0,2.2,1.7,.17,1.0,0x947149,2);boat(m,-5.3,.1,3.1,.52,0xd7c6a4);
- // Stepped Art Deco towers, colored shop awnings rather than modern vehicles.
- for(const [x,z,h,col] of [[-1.2,-.9,2.7,0xc9a174],[.25,-1.1,3.4,0xe2bd7e],[1.55,-.7,2.25,0xd1b088]] as const){
-  m.box(x,0,z,1.05,h,1.1,col);m.box(x,h,z,.72,.40,.75,col);m.box(x,h+.4,z,.42,.22,.44,0xa68555);
-  for(let j=0;j<3;j++)m.box(x,.75+j*.48,z+.565,.64,.18,.035,0x6a756b);m.box(x,.43,z+.65,1.15,.13,.35,0xb76349,2);
- }
- platform(m,.4,0,.6,3.6,1.05,0xc4a379);
- // Squirrel Park: stone pickle, pond, trees.
- pond(m,4.7,.08,2.2,1.05,.75,0x5e9f9e);m.cone(3.7,0,1.3,.48,.22,0xbab29a,8,.42);m.ellipsoid(3.7,.8,1.3,.24,.62,.24,0x939b75,8,5);
- trees(m,[[3,-.2],[5.5,.4],[5.8,2.9],[3.2,3.1]],'round',1.2);
-});
+ node('zootown',-4.5,0,3.5),node('main-street',.3,-.7,3.8),node('squirrel-park',4.3,1.7,2.2)
+],()=>{},undefined,[district,mainStreet,squirrelPark]);
