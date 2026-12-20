@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const dist=fileURLToPath(new URL('../dist/',import.meta.url));
 const requireCheck=(ok,msg)=>{if(!ok)throw Error(msg)};
 const manifest=JSON.parse(readFileSync(join(dist,'manifest.webmanifest'),'utf8'));
-requireCheck(manifest.display==='standalone'&&manifest.start_url==='./'&&manifest.scope==='./','Invalid install manifest');
+requireCheck(manifest.display==='fullscreen'&&manifest.orientation==='landscape'&&manifest.start_url==='./'&&manifest.scope==='./','Invalid install manifest');
 for(const icon of manifest.icons){
  const data=readFileSync(join(dist,icon.src)),[w,h]=icon.sizes.split('x').map(Number);
  requireCheck(data.readUInt32BE(16)===w&&data.readUInt32BE(20)===h,'Icon dimensions differ: '+icon.src);
@@ -16,4 +16,4 @@ const intended=files(dist).filter(p=>/\.(js|css|html|svg|webp|png|webmanifest)$/
 const missing=intended.map(p=>relative(dist,p).split(sep).join('/')).filter(p=>!urls.has(p));
 requireCheck(!missing.length,'Missing offline resources: '+missing.join(', '));
 const bytes=intended.reduce((n,p)=>n+statSync(p).size,0);
-console.log('Beta verified: '+intended.length+' precached files, '+(bytes/1e6).toFixed(1)+' MB, standalone manifest and install icons.');
+console.log('Beta verified: '+intended.length+' precached files, '+(bytes/1e6).toFixed(1)+' MB, fullscreen landscape manifest and install icons.');
