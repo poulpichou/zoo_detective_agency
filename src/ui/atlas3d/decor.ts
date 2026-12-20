@@ -1,15 +1,16 @@
 // Reusable low-poly scenery; do not add gameplay destinations or alter the world graph.
 import {Mesh,rand,rgb,line} from './mesh';
 import {ground,shore,wet,channelAt} from './geography';
+import {MAT} from './architectureMaterials';
 import {tree} from './regions/kit';
 import type {Vec3} from './math';
 export type TreeKind='pine'|'round'|'palm';
 export const GROVES:readonly (readonly [number,number,number,number,TreeKind])[]=[
- [-43,-9,5,17,'pine'],[-25,-10,4,12,'pine'],[-9,-13,4,10,'pine'],[7,-13,5,12,'pine'],
+ [-43,-22,5,19,'pine'],[-25,-23,4,16,'pine'],[-36,-13,5,23,'pine'],[-13,-24,5,16,'pine'],[-9,-13,4,10,'pine'],[7,-13,5,12,'pine'],
  [-36,-3,5,20,'round'],[-14,-4,5,18,'round'],[9,4,5,21,'round'],[-27,15,5,20,'round'],
  [-13,19,5,21,'palm'],[5,16,6,28,'palm'],[12,22,5,23,'palm'],[23,18,5,22,'palm'],
  [42,20,5,18,'palm'],[35,26,5,30,'palm'],[29,24,4,18,'palm'],[35,24,5,15,'palm'],[-45,26,2,5,'palm'],[-30,36,2,5,'palm'],
- [-38,28,4,10,'palm'],[-21,30,2,5,'palm']
+ [-38,28,4,10,'palm'],[-21,30,2,5,'palm'],[-42,0,4,19,'round'],[-5,9,5,19,'round'],[15,13,5,18,'round'],[24,10,4,19,'palm'],[42,14,4,19,'palm'],[45,-6,3,9,'palm']
 ];
 export const MESAS:readonly (readonly [number,number,number,number])[]=[
  [21,-9,2.7,2.1],[25,-16,3.2,2.7],[31,-20,2.7,2.0],[44,-19,3.0,2.2],[47,-9,2.9,3.3],[46,-3,2.3,1.8],[18,-2,2.0,1.5]
@@ -18,7 +19,7 @@ export const FIELDS:readonly (readonly [number,number,number,number,number])[]=[
  [-25,-2,3.2,2.15,-18],[-11,5,3,2.2,18],[-1,6,4.0,2.4,-13],[7,9,3.0,2.0,12],[-28,15,4,2.4,-12],[-5,-4,2.6,2,12]
 ];
 export function mesa(m:Mesh,x:number,z:number,r:number,h:number){
- const y=ground(x,z);m.cone(x,y-.11,z,r,h*.3,0xc3a16e,7,r*.77,8);m.cone(x,y+h*.3-.14,z,r*.78,h*.36,0xb58e5e,7,r*.58,8);m.cone(x,y+h*.66-.15,z,r*.6,h*.34,0xd7b57c,7,r*.40,8);
+ const y=ground(x,z);m.cone(x,y-.11,z,r,h*.3,0xc3a16e,7,r*.77,MAT.cliff);m.cone(x,y+h*.3-.14,z,r*.78,h*.36,0xb58e5e,7,r*.58,MAT.cliff);m.cone(x,y+h*.66-.15,z,r*.6,h*.34,0xd7b57c,7,r*.40,MAT.cliff);
 }
 export function field(m:Mesh,x:number,z:number,w:number,d:number,yaw:number){
  const a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),p=(u:number,v:number):Vec3=>{const xx=x+u*c+v*s,zz=z-u*s+v*c;return [xx,ground(xx,zz)+.035,zz]};

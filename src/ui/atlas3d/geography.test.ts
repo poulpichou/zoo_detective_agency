@@ -4,7 +4,7 @@ import {worldStops} from './model';
 import {bakeSurface,SURFACE_BOUNDS} from './terrainSurface';
 test('shared northern highlands, raised Bearstone and coastal underwater anchors',()=>{
  expect(rawGround(-18,-19)).toBeGreaterThan(2.5);
- expect(rawGround(-34,-16)).toBeGreaterThan(2.0);
+ expect(rawGround(-34,-29)).toBeGreaterThan(2.0);
  expect(rawGround(-5,-17)).toBeGreaterThan(2.0);
  expect(rawGround(34,17)).toBeGreaterThan(2.5);
  expect(rawGround(18,17)).toBeLessThan(2);
@@ -36,8 +36,20 @@ test('baked atlas preserves contrasting biome swatches and sea distance',()=>{
  const pixels=bakeSurface(source,n,size),b=SURFACE_BOUNDS;
  const at=(x:number,z:number)=>{const i=(Math.floor((z-b.top)/b.depth*size)*size+Math.floor((x-b.left)/b.width*size))*4;return pixels.slice(i,i+4)};
  expect(pixels.length).toBe(size*size*4);
- expect(at(-34,-16)[2]).toBeGreaterThan(200);
+ expect(at(-34,-29)[2]).toBeGreaterThan(200);
  expect(at(34,-9)[0]).toBeGreaterThan(200);
  expect(at(-5,17)[1]).toBeGreaterThan(at(-5,17)[0]);
- expect(at(64,42)[3]).toBe(255);expect(at(-34,-16)[3]).toBe(0);
+ expect(at(64,42)[3]).toBe(255);expect(at(-34,-29)[3]).toBe(0);
+});
+
+test('refined atlas places neighboring city pairs and the Acropolis plateau coherently',()=>{
+ const distance=(a:string,b:string)=>Math.hypot(worldStops[a][0]-worldStops[b][0],worldStops[a][2]-worldStops[b][2]);
+ expect(distance('snowflake','snowpeak')).toBeLessThan(distance('iceberg-bay','snowpeak'));
+ expect(worldStops['snowflake'][2]).toBeLessThan(-25);
+ expect(worldStops['marmot-hill'][1]).toBeLessThan(worldStops['pine-valley'][1]);
+ expect(worldStops['marmot-hill'][2]).toBeGreaterThan(worldStops['pine-valley'][2]);
+ expect(worldStops['acropolis'][1]).toBeGreaterThan(worldStops['bearstone-gate'][1]+.5);
+ expect(worldStops['acropolis'][0]).toBeCloseTo(worldStops['bearstone-gate'][0]);
+ expect(shore(-32.65,2.8)).toBeGreaterThan(0);
+ expect(distance('zootown','main-street')).toBeLessThan(6);
 });

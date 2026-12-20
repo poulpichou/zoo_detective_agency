@@ -31,9 +31,16 @@ function segment(a:Vec3,b:Vec3):Vec3[]{
  for(let i=0;i<=n;i++){const f=i/n,x=a[0]+(b[0]-a[0])*f,z=a[2]+(b[2]-a[2])*f,y=heightAt(x,z);points.push([x,y+.11,z])}
  return points;
 }
-function edgePoints(edge:Edge){
- const [a,b]=edge;return segment(worldStops[a],worldStops[b]);
+// One deterministic gentle bend per edge. Roads and travel previews share control points.
+function edgeControls(edge:Edge):Vec3[]{
+ const [a,b,mode]=edge,A=worldStops[a],B=worldStops[b],dx=B[0]-A[0],dz=B[2]-A[2],len=Math.hypot(dx,dz);
+ if(a==='main-street'&&b==='zootown'||b==='main-street'&&a==='zootown')return [A,[-32.65,0,2.8],B];
+ const amplitude=Math.min(1.9,len*.13),side=(a.charCodeAt(0)+b.charCodeAt(0))%2?1:-1;
+ const candidate=(sign:number):Vec3=>[(A[0]+B[0])/2-dz/Math.max(.001,len)*amplitude*sign,0,(A[2]+B[2])/2+dx/Math.max(.001,len)*amplitude*sign];
+ const p=candidate(side),q=candidate(-side),mid=mode==='sea'?p:shore(p[0],p[2])<=shore(q[0],q[2])?p:q;
+ return [A,mid,B];
 }
+export function edgePoints(edge:Edge){return smoothRoute(edgeControls(edge))}
 const adjacent=new Map<string,{to:string;edge:Edge;cost:number}[]>();
 for(const id of WORLD_IDS)adjacent.set(id,[]);
 for(const e of EDGES){const [a,b]=e,d=length(worldStops[a],worldStops[b]);adjacent.get(a)?.push({to:b,edge:e,cost:d});adjacent.get(b)?.push({to:a,edge:e,cost:d})}
@@ -45,7 +52,7 @@ export function worldRoute(from:string|null,to:string):Vec3[]{
  }
  if(!prev.has(to))return [];
  const route:Vec3[]=[worldStops[to]];let id=to;
- while(id!==from){const step=prev.get(id)!;route.unshift(worldStops[step.from]);id=step.from}
+ while(id!==from){const step=prev.get(id)!,controls=edgeControls(step.edge);if(step.edge[0]!==step.from)controls.reverse();route.unshift(...controls.slice(0,-1));id=step.from}
  return smoothRoute(route);
 }
 // Round the actual junctions before terrain sampling, keeping the endpoints and the graph.
@@ -90,6 +97,6 @@ export function assembleWorld(){
    mesh.append(placed.mesh,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:landmark.id,triangles:placed.mesh.triangles});
   }
  }
- const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3],[worldStops['snowflake'],3.1],[worldStops['snowpeak'],2.2],[worldStops['iceberg-bay'],2.0],[worldStops['pine-valley'],2.0],[worldStops['marmot-hill'],1.2],[worldStops['penguin-port'],2.0],[worldStops['zootown'],3.4],[worldStops['main-street'],3.1],[worldStops['squirrel-park'],2.4]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
+ const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3],[worldStops['snowflake'],3.1],[worldStops['snowpeak'],2.2],[worldStops['iceberg-bay'],2.0],[worldStops['pine-valley'],2.0],[worldStops['marmot-hill'],1.2],[worldStops['penguin-port'],2.0],[worldStops['zootown'],3.4],[worldStops['main-street'],3.1],[worldStops['squirrel-park'],2.4],[worldStops['acropolis'],3.1],[worldStops['oasis-town'],2.6],[worldStops['dino-valley'],2.3],[worldStops['lions-rock'],2.5]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
  const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3)};
 }

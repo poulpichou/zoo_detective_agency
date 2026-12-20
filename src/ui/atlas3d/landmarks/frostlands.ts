@@ -42,13 +42,13 @@ export const snowflake:Landmark={id:'snowflake',reference:'assets/cities/snowfla
   // Simple oval bun and sausage sign, visible from the map without text.
   m.ellipsoid(0,.94,.34,.25,.085,.045,0xd8a34f,8,3,undefined,MAT.plaster);
   m.ellipsoid(0,.96,.38,.19,.038,.024,0xa74f36,8,3,undefined,MAT.plaster);
- },[.92,.93],0xbbc7c9),
- part('players-locker-room',1.94,.91,m=>{snowyCabin(m,.82,.74,.65);for(const s of [-1,1])frontBar(m,[-.20,.80+.08*s,.40],[.20,.80-.08*s,.40],.025,0xf3d38c,MAT.timber);lamp(m,.47,.39,.35)},[.99,.91],0xbbc7c9),
+ },[.92,.93],0xbbc7c9,-15),
+ part('players-locker-room',1.94,.91,m=>{snowyCabin(m,.82,.74,.65);for(const s of [-1,1])frontBar(m,[-.20,.80+.08*s,.40],[.20,.80-.08*s,.40],.025,0xf3d38c,MAT.timber);lamp(m,.47,.39,.35)},[.99,.91],0xbbc7c9,15),
  part('snowy-chalets',-1.00,-1.33,m=>{
   m.box(0,0,0,1.1,.80,.65,0xa87b50,MAT.timber);roof(m,0,.80,0,1.1,.65,.40,snow,MAT.plaster);
   for(const x of [-.33,0,.33])window(m,x,.38,.345,.19,.25);
   m.box(-.36,.80,-.07,.12,.38,.14,stone,MAT.stone);pine(m,.75,-.03,.95);pine(m,-.76,-.10,1.10);
- },[1.25,.87],0xb6c5c9),
+ },[1.25,.87],0xb6c5c9,-12),
  part('stone-bridge',.89,-1.32,m=>{
   m.box(0,0,0,1.36,.16,.49,stone,MAT.stone);
   for(const z of [-.25,.25]){m.box(0,.16,z,1.40,.10,.075,0xc2ccd0,MAT.stone);for(const x of [-.58,.58])m.box(x,.16,z,.12,.16,.13,snow,MAT.plaster)}
@@ -101,9 +101,7 @@ export const pineValley:Landmark={id:'pine-valley',reference:draft,parts:[
   m.box(0,0,0,1.37,.90,1.05,0x92998c,MAT.stone);roof(m,0,.90,0,1.42,1.10,.39,0x596f6e,MAT.slate);
   for(const x of [-.79,.79]){m.box(x,0,0,.49,1.42,.79,0xa0a697,MAT.stone);m.box(x,1.40,0,.59,.12,.90,0x9daba2,MAT.stone);for(const z of [-.34,.34])for(const u of [-.21,.21])m.box(x+u,1.52,z,.17,.21,.16,0x9daba2,MAT.stone);m.box(x,.93,.41,.10,.28,.035,0x505d59,MAT.metal)}
   archPanel(m,0,.02,.55,.39,.69,0x564636,0xb9b8a4,MAT.panel,.07);
- },[2.15,1.19],0x9ba79c),
- part('berry-bakery',1.54,.81,m=>{snowyCabin(m,.73,.66,.60,0xb18b5c);disk(m,0,.79,.37,.13,0x8b687f,MAT.plaster,8)},[.85,.78],0xa7b9a4),
- part('highland-pines',-1.17,.79,m=>{for(const [x,z,h] of [[-.25,-.15,1.1],[.22,.17,.83],[.31,-.25,.96]])pine(m,x,z,h)})
+ },[2.15,1.19],0x9ba79c)
 ]};
 export const marmotHill:Landmark={id:'marmot-hill',reference:draft,parts:[
  part('burrow-mouth',0,.20,m=>{

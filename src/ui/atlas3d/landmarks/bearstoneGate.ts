@@ -1,6 +1,7 @@
 import {part,type Landmark} from './types';
-import {archPanel,banner,pillar,stairs,disk,frontBar} from './kit';
+import {archPanel,banner,pillar,stairs,disk,roof} from './kit';
 import {cliff,tree} from '../regions/kit';
+import type {Vec3} from '../math';
 import {Mesh,rgb} from '../mesh';
 import {MAT} from '../architectureMaterials';
 // Scale-independent carved knight: stone helmet, round ears, muzzle, layered armour, shield.
@@ -24,13 +25,19 @@ function knight(m:Mesh,x:number,y:number,z:number,s:number,variant=0){
 }
 export const bearstoneGate:Landmark={id:'bearstone-gate',reference:'assets/cities/bearstone-gate.webp',parts:[
  part('carved-cliff',0,-.79,m=>{
-  // Contiguous rock face, five guardian silhouettes (one dominant), arch and relief stonework.
-  for(const [x,z,w,h,d,c] of [[-1.80,-.23,1.87,2.65,1.56,0x999a85],[-.68,-.55,2.38,3.15,1.57,0xaaa68e],[.67,-.52,2.19,3.10,1.65,0x9e9c85],[1.85,-.24,1.76,2.66,1.49,0xa69e86]] as const)cliff(m,x,0,z,w,h,d,c,MAT.cliff);
-  for(const d of [-1,1])m.box(d*.77,.0,.51,.32,1.32,.61,0xbcb198,9);
-  m.box(0,1.34,.15,1.52,.47,.77,0xb4aa92,9);archPanel(m,0,.08,.84,1.20,1.49,0x3c3329,0xbab399,1,.20);
-  // Place the carvings within the rock front, not freestanding on top of a box.
-  knight(m,0,1.48,.44,1.36,1);knight(m,-1.19,.82,.40,.83,0);knight(m,1.19,.82,.40,.82,2);knight(m,-2.05,.55,.29,.69,2);knight(m,2.05,.55,.29,.69,1);
-  for(const d of [-1,1]){pillar(m,d*.92,.0,.87,.22,1.38,0xb9af93);banner(m,d*.92,.70,1.02,.26,.50,0x49835a)}
+  // Open rock portal: sides and lintel are volumetric, with a real passage between them.
+  for(const [x,z,w,h,d,c] of [[-1.8,-.26,1.9,2.65,1.85,0x999a85],[1.8,-.26,1.9,2.65,1.85,0xa69e86],[-1.08,-.52,1.10,2.90,2.0,0xaaa68e],[1.08,-.52,1.10,2.90,2.0,0x9e9c85]] as const)cliff(m,x,0,z,w,h,d,c,MAT.cliff);
+  const r=.65,top=.83;
+  for(let i=0;i<10;i++){const a=i*Math.PI/10,b=(i+1)*Math.PI/10,pt=(t:number,rr:number,z:number):Vec3=>[rr*Math.cos(t),top+rr*Math.sin(t),z];
+   const tint=rgb(i%2?0xb0aa91:0xa49e88);m.quad(pt(a,r,.87),pt(a,r+.36,.74),pt(b,r+.36,.74),pt(b,r,.87),tint,MAT.cliff);m.quad(pt(a,r,.87),pt(b,r,.87),pt(b,r,-.88),pt(a,r,-.88),rgb(0x817c6a),MAT.cliff);
+  }
+  m.box(0,1.49,-.35,1.72,.58,2.20,0xaaa18b,MAT.cliff);
+  for(const d of [-1,1])m.box(d*.79,0,.02,.28,.91,1.80,0xa6a089,MAT.cliff);
+  // Steps begin in the actual aperture and climb towards the shared Acropolis plateau.
+  stairs(m,0,-3.4,1.20,4.20,.72,12);
+  knight(m,0,1.84,.39,1.25,1);knight(m,-1.31,.73,.48,.78,0);knight(m,1.31,.73,.48,.78,2);
+  for(const d of [-1,1]){pillar(m,d*.96,0,.91,.18,1.17,0xb9af93);banner(m,d*.96,.56,1.02,.23,.46,0x49835a)}
+
  },[5.00,2.13],0xa39c85),
  part('sacred-stairway',0,.85,m=>{
   stairs(m,0,-.42,1.55,1.16,.27,7);
@@ -50,4 +57,17 @@ export const bearstoneGate:Landmark={id:'bearstone-gate',reference:'assets/citie
   for(let i=0;i<3;i++)m.cone(-.25+i*.25,.43,-.20,.07,.16,0xc99c52,7,.10,MAT.brass);
   for(const [x,z] of [[-.45,.32],[.42,.34]])m.ellipsoid(x,.10,z,.19,.11,.14,0x82994e,7,3,0xd09776,0);
  },[1.10,.9],0xa89d83)
+]};
+
+// Five temples on the same continuous terrain as Bearstone Gate, individually movable.
+export const acropolis:Landmark={id:'acropolis',reference:'doc/world-consolidation.md',parts:[
+ ...([[0,-.62,1.15],[-1.36,-.54,.84],[1.36,-.54,.84],[-.84,.70,.76],[.84,.70,.76]] as const).map(([x,z,s],i)=>part('temple-'+(i+1),x,z,m=>{
+  m.box(0,0,0,1.08*s,.14*s,.91*s,0xb5ad91,MAT.paving);
+  m.box(0,.15*s,-.03*s,.74*s,.79*s,.63*s,0xc6bda2,MAT.stone);
+  for(const d of [-1,1])pillar(m,d*.39*s,.13*s,.38*s,.11*s,.84*s,0xd1c8ae);
+  archPanel(m,0,.19*s,.31*s,.28*s,.54*s,0x615e51,0xc4b89b,MAT.carvedStone,.06*s);
+  m.box(0,.95*s,0,1.05*s,.13*s,.85*s,0xc0b69a,MAT.stone);
+  m.cone(0,1.08*s,0,.64*s,.43*s,0xbaad8e,4,.12*s,MAT.carvedStone);
+  stairs(m,0,.52*s,.49*s,.30*s,.14*s,3);
+ },[1.15*s,1.25*s],0xb8ac90,i%2?7:-7))
 ]};

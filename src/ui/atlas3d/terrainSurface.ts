@@ -2,7 +2,7 @@
 // Moving a region in layout.ts also moves its corresponding biome center.
 import {PLACEMENTS} from './layout';
 import {shore,marsh} from './geography';
-export const SURFACE_BOUNDS={left:-66,top:-44,width:132,depth:88} as const;
+export const SURFACE_BOUNDS={left:-66,top:-54,width:132,depth:98} as const;
 export const SURFACE_MASK_SIZE=256;
 export type BiomeWeights=readonly [number,number,number,number]; // meadow, snow, sand, tropical
 const smooth=(a:number,b:number,x:number)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};

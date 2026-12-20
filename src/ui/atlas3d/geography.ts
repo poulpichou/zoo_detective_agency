@@ -17,8 +17,8 @@ export function rawGround(x:number,z:number){
  const d=shore(x,z),base=d<-1.1?.42:Math.max(-.68,.42-(d+1.1)*.48);
  if(d>=.1)return base;
  const u=x+1.8*Math.sin(z*.18)+.75*Math.sin(z*.63+x*.16),v=z+2.2*Math.sin(x*.15)+.65*Math.cos(x*.55);
- const northern=2.6*hill(u,v,-29,-20,25,13)+1.5*hill(u,v,-4,-20,19,11)+.70*hill(u,v,14,-18,10,8);
- const southeast=3.2*hill(u,v,36,21,18,19)+.45*hill(u,v,25,25,11,10);
+ const northern=Math.max(2.6*hill(u,v,-29,-20,25,13),2.65*hill(u,v,-32,-30,21,14))+1.5*hill(u,v,-4,-20,19,11)+.70*hill(u,v,14,-18,10,8);
+ const southeast=3.2*hill(u,v,36,21,18,19)+.45*hill(u,v,25,25,11,10)+1.48*hill(x,z,29.65,11.8,4.9,4.2)+1.40*hill(x,z,39.9,-10.85,4.5,3.4);
  const detail=(.10*Math.sin(u*.53)*Math.cos(v*.39)+.10*Math.sin(u*.24+v*.31))*smooth(.1,1.1,northern+southeast);
  // Inland gradients slope into the lowlands, coastal cliffs retain height until the final few units.
  const coast=-d,high=northern*smooth(.1,5.8,coast)+southeast*smooth(.05,1.75+.40*Math.sin(x*.66+z*.3),coast);

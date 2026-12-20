@@ -18,7 +18,7 @@ export function tree(m:Mesh,x:number,y:number,z:number,h=1,kind:'pine'|'round'|'
  m.box(x,y-.05,z,h*.12,h*.67,h*.12,0x775635,2);
  if(kind==='pine'){m.cone(x,y+h*.26,z,h*.32,h*.78,0x3f754b,6,0,0);m.cone(x,y+h*.56,z,h*.24,h*.68,0x538653,6,0,0)}
  else if(kind==='palm'){for(let i=0;i<5;i++){const a=i*2*Math.PI/5,tip:Vec3=[x+Math.cos(a)*h*.6,y+h*.76,z+Math.sin(a)*h*.6],root:Vec3=[x,y+h,z];const side:Vec3=[x+Math.cos(a+.65)*h*.31,y+h*.99,z+Math.sin(a+.65)*h*.31];m.tri(root,side,tip,rgb(0x578f47),0);m.tri(root,tip,[x+Math.cos(a-.65)*h*.31,y+h*.97,z+Math.sin(a-.65)*h*.31],rgb(0x3a6b37),0)}}
- else m.ellipsoid(x,y+h*.82,z,h*.39,h*.46,h*.39,0x618d43,6,4,0x53833e,0);
+ else m.ellipsoid(x,y+h*.82,z,h*.39,h*.46,h*.39,0x618d43,6,3,0x53833e,0);
 }
 export function trees(m:Mesh,coords:readonly (readonly [number,number])[],kind:'pine'|'round'|'palm'='round',height=1,y=0){coords.forEach(([x,z],i)=>tree(m,x,y,z,height*(.8+rand(i+32)*.45),kind))}
 export function arch(m:Mesh,x:number,y:number,z:number,w=1.6,h=1.3,frame=0xb4a68e,closed=false){

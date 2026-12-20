@@ -6,7 +6,7 @@ export const atlasCities=[
  ['iron-gate','Iron Gate','Iron Hollow'],['iron-mine','Iron Mine','Iron Hollow'],['toyforge','Toyforge','Iron Hollow'],['kangaroo-springs','Kangaroo Springs','Iron Hollow'],
  ['pumpkin-hollow','Pumpkin Hollow','The Deadlands'],
  ['oasis-town','Oasis Town','Golden Dunes'],['dino-valley','Dino Valley','Golden Dunes'],
- ['lions-rock',"Lion's Rock",'The Valley'],
+ ['lions-rock',"Desert's Bird",'Golden Dunes'],
  ['tropico','Tropico','Mango Jungle'],['banana-falls','Banana Falls','Mango Jungle'],['canopy-city','Canopy City','Mango Jungle'],['panda-village','Panda Village','Mango Jungle'],
  ['freiroom','freiroom','The Valley'],['sneaker-city','Sneaker City','The Valley'],['music-town','Music Town','The Valley'],['honey-hollow','Honey Hollow','The Valley'],['woodwork','Woodwork','The Valley'],
  ['zootown','District','Grand Central'],['main-street','Main Street','Grand Central'],['squirrel-park','Squirrel Park','Grand Central'],

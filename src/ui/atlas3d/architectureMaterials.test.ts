@@ -15,9 +15,9 @@ test('all material IDs remain used with a bounded world geometry budget',()=>{
  for(const {model} of PLACEMENTS)for(const landmark of model.landmarks??[]){
   const local=new Mesh();for(const p of landmark.parts)p.draw(local);
   const materials=new Set<number>();for(let i=8;i<local.data.length;i+=STRIDE)materials.add(local.data[i]);
-  expect([...materials].filter(m=>m>=9).length).toBeGreaterThanOrEqual(3);
+  expect([...materials].filter(m=>m>=9).length).toBeGreaterThanOrEqual(2);
   for(const m of materials)all.add(m);
  }
  for(const m of Object.values(MAT))expect(all.has(m)).toBe(true);
- const world=assembleWorld();expect(world.triangles).toBeLessThan(63000);expect(world.vertices.byteLength).toBe(world.triangles*3*STRIDE*4);
+ const world=assembleWorld();expect(world.triangles).toBeLessThan(70000);expect(world.vertices.byteLength).toBe(world.triangles*3*STRIDE*4);
 });

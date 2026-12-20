@@ -18,11 +18,11 @@ function lookAt(eye:Vec3,target:Vec3){
 function perspective(aspect:number){const f=1/tanHalf,near=.5,far=1500,nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0])}
 export function clampCamera(c:Camera3D):Camera3D{
  const zoom=clamp(c.zoom,.8,6),f=Math.max(0,Math.min(1,(zoom-1)/1.25));
- return {zoom,yaw:((c.yaw%360)+360)%360,pitch:clamp(c.pitch,28,82),x:f?clamp(c.x,-55*f,55*f):0,z:f?clamp(c.z,-36*f,36*f):0};
+ return {zoom,yaw:((c.yaw%360)+360)%360,pitch:clamp(c.pitch,28,82),x:f?clamp(c.x,-55*f,55*f):0,z:f?clamp(c.z,-48*f,36*f):0};
 }
 function cameraDistance(c:Camera3D,v:Viewport){
  const aspect=Math.max(1,v.width)/Math.max(1,v.height),a=c.yaw*rad,cs=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a));
- const width=120*cs+80*sn,depth=120*sn+80*cs;
+ const width=120*cs+94*sn,depth=120*sn+94*cs;
  return Math.max(width/aspect,(depth*Math.sin(c.pitch*rad)+12))*1.20/(2*tanHalf*c.zoom);
 }
 export function cameraMatrix(camera:Camera3D,v:Viewport,motion:Motion={x:0,y:0}){

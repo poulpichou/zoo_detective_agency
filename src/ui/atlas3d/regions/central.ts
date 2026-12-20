@@ -15,5 +15,5 @@ export const valley=region('valley',[
  trees(m,[[-8,1],[-5,-2],[2,-1],[4,5],[5,-5],[8,2],[-4,3]],'round',1.1);
 },undefined,[musicTown]);
 export const capital=region('grand-central',[
- node('zootown',-4.5,0,3.5),node('main-street',.3,-.7,3.8),node('squirrel-park',4.3,1.7,2.2)
+ node('zootown',-4.2,0,3.8),node('main-street',-.1,-.7,4.2),node('squirrel-park',4.3,1.7,2.2)
 ],()=>{},undefined,[district,mainStreet,squirrelPark]);

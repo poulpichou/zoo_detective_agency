@@ -5,20 +5,20 @@ import {rgb} from '../mesh';
 import {MAT} from '../architectureMaterials';
 export const pandaVillage:Landmark={id:'panda-village',reference:'assets/cities/panda-village.webp',parts:[
  part('sushi-house',-.56,-.12,m=>{
-  cabin(m,1.05,.83,.74,0xc7a271,0x626e50);
+  cabin(m,1.05,.83,.74,0xc7a271,0xb69a54,true);
   m.box(0,.32,.455,.56,.19,.045,0xe0c692,MAT.panel);for(const x of [-.15,.15]){m.box(x,.36,.487,.22,.08,.025,0xc46f42,11);m.box(x,.32,.49,.22,.045,.025,0xf0dfb2,11)}
   for(const x of [-.38,.38])m.ellipsoid(x,.64,.49,.07,.095,.065,0xeac16a,6,3,undefined,MAT.brass);
- },[1.20,1.18],0xa3906b),
+ },[1.20,1.18],0xa3906b,25),
  part('peanut-workshop',1.2,1.02,m=>{
-  cabin(m,1.05,.85,.78,0xb58b51,0x9e7248,true);m.ellipsoid(0,1.19,.34,.23,.13,.07,0xd0a367,8,4);m.ellipsoid(.18,1.14,.34,.17,.10,.07,0xd5b47b,8,4);
+  cabin(m,1.05,.85,.78,0xb58b51,0xb69a54,true);m.ellipsoid(0,1.19,.34,.23,.13,.07,0xd0a367,8,4);m.ellipsoid(.18,1.14,.34,.17,.10,.07,0xd5b47b,8,4);
   m.cone(.35,.78,-.22,.11,.44,0x9d7145,7,.09,14);m.box(.32,.15,.52,.27,.17,.20,0xc9a367,11);
- },[1.20,1.21],0xa48f60),
+ },[1.20,1.21],0xa48f60,-28),
  part('market',1.20,-.65,m=>{
   m.box(0,.03,0,1.10,.18,.77,0xa9814d,11);for(const x of [-.47,.47])for(const z of [-.30,.30])m.box(x,.20,z,.057,.73,.057,0x9d7543,11);
-  roof(m,0,.92,0,1.16,.84,.31,0xd4b66e,12,true);m.box(0,.38,.34,1.0,.16,.24,0xa47a42,11);
+  roof(m,0,.92,0,1.16,.84,.31,0xbba05a,12,true);m.box(0,.38,.34,1.0,.16,.24,0xa47a42,11);
   for(const [x,c] of [[-.33,0x9eb64f],[0,0xe9b55f],[.32,0xca7745]] as const)m.ellipsoid(x,.58,.33,.125,.09,.10,c,6,3);
   m.box(0,.70,.35,.57,.12,.055,0xd5bd87,11);m.box(0,.76,.49,.93,.08,.22,0x9a5942,11);
- },[1.25,1.05],0xa88e62),
+ },[1.25,1.05],0xa88e62,16),
  part('treehouses',.24,-1.9,m=>{
   for(const x of [-.64,.62]){
    m.box(x,0,0,.16,1.54,.17,0x745c38,MAT.bark);m.ellipsoid(x,1.66,-.12,.69,.66,.58,0x719545,8,4,0x5b853e,0);

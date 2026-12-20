@@ -24,7 +24,7 @@ export function makeTerrain(){
   if(d>-.35&&d<2.5&&height<.25){const near=Math.max(0,Math.min(1,(d+.35)/2.85)),c2=mix(rgb(0x67b7bc),water,near);m.tri([a[0],.009,a[2]],[b[0],.009,b[2]],[c[0],.009,c[2]],c2,6,true)}
  };
  // Reuse grid points: more relief and water, still a single static mesh.
- const nx=Math.ceil(130/step),nz=Math.ceil(84/step),grid=Array.from({length:nx+1},(_,i)=>Array.from({length:nz+1},(_,j)=>p(-65+i*step,-42+j*step)));
+ const nx=Math.ceil(130/step),nz=Math.ceil(94/step),grid=Array.from({length:nx+1},(_,i)=>Array.from({length:nz+1},(_,j)=>p(-65+i*step,-52+j*step)));
  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=grid[i][j],b=grid[i][j+1],c=grid[i+1][j+1],d=grid[i+1][j];face(a,b,c,i*63+j);face(a,c,d,i*63+j+2000)}
  for(let r=0;r<RIVERS.length;r++){
   const samples=riverSamples(RIVERS[r]);
@@ -35,6 +35,6 @@ export function makeTerrain(){
    if(drop>.23&&i%2===0){const c=edges[i][0],d=edges[i][1];m.quad([c[0],c[1]+.025,c[2]],[d[0],d[1]+.025,d[2]],[d[0]+.10,d[1]+.035,d[2]+.08],[c[0]+.10,c[1]+.035,c[2]+.08],rgb(0xe8f5e9),3,true)}
   }
  }
- for(let i=0;i<45;i++){const x=-48+rand(i+21)*27,z=-34+rand(i+700)*6;if(shore(x,z)>1.0)m.cone(x,-.05,z,.23+rand(i+44)*.42,.14,0xd2e0dc,5,.32)}
+ for(let i=0;i<45;i++){const x=-48+rand(i+21)*27,z=-48+rand(i+700)*6;if(shore(x,z)>1.0)m.cone(x,-.05,z,.23+rand(i+44)*.42,.14,0xd2e0dc,5,.32)}
  return m;
 }

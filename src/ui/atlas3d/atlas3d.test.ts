@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest';
 import {atlasCities} from '../../world/atlas';
 import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D} from './math';
-import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt,smoothRoute} from './model';
+import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt,smoothRoute,edgePoints} from './model';
 import {PLACEMENTS} from './layout';
 import {Mesh,STRIDE,transform,inverseXZ} from './mesh';
 import {layoutAtlasLabels} from './labelLayout';
@@ -33,7 +33,7 @@ test('complete map fits default landscape across four cardinal orientations',()=
 test('camera has real height, full orbit, bounded pitch/zoom and pan',()=>{
  const size={width:844,height:390},matrix=cameraMatrix(DEFAULT_CAMERA,size);
  expect(project3D([0,5,0],matrix,size).y).toBeLessThan(project3D([0,0,0],matrix,size).y);
- expect(clampCamera({x:100,z:-100,zoom:100,yaw:560,pitch:100})).toEqual({x:55,z:-36,zoom:6,yaw:200,pitch:82});
+ expect(clampCamera({x:100,z:-100,zoom:100,yaw:560,pitch:100})).toEqual({x:55,z:-48,zoom:6,yaw:200,pitch:82});
  expect(clampCamera({...DEFAULT_CAMERA,yaw:-20,pitch:0}).yaw).toBe(340);
  expect(orbit3D(DEFAULT_CAMERA,100,50).pitch).toBe(59);
  expect(pan3D({...DEFAULT_CAMERA,zoom:3},100,50,size).x).toBeLessThan(0);
@@ -58,3 +58,9 @@ test('labels prioritize the selected pin and do not overlap',()=>{
 test('missing WebGL falls back to the original map',()=>expect(()=>createAtlasRenderer({getContext:()=>null} as unknown as HTMLCanvasElement)).toThrow('WebGL unavailable'));
 
 test('route rounding retains endpoints and rounds a right angle',()=>{const a=[-4,1,0] as const,b=[0,1,0] as const,c=[0,1,4] as const;const p=smoothRoute([a,b,c]);expect(p[0].slice(0,1)).toEqual(a.slice(0,1));expect(p.at(-1)![2]).toBe(c[2]);expect(p.length).toBeGreaterThan(3);expect(p.some(v=>v[0]<0&&v[2]>0)).toBe(true);expect(p.some(v=>v[0]===0&&v[2]===0)).toBe(false)});
+
+test('road and direct travel share a curved path rather than a straight city chord',()=>{
+ const a=worldStops['snowflake'],b=worldStops['pine-valley'],points=edgePoints(['snowflake','pine-valley']);
+ expect(points.some(p=>Math.abs((p[0]-a[0])*(b[2]-a[2])-(p[2]-a[2])*(b[0]-a[0]))>.1)).toBe(true);
+ expect(worldRoute('snowflake','pine-valley')).toEqual(points);
+});
