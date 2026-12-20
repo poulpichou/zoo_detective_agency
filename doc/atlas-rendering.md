@@ -25,3 +25,5 @@ Family approved a deliberately simple experiment, not a full-world conversion. S
 
 ## P3.26 full 3D world
 The physically validated regional pilot has grown into a separate modular 3D world for free exploration. See [atlas-3d-world.md](atlas-3d-world.md) for the independent base, 11 model placements, all 35 anchors, material atlas, orbit controls, performance budget and removal instructions. The painted V2 atlas is unchanged, still used for cases and as a fallback.
+
+P3.27 adds full-color hand-painted terrain swatches and a generated soft biome mask to the separate true 3D renderer; default pitch is 48°. Texture placement follows region positions, geometry is unchanged, original 2D artwork and gameplay remain unchanged. See atlas-3d-world.md.

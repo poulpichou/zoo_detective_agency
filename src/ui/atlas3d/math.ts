@@ -3,7 +3,7 @@ export type Vec3=readonly [number,number,number];
 export type Camera3D={x:number;z:number;zoom:number;yaw:number;pitch:number};
 export type Viewport={width:number;height:number};
 export type Motion={x:number;y:number};
-export const DEFAULT_CAMERA:Camera3D={x:0,z:0,zoom:1,yaw:0,pitch:55};
+export const DEFAULT_CAMERA:Camera3D={x:0,z:0,zoom:1,yaw:0,pitch:48};
 const rad=Math.PI/180,tanHalf=Math.tan(40*rad/2);
 export const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
 export const sub=(a:Vec3,b:Vec3):Vec3=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];

@@ -35,7 +35,7 @@ test('camera has real height, full orbit, bounded pitch/zoom and pan',()=>{
  expect(project3D([0,5,0],matrix,size).y).toBeLessThan(project3D([0,0,0],matrix,size).y);
  expect(clampCamera({x:100,z:-100,zoom:100,yaw:560,pitch:100})).toEqual({x:55,z:-36,zoom:6,yaw:200,pitch:82});
  expect(clampCamera({...DEFAULT_CAMERA,yaw:-20,pitch:0}).yaw).toBe(340);
- expect(orbit3D(DEFAULT_CAMERA,100,50).pitch).toBe(66);
+ expect(orbit3D(DEFAULT_CAMERA,100,50).pitch).toBe(59);
  expect(pan3D({...DEFAULT_CAMERA,zoom:3},100,50,size).x).toBeLessThan(0);
  expect(project3D(worldLabels['toyforge'],cameraMatrix({...DEFAULT_CAMERA,yaw:180},size),size)).not.toEqual(project3D(worldLabels['toyforge'],matrix,size));
 });

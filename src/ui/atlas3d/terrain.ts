@@ -27,7 +27,7 @@ export function makeTerrain(){
   const x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3,d=shore(x,z),height=(a[1]+b[1]+c[1])/3;
   if(Math.max(a[1],b[1],c[1])<-.44)return;
   const tint=d>-.95?mix(rgb(0xd1bb83),biome(x,z),Math.max(0,Math.min(1,(-d-.1)/.95))):biome(x,z);
-  m.tri(a,b,c,mix(tint,rgb(0xc8c2a1),rand(i)*.035),d>-.95?1:0);
+  m.tri(a,b,c,mix(tint,rgb(0xc8c2a1),rand(i)*.035),4);
   if(d>-.35&&d<2.5&&height<.25){const near=Math.max(0,Math.min(1,(d+.35)/2.85)),c2=mix(rgb(0x67b7bc),water,near);m.tri([a[0],.009,a[2]],[b[0],.009,b[2]],[c[0],.009,c[2]],c2,3,true)}
  };
  for(let x=-65;x<65;x+=step)for(let z=-42;z<42;z+=step){const a=p(x,z),b=p(x,z+step),c=p(x+step,z+step),d=p(x+step,z),i=x*63+z;face(a,b,c,i);face(a,c,d,i+2000)}
