@@ -1,6 +1,6 @@
 import {cross,dot,sub,unit,type Vec3} from './math';
 export type Tint=Vec3;
-export type Material=0|1|2|3|4|5|6|7|8; // grass, masonry, wood, water, painted terrain, foothills, sea, rivers, sandstone
+export type Material=0|1|2|3|4|5|6|7|8|9|10|11|12|13|14; // grass, masonry, wood, water, painted terrain, foothills, sea, rivers, sandstone, ashlar, roof, timber, thatch, paving, metal
 export const STRIDE=9;
 export const rgb=(hex:number):Tint=>[(hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255];
 export const mix=(a:Vec3,b:Vec3,t:number):Vec3=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
@@ -14,7 +14,7 @@ export class Mesh{
  tri(a:Vec3,b:Vec3,c:Vec3,tint:Tint,material:Material=1,unlit=false){
   const n=unit(cross(sub(b,a),sub(c,a))),light=unlit?1:.69+.31*Math.max(0,dot(n,shade));
   // Coarse repeating local coordinates give the painted detail consistent physical scale.
-  const top=Math.abs(n[1])>.55,side=Math.abs(n[0])>Math.abs(n[2]),scale=material===3?.20:material===8?.88:material===0||material>=4?.36:.60;
+  const top=Math.abs(n[1])>.55,side=Math.abs(n[0])>Math.abs(n[2]),scale=material>=9?1:material===3?.20:material===8?.88:material===0||material>=4?.36:.60;
   for(const p of [a,b,c])this.data.push(...p,tint[0]*light,tint[1]*light,tint[2]*light,(top?p[0]:side?p[2]:p[0])*scale,(top?p[2]:p[1])*scale,material);
  }
  quad(a:Vec3,b:Vec3,c:Vec3,d:Vec3,tint:Tint,material:Material=1,unlit=false){this.tri(a,b,c,tint,material,unlit);this.tri(a,c,d,tint,material,unlit)}

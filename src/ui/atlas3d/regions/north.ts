@@ -1,3 +1,4 @@
+import {ironGate} from '../landmarks/ironGate';
 import {region,node} from './types';
 import {house,arch,tower,pond,trees,ridge,ridgeHeight,cliff,rails,platform} from './kit';
 // Each region uses local coordinates; changing its world placement never edits these meshes.
@@ -20,15 +21,7 @@ export const frost=region('frostlands',[
 const ironPeaks=[[-6,-3.9,5.8,3.0,2.5],[-1,-4.5,6.8,3.2,2.9],[4,-4.2,6.4,3.0,2.6],[7,-3.2,4.5,2.1,2.3]] as const;
 const ih=(x:number,z:number)=>ridgeHeight(ironPeaks,x,z);
 export const iron=region('iron-hollow',[
- node('toyforge',-5.8,.2,2.3,ih(-5.8,.2)),node('iron-gate',-.4,.4,2.7,ih(-.4,.4)),node('iron-mine',5,.25,2.2,ih(5,.25))
+ node('toyforge',-5.8,.2,2.3,ih(-5.8,.2)),node('iron-gate',-.4,.4,3.9,ih(-.4,.4)),node('iron-mine',5,.25,2.2,ih(5,.25))
 ],m=>{
- ridge(m,ironPeaks,[-12,12,-12,.95],false);for(const [x,z,w,h,trim,closed] of [[-.4,.4,2.55,1.85,0xb19a73,true]] as const){const y=ih(x,z);arch(m,x,y,z,w,h,trim,closed);cliff(m,x-w*.8,y-.2,z-.45,.8,1.45,.9);cliff(m,x+w*.8,y-.2,z-.45,.8,1.5,.9)}
- // Single monumental iron door and visible vertical elevator shaft beside it.
- const x=-.4,z=.4,y=ih(x,z),ex=x-2.35;
- m.box(x,y+.04,z+.23,2.32,1.75,.12,0x735036,2);
- for(const d of [-1,1]){m.box(x+d*.55,y+.25,z+.32,.12,1.35,.10,0xc79147,2);m.box(ex+d*.43,y,z,.13,3.45,.42,0x8c6946,2)}
- for(let i=0;i<4;i++)m.box(ex,y+.45+i*.78,z,.98,.13,.35,0xbc9153,2);
- m.box(ex,y+.65,z+.12,.79,.78,.65,0xa07747,2);m.cone(ex,y+3.44,z,.60,.24,0xa88443,8,.5,2);
- m.ellipsoid(x,y+2.58,z+.28,.48,.48,.13,0xc89b4f,10,4);for(let i=0;i<10;i++){const a=i*Math.PI/5;m.box(x+.43*Math.cos(a),y+2.54+.43*Math.sin(a),z+.29,.14,.15,.18,0xa17b3b,2)}
-
-},ih);
+ ridge(m,ironPeaks,[-12,12,-12,.95],false);
+},ih,[ironGate]);

@@ -1,17 +1,10 @@
+import {musicTown} from '../landmarks/musicTown';
 import {region,node} from './types';
 import {house,pavilion,tower,pond,trees,tree,platform,boat,cliff,arch} from './kit';
 import {rgb} from '../mesh';
 export const valley=region('valley',[
- node('music-town',-.4,-5.15,3.0),node('woodwork',-7,-.4,1.8),node('freiroom',1.1,2.5,1.7),node('sneaker-city',-5.8,5.3,1.8),node('honey-hollow',7.0,5.0,1.5),node('kangaroo-springs',8,-3.7,1.2)
+ node('music-town',-.4,-5.15,3.3),node('woodwork',-7,-.4,1.8),node('freiroom',1.1,2.5,1.7),node('sneaker-city',-5.8,5.3,1.8),node('honey-hollow',7.0,5.0,1.5),node('kangaroo-springs',8,-3.7,1.2)
 ],m=>{
- // Music Town: miniature opera, workshop horn and flying-harmonica field.
- house(m,-2.8,0,-5.2,1.05,1,.95,0xe4c18d,0xb66a46);m.box(-.4,0,-5.5,3.35,1.65,1.65,0xe6c28f);m.box(-.4,1.65,-5.5,3.55,.18,1.85,0xd5ab6b);
- m.cone(-.4,1.83,-5.5,1.75,.67,0x717a71,4,.60,2);arch(m,-.4,0,-4.61,1.04,1.14,0xc49044,true);
- for(const x of [-1.62,.82]){m.box(x,.5,-4.64,.30,.72,.13,0x795d40);m.box(x,.35,-4.55,.09,1.13,.12,0xd5ac69)}
- for(let i=0;i<4;i++)m.box(-.4,i*.10,-3.96-i*.19,1.65,.13,.26,0xc5ac7f);
- house(m,2.0,0,-5.15,1.05,.9,.83,0xd8b98c,0xa45c3c);
- platform(m,-.7,0,-3.75,2.5,1.20,0x86a35b);for(const x of [-1.4,-.7,0])m.box(x,.08,-3.75,.035,.02,1.1,0xe7e8d6);
- m.cone(-1.7,0,-4.45,.13,.83,0xa98546,7,.10);m.cone(-1.7,.82,-4.45,.11,.42,0xd7b15a,8,.34);
  // Woodworks: simple lumber workshop plus carved tree trunk.
  house(m,-7,0,-.4,1.85,1.2,1.05,0xa47b50,0xc39859,2);for(let i=0;i<3;i++)m.box(-7.9+i*.6,0,.62,.46,.22,.94,0x946338,2);
  pavilion(m,1.1,0,2.5,1.25,.9,0xb55f46);pavilion(m,-.6,0,2.7,.70,.6,0x7c9a73);
@@ -19,7 +12,7 @@ export const valley=region('valley',[
  for(const [x,z] of [[6.6,4.8],[7.5,5.1],[7,5.9]]){m.cone(x,0,z,.48,.70,0xc79b52,8,.32,2);m.cone(x,.70,z,.33,.34,0xcfac62,8,0,2)}
  pond(m,8,.12,-3.7,1.55,1.05,0x5cb7b6);trees(m,[[6.8,-4.8],[9.3,-4.3],[8.7,-2.4]],'palm',1);
  trees(m,[[-8,1],[-5,-2],[2,-1],[4,5],[5,-5],[8,2],[-4,3]],'round',1.1);
-});
+},undefined,[musicTown]);
 export const capital=region('grand-central',[
  node('zootown',-4.5,0,2.8),node('main-street',.3,-.7,3.5),node('squirrel-park',4.3,1.7,1.25)
 ],m=>{

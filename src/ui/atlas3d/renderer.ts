@@ -12,7 +12,7 @@ uniform sampler2D uTexture;uniform sampler2D uTerrain;uniform float uTerrainRead
 vec2 mirror(vec2 uv){return 1.0-abs(fract(uv*.5)*2.0-1.0);}
 vec2 swatch(vec2 uv,vec2 quadrant){return mirror(uv)*.47+quadrant*.5+.015;}
 void main(){
- float m=floor(vMaterial+.5),detail=m>7.5?1.0:m>5.5?3.0:m>3.5?0.0:m;
+ float m=floor(vMaterial+.5),detail=m>8.5?(m>10.5&&m<12.5?2.0:1.0):m>7.5?1.0:m>5.5?3.0:m>3.5?0.0:m;
  float grain=texture2D(uTexture,swatch(vUV,vec2(mod(detail,2.0),floor(detail/2.0)))).r;
  vec3 color=vColor*(.64+.72*grain);
  vec2 q=(vWorld-vec2(${b.left.toFixed(1)},${b.top.toFixed(1)}))/vec2(${b.width.toFixed(1)},${b.depth.toFixed(1)});
@@ -39,7 +39,19 @@ void main(){
   }
  }
  if((m>2.5&&m<3.5)||(m>6.5&&m<7.5))color*=.94+.07*sin(vWorld.x*2.2+vWorld.y*.74);
- if(m>7.5){float strata=.94+.06*sin(vUV.y*12.0+sin(vWorld.x*2.0+vWorld.y*.8)*1.3);color=vColor*(.72+.52*grain)*strata;}
+ if(m>7.5&&m<8.5){float strata=.94+.06*sin(vUV.y*12.0+sin(vWorld.x*2.0+vWorld.y*.8)*1.3);color=vColor*(.72+.52*grain)*strata;}
+ // Architectural motifs use the existing grey grain texture and inexpensive local-coordinate patterns.
+ if(m>8.5){
+  vec2 uv=vUV;
+  if(m<9.5|| (m>12.5&&m<13.5)){
+   vec2 pos=uv*vec2(m<9.5?5.0:7.0,m<9.5?7.0:7.0);
+   pos.x+=.5*mod(floor(pos.y),2.0);vec2 cell=fract(pos);float joint=min(min(cell.x,1.0-cell.x),min(cell.y,1.0-cell.y));
+   color=vColor*(.74+.46*grain)*mix(.82,1.0,smoothstep(.015,.10,joint));
+  }else if(m<10.5){vec2 tile=uv*vec2(8.0,12.0);tile.x+=.5*mod(floor(tile.y),2.0);float edge=min(fract(tile.x),fract(tile.y));color=vColor*(.77+.42*grain)*mix(.84,1.0,smoothstep(.02,.13,edge));}
+  else if(m<11.5){float seam=smoothstep(.025,.12,fract(uv.x*8.0));color=vColor*(.72+.50*grain)*mix(.83,1.0,seam);}
+  else if(m<12.5){float braid=.89+.11*sin(uv.x*61.0+2.0*sin(uv.y*12.0));color=vColor*(.69+.53*grain)*braid;}
+  else{color=vColor*(.82+.30*grain);}
+ }
  gl_FragColor=vec4(color,1.0);
 }`;
 function shader(gl:WebGLRenderingContext,type:number,source:string){

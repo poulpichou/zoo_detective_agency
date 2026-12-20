@@ -3,6 +3,7 @@ import {Mesh,STRIDE,inverseXZ,transform,rgb,line,mix,type Transform} from './mes
 import {PLACEMENTS,EDGES,type Edge} from './layout';
 import {makeTerrain,ground,shore} from './terrain';
 import {channelAt,rawGround} from './geography';
+import {assembleLandmark} from './landmarks/types';
 import {buildDecor} from './decor';
 import {sub,type Vec3} from './math';
 export {ground} from './terrain';
@@ -82,7 +83,13 @@ export function assembleWorld(){
   }else if(shore(x,z)<-.5)line(mesh,a,b,.25,rgb(0xb8ad7d),1)
  }}
  groups.push({id:'roads',triangles:mesh.triangles-before});
- for(const p of placements){const local=p.model.build();mesh.append(local,p.t,p.followTerrain?q=>[q[0],q[1]+baseAt(p,q[0],q[2]),q[2]]:undefined);groups.push({id:p.model.id,triangles:local.triangles})}
- const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],4.8],[worldStops['music-town'],3.0],[worldStops['iron-gate'],3.0]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
+ for(const p of placements){const local=p.model.build();mesh.append(local,p.t,p.followTerrain?q=>[q[0],q[1]+baseAt(p,q[0],q[2]),q[2]]:undefined);groups.push({id:p.model.id,triangles:local.triangles});
+  for(const landmark of p.model.landmarks??[]){
+   const node=p.model.nodes.find(n=>n.id===landmark.id);if(!node)throw new Error('Missing landmark anchor '+landmark.id);
+   const placed=assembleLandmark(landmark,p.t,node.at,(x,z)=>heightAt(x,z));
+   mesh.append(placed.mesh,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:landmark.id,triangles:placed.mesh.triangles});
+  }
+ }
+ const scenery=buildDecor(Object.values(worldStops),roadPoints,[[worldStops['bearstone-gate'],5.2],[worldStops['music-town'],4.5],[worldStops['iron-gate'],4.0],[worldStops['panda-village'],3.3]]);mesh.append(scenery,{x:0,y:0,z:0,yaw:0,scale:1});groups.push({id:"scenery",triangles:scenery.triangles});
  const vertices=mesh.toArray();return {vertices,groups,triangles:vertices.length/(STRIDE*3)};
 }
