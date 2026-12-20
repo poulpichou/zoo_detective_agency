@@ -1,5 +1,5 @@
 import {assetUrl} from './assetUrl';
-import {AtlasDepth} from './AtlasDepth';
+import {AtlasDepth} from './AtlasRelief';
 import {useMapTilt} from './useMapTilt';
 import {projectTilt,tiltTransform,unprojectTilt} from './mapTilt';
 import {useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
