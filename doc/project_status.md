@@ -1,16 +1,16 @@
-# Zoo Detective Agency — project status (P3.47, 2026-12-21)
+# Zoo Detective Agency — project status (P3.48, 2026-12-21)
 ## Start here
-Baseline Git main confirmed: 6bea397 (P3.46 and new family references). P3.47 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Baseline Git main confirmed: a483e1a (P3.47 and new family references). P3.48 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Current implementation
-| Area | Status verified from P3.47 |
+| Area | Status verified from P3.48 |
 |---|---|
 | World | Atlas has 35 destinations / 10 regions; 19 playable cities, 101 locations, 86 residents, 290 props (runtime catalogue counts). |
 | Map | Modular textured full 3D atlas with 2D fallback, orbit/zoom, route animation, optional labels; approved illustrated city/scene backgrounds. |
-| Cases | Original Golden Pickle, five authored trails (Pickle, Wrong Notes, Five Guardians, Golden Banana, Impossible Solo), ZDA5 parallel mission pilot and legacy ZDA1–ZDA4 surprise cases, separate free exploration. |
+| Cases | Original Golden Pickle, five authored trails (Pickle, Wrong Notes, Five Guardians, Golden Banana, Impossible Solo), ZDA6 optional parallel mission pilot and legacy ZDA1–ZDA5 surprise cases, separate free exploration. |
 | Gameplay | Protected clues, honest witnesses/liars, tasks/gifts/crafting, visual artifacts, confession/recovery/accusation, no failure timer, Junior/Expert. |
 | UI | Chief Baxter briefing, compact HUD, backpack, scrolling chronological notebook, encyclopedia, diary, illustrated victory with Baxter debrief, fictional handwritten diary, scoped alibi card, voiced dialogues/inspection and audition studio. |
 | Mobile | Installable offline-first PWA, private HTTPS preview via Tailscale, landscape gate, local autosave with separate case/exploration sessions. |
-| Validation | P3.47: 171 automated tests, build/PWA checks; real device pending. Real audio, installed UI and 3D performance are not proven by tests. |
+| Validation | P3.48: 172 automated tests, build/PWA checks; real device pending. Real audio, installed UI and 3D performance are not proven by tests. |
 ## Latest family feedback / outstanding
 Oscar and Basile like ZDA. After family testing, prioritize varied and contextual conversations; next-action highlights for Junior; make Wrong Notes club question explicit; smooth confession-to-search-to-accuse-to-victory; notebook in chronological order with many visible rows; independent two-page diary; audible events and better voices. P3.45 implements these changes and automated regressions; waiting for real family retest. Sound set to max device utterance volume but actual loudness unresolved. Baxter slower and preferably British/US; prefer Young/Lively voices, additional UK/US profiles, rare strong accents. Confirm phone map 3D available, responsiveness, labels/gestures and cold offline load.
 ## Current constraints and next action
@@ -176,3 +176,6 @@ Scoped alibi deduction validated in Junior and Expert, new authored Magic Guitar
 
 ## P3.47 — mission topology and treasures
 New canonical mission_types.md; ZDA5 seeded pilot with two orders for corroboration, photo/document template variants, 7 treasure choices including Golden Lama / Fishy / Spaceship, personality-specific bilingual replies. Magic Guitar remains playable in Impossible Solo and legacy case codes. Baseline main 6bea397; user reference groups under ref/golden_*. Real family/device validation pending.
+
+## P3.48 — family treasure expansion and optional branches
+Five family-referenced golden treasures (Book, Serum, Egg, Thor, Archer); egg illustration provisional due to duplicated source photos. ZDA6 uses 12 treasures, dedicated motives and a 35% chance of parallel proof/testimony leads versus a sequential chain in either direction. Version 5 remains unchanged. Reference sheet audit: runtime sprites present, original sheets/flag retained. No phone test yet.

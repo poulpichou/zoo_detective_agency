@@ -6,7 +6,7 @@ import {readSave,writeSave,type Snapshot} from '../engine/save';
 test('versioned codes and deterministic, varied solutions',()=>{
  const variants=Array.from({length:100},(_,i)=>generateCase(world,i)!);
  expect(generateCase(world,19)).toEqual(generateCase(world,19));
- expect(parseCaseCode(caseCode(4294967295))).toBe(4294967295);expect(parseCaseCode('ZDA6-00000000')).toBeNull();
+ expect(parseCaseCode(caseCode(4294967295))).toBe(4294967295);expect(parseCaseCode('ZDA7-00000000')).toBeNull();
  expect(new Set(variants.map(c=>c.culprit)).size).toBe(21);expect(new Set(variants.map(c=>c.treasure.name)).size).toBe(5);
  expect(generateCase({...world,places:[]},1)).toBeNull();
 });

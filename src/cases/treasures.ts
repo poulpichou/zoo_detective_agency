@@ -9,3 +9,13 @@ export const missionTreasures=[
  treasure('Golden Fishy','golden-fishy','Un poisson mécanique : sa queue-manivelle anime sa bouche et ses nageoires.','A mechanical fish: its crank tail moves its mouth and fins.'),
  treasure('Golden Spaceship','golden-spaceship','Une fusée décorative dorée qui s’ouvre en deux pour ranger des objets.','A decorative golden rocket that opens into two halves to store things.')
 ] as const;
+
+// Keep the V5 pool frozen: the order and length are part of shared case codes.
+export const missionTreasuresV6=[
+ ...missionTreasures,
+ treasure('Golden Book','golden-book','Une édition dorée de Genius Raccoon, avec sa couverture en relief.','A golden edition of Genius Raccoon with an embossed cover.'),
+ treasure('Golden Serum','golden-serum','Un élégant flacon doré de sérum Pioupiou.','An elegant golden bottle of Pioupiou serum.'),
+ treasure('Golden Egg','golden-egg','Un œuf de dragon précieux aux écailles dorées.','A precious dragon egg with golden scales.'),
+ treasure('Golden Dinosaur Transformer','golden-dinosaur-transformer','Le Dino Transformer Thor, une invention mécanique dorée.','Thor the Dino Transformer, a golden mechanical invention.'),
+ treasure('Golden Knight Bear','golden-knight-bear','Un ours chevalier archer sculpté dans l’or.','A golden sculpture of a knight bear archer.')
+] as const;

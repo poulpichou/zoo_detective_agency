@@ -32,3 +32,18 @@ test('parallel paths available in either order and premature confrontation canno
   }
  }
 });
+test('V6 expands the treasure pool and only sometimes uses independent branches',()=>{
+ const cases=Array.from({length:100},(_,seed)=>generateCase(world,seed,6)!);
+ const parallel=cases.filter(c=>c.parallelLeads).length;
+ expect(parallel).toBeGreaterThan(15);expect(parallel).toBeLessThan(55);
+ expect(new Set(cases.map(c=>c.treasure.name)).size).toBe(12);
+ expect(cases.filter(c=>Object.values(c.searches).some(r=>r.requiresClues?.some(id=>id.startsWith('talk:')&&id.endsWith(':witness')))).length).toBeGreaterThan(15);
+ for(const [seed,c] of cases.entries()){
+  expect(c.id).toBe(caseCode(seed,6));expect(parseCaseCode(c.id)).toBe(seed);expect(generateCase(world,seed,6)).toEqual(c);
+  const proof=Object.keys(c.searches).find(id=>c.searches[id].grants!=='treasure')!,witness=Object.keys(c.dialogues).find(id=>id!==c.culprit)!;
+  const proofFirst=c.dialogues[witness][0].requiresClues?.includes('search:'+proof),witnessFirst=c.searches[proof].requiresClues?.includes('talk:'+witness+':witness');
+  expect(Number(Boolean(proofFirst))+Number(Boolean(witnessFirst))).toBe(c.parallelLeads?0:1);
+  const valid=validateCase(world,c,seed);expect(valid.issues,c.id).toEqual([]);expect(valid.ok).toBe(true);
+  for(const difficulty of ['junior','expert'] as const){const engine=createEngine(world,c);let s=engine.initial(difficulty,seed);for(const a of valid.solutions[difficulty]!.actions)s=engine.reduce(s,a);expect(engine.won(s),c.id).toBe(true);}
+ }
+});

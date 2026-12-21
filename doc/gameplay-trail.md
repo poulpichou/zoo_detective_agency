@@ -59,3 +59,6 @@ The Impossible Solo adds a closed group of three candidates supported by a contr
 
 ## P3.47 — branching mission pilot and dialogue variety
 Canonical mission_types.md specifies topology, interaction vocabulary, templates and validation. ZDA5 surprise cases use two parallel leads (witness + photo/document), both required before the interview/contradiction, recovery and accusation. New treasures from family references: Golden Lama, Golden Fishy, Golden Spaceship; Magic Guitar retained only for the existing authored case and legacy codes. Broader bilingual personality-specific dialogue, stable equivalent wording and gift reactions; no procedural changes to legacy case facts.
+
+## P3.48 — variable pacing
+New ZDA6 cases alternate the proof → witness / witness → proof chains with occasional independent proof/witness branches (35% seeded choice); the first clue explicitly points to the next objective in sequential cases. Both lead types still converge at the confrontation. Keep the larger mission catalogue as the authoring reference, not a requirement to use every type in every case.

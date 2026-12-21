@@ -1,4 +1,4 @@
-# Items and treasures — current catalog and policy (P3.45)
+# Items and treasures — current catalog and policy (P3.48)
 Current runtime defines 109 item records including ordinary items, variants, crafted additions and protected permanent kit. The original 100 ordinary-item catalogue below remains a creative baseline, not proof all have custom illustrations or collectible sources. See [gameplay.md](gameplay.md) for authoritative inventory rules.
 ## Safe inventory (authored trails and free exploration)
 Ten reproducibly sampled starting units + permanent ZDA kit; essential tasks may never rely on lucky initial supplies. Evidence and recovered treasure separate. Edible items and renewable nature/craft materials counted up to 3; unique durable tools/non-counted items up to 1. Only renewable counted eligible items are given/traded/consumed by contextual missions; repeatable prop sources including case-specific itemSources. Eating consumes edible items and every three grants a lucidity hint (fictional meter); no mandatory finite food. Dropping disabled in safe mode; previous dropped items recoverable. Existing original/legacy generated rules retain uncapped bag and drop/recover for compatibility; do not silently normalize or delete saved inventory.
@@ -23,10 +23,15 @@ ItemTask specifies a localized request, required exact distinct IDs and optional
 | Golden Corn | Maïs d'or | Golden cob |
 | Golden Flying Harmonica | Harmonica volant d'or | Musical artifact with whimsical wings |
 | Golden Banana | Banane d'or | Golden banana |
-| Magic Guitar | Guitare magique | Retained for authored Impossible Solo and legacy codes; not selected in new ZDA5 cases |
+| Magic Guitar | Guitare magique | Retained for authored Impossible Solo and legacy codes; not selected in new ZDA5/ZDA6 cases |
 | Golden Lama | Lama doré | Sculpted llama with a hinged back forming a small storage box |
 | Golden Fishy | Poisson doré | Mechanical fish: turning the crank tail drives the mouth and fins on a central axle |
 | Golden Spaceship | Fusée dorée | Decorative golden rocket, opens into two halves as a container |
+| Golden Book | Livre doré | Family comic Genius Raccoon, cover in raised golden relief |
+| Golden Serum | Sérum doré | Elegant Pioupiou bottle with floral leaf medallion; possible future Piou Circus story |
+| Golden Egg | Œuf doré | Dragon egg, a favorite of Félix; artwork provisional pending correct reference |
+| Golden Dinosaur Transformer | Dinosaure Transformer doré | Thor, Basile's favorite, based on family STL |
+| Golden Knight Bear | Ours chevalier doré | Archer, Oscar's favorite, based on family STL |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
 
 ## P2.2 runtime catalogue (historical legacy behavior)

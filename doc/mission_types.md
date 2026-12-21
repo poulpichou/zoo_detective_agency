@@ -1,4 +1,4 @@
-# Investigation mission types — P3.47
+# Investigation mission types — P3.48
 Canonical design reference for authored and procedural cases. This supersedes the earlier mission-catalogue.md.
 ## Principles
 A case is a coherent chain/graph of small missions, not a permanent suspect grid or a moving-thief simulation. Each mission starts from a known lead, has a meaningful action or deduction, and produces a new lead, proof, access or recovered treasure. Several branches may be resolved in either order; a mission can be revisited when its inputs become available. Keep all currently available relevant leads clear in Junior, no automatic revelation of unknown facts. The same NPC may be honest, mistaken, helpful, reluctant, or dishonest for a credible (usually funny) reason. Not every lead points to a culprit; some point to a place, thing, witness or next puzzle. Use world lore, occupational skills and humorous traditions. No punitive timer or irreversible dead end.
@@ -81,7 +81,7 @@ The novice UI explicitly lists both activities with checkmarks. The generator an
 - UI: only show known objectives and discovered facts. Junior highlights available actions and can read them aloud; Expert may require independent verification or logical work. Do not reveal hidden NPCs, unused branch outputs or exact solution.
 - Author the ending first, select coherent treasure and motive, choose complementary mission types, allocate actual playable world roles, establish a branching graph, then realize dialogue/search rules. Avoid overusing one mission type per story; alternate observation, reasoning, social interaction, object use and discovery. Prefer meaningful narrative connections over random chores.
 - For every required node ensure reachable dependencies, no cycles, no contradictory prerequisites, no consumed unique resources, no permanently missed witness. Validate both modes using actual reducer. Test each branch ordering, reload between branch completions, irrelevant evidence, wrong choices, and the final merge. For alternative paths validate each intended route, not merely one success. Distinguish a structural solver from narrative review: a solved graph may still tell a weak story.
-- Generator versions are frozen once shared. Existing ZDA1–4 code outcomes must stay unchanged; new random cases use ZDA5. P3.47 does not yet implement a general template composer, dynamic pursuit, timeline reconstruction or universal OR prerequisites.
+- Generator versions are frozen once shared. Existing ZDA1–5 code outcomes must stay unchanged; new random cases use ZDA6. P3.47 does not yet implement a general template composer, dynamic pursuit, timeline reconstruction or universal OR prerequisites.
 ## Dialogue variation and factual consistency
 - Separate semantic facts from surface wording. A witness's observation, a suspect's claim, and a confession must remain consistent across translations, rereads, save/restore and alternate orders. A generic answer never counts as an alibi or evidence. Unknown information remains unknown. No runtime AI dependency.
 - Use distinct bilingual whole-sentence variants rather than swapping synonyms mechanically. Choose by character personality, case context and stable deterministic seed; use actual local job, interests and supplied objects where relevant. Friendly, curious, shy, grumpy, playful, proud, careful and dreamy speech styles should sound different. Vary length, punctuation and humor naturally; avoid stock formulas. Do not fabricate facts or add emotional labels to prove guilt.
@@ -91,4 +91,16 @@ The novice UI explicitly lists both activities with checkmarks. The generator an
 - ZDA5-00000002 — Golden Lama, Music Town, photo + witness.
 - ZDA5-00000011 — Golden Fishy, Music Town, photo + witness.
 - ZDA5-00000015 — Golden Spaceship, Tropico, signed slip + witness.
-Select Surprise case, enter the code, then choose Junior or Expert. The code is deliberately fixed for repeatable family feedback; new random starts use ZDA5.
+Select Surprise case, enter the code, then choose Junior or Expert. The code is deliberately fixed for repeatable family feedback; new random starts use ZDA6.
+
+## P3.48 — optional parallelism
+Parallel branches are an occasional pacing device, never a requirement for every case. Most stories may use a straightforward chain, with a real narrative reason for each unlock. ZDA6 uses a seeded 35% chance of the existing independent search + testimony topology; otherwise either a search reveals the witness lead and unlocks the interview, or a witness reveals where to search. Both routes merge at the contradiction, confession and recovery. ZDA5 retains its original always-parallel behavior for old codes. This is still a local two-lead pilot, not the complete graph composer. Future templates may include multi-city trails, gates, alibis and tasks in varying combinations. A branch should earn its place in the story; do not add errands merely to increase complexity.
+### P3.48 family test codes
+| Code | Treasure | Lead topology |
+|---|---|---|
+| ZDA6-00000002 | Golden Book | Parallel |
+| ZDA6-00000009 | Golden Serum | Proof first |
+| ZDA6-00000011 | Golden Egg | Proof first |
+| ZDA6-00000015 | Golden Dinosaur Transformer (Thor) | Witness first |
+| ZDA6-00000032 | Golden Knight Bear (Archer) | Parallel |
+Seed sweep 0–99: 35 parallel, 31 witness-first, 34 proof-first. All 12 treasures represented; both difficulties solved by actual reducer actions.
