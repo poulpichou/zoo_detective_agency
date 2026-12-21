@@ -1,8 +1,10 @@
-# Zoo Detective Agency — project status (P3.48, 2026-12-21)
+# Zoo Detective Agency — project status (P3.49, 2026-12-21)
 ## Start here
-Baseline Git main confirmed: a483e1a (P3.47 and new family references). P3.48 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Baseline Git main confirmed: 9455989 (P3.48 and corrected egg photos). P3.49 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+## Current creative direction
+Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor awaits approval. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; no new case generation inside the game is planned. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
-| Area | Status verified from P3.48 |
+| Area | Status verified from P3.49 |
 |---|---|
 | World | Atlas has 35 destinations / 10 regions; 19 playable cities, 101 locations, 86 residents, 290 props (runtime catalogue counts). |
 | Map | Modular textured full 3D atlas with 2D fallback, orbit/zoom, route animation, optional labels; approved illustrated city/scene backgrounds. |
@@ -10,17 +12,17 @@ Baseline Git main confirmed: a483e1a (P3.47 and new family references). P3.48 is
 | Gameplay | Protected clues, honest witnesses/liars, tasks/gifts/crafting, visual artifacts, confession/recovery/accusation, no failure timer, Junior/Expert. |
 | UI | Chief Baxter briefing, compact HUD, backpack, scrolling chronological notebook, encyclopedia, diary, illustrated victory with Baxter debrief, fictional handwritten diary, scoped alibi card, voiced dialogues/inspection and audition studio. |
 | Mobile | Installable offline-first PWA, private HTTPS preview via Tailscale, landscape gate, local autosave with separate case/exploration sessions. |
-| Validation | P3.48: 172 automated tests, build/PWA checks; real device pending. Real audio, installed UI and 3D performance are not proven by tests. |
+| Validation | P3.49: 172 automated tests, build/PWA checks; real device pending. Real audio, installed UI and 3D performance are not proven by tests. |
 ## Latest family feedback / outstanding
 Oscar and Basile like ZDA. After family testing, prioritize varied and contextual conversations; next-action highlights for Junior; make Wrong Notes club question explicit; smooth confession-to-search-to-accuse-to-victory; notebook in chronological order with many visible rows; independent two-page diary; audible events and better voices. P3.45 implements these changes and automated regressions; waiting for real family retest. Sound set to max device utterance volume but actual loudness unresolved. Baxter slower and preferably British/US; prefer Young/Lively voices, additional UK/US profiles, rare strong accents. Confirm phone map 3D available, responsiveness, labels/gestures and cold offline load.
 ## Current constraints and next action
 Family original fantasy animal world, nine proposed playable detective species (selection/art not complete), original approved art, bilingual, no account/online dependency, no permanent failure. Travel and safe inventory follow current gameplay.md, not initial proposed timed itinerary or unlimited bag. New authored trail arrests after final confession and required evidence/recovery. Legacy behavior and codes preserved. Next: polish after family retest, richer evidence and mission-specific elimination, reusable narrative blocks, then versioned procedural trail generation. No scheduled pursuit as core. World art in separate thread, approved batches only.
 ## Source of truth
-- [gameplay.md](gameplay.md): current rules and design commitments; [gameplay-trail.md](gameplay-trail.md): milestone history and detailed authored pilots.
-- [mission_types.md](mission_types.md): reusable mission/interaction vocabulary; [roadmap.md](roadmap.md): proposed next sequence, dependencies and acceptance criteria.
-- [architecture.md](architecture.md): runtime architecture and technical constraints; [frontend.md](frontend.md): interface; [mobile-beta.md](mobile-beta.md): installation/verification.
-- [world.md](world.md), [world-consolidation.md](world-consolidation.md), [atlas-3d-world.md](atlas-3d-world.md) and approved city docs: world and art; [items.md](items.md): catalogue and current inventory policy.
-- [style.md](style.md), [assets.md](assets.md), [landscape-art.md](landscape-art.md): production references; [ai_interactions.md](ai_interactions.md): delivery workflow.
+- [gameplay.md](../gameplay/gameplay.md): current rules and design commitments; [gameplay-trail.md](../gameplay/gameplay-trail.md): milestone history and detailed authored pilots.
+- [mission_types.md](../gameplay/mission_types.md): reusable mission/interaction vocabulary; [roadmap.md](roadmap.md): proposed next sequence, dependencies and acceptance criteria.
+- [architecture.md](architecture.md): runtime architecture and technical constraints; [frontend.md](../frontend/frontend.md): interface; [mobile-beta.md](../frontend/mobile-beta.md): installation/verification.
+- [world.md](../design/world.md), [world-consolidation.md](../design/world-consolidation.md), [atlas-3d-world.md](../frontend/atlas-3d-world.md) and approved city docs: world and art; [items.md](../gameplay/items.md): catalogue and current inventory policy.
+- [style.md](../design/style.md), [assets.md](../design/assets.md), [landscape-art.md](../design/landscape-art.md): production references; [ai_interactions.md](ai_interactions.md): delivery workflow.
 ## Historical release notes (chronological; not current rules)
 ### Early family additions (historical)
 Snowpeak: one imposing mountaintop academy, the only building on the mountain, with a common polo uniform. Snowflake: separate hot dog stand/vendor and players’ locker room. UI: prioritize direct taps on world/city/scene illustrations and a persistent contextual panel, initially around half of the display; test side vs bottom layouts on phones before fixing proportions, and avoid frequent full-screen view changes. See world.md and frontend.md.
@@ -65,7 +67,7 @@ Family approved the panoramic world map and revised geography on 2026-12-10. Add
 
 
 ## P2.7 — World map integration
-See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.
+See [world-map-integration.md](../frontend/world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.
 
 
 ## Family catalogue revision 2 — 2026-12-10
@@ -77,11 +79,11 @@ The interactive atlas now matches the 28-destination, 9-region catalogue in worl
 
 
 ## Landscape artwork — approved 2026-12-11
-The family confirms landscape (not portrait). [landscape-art.md](landscape-art.md) is authoritative and supersedes portrait-art.md and earlier conflicting margin/orientation guidance. Master ratio 2.1:1, 3024 x 1440 px target; 10% left/right and 5% top/bottom crop-safe margins, central 80% x 90% rectangle. Keep existing approved art and use adaptive framing. Apply to Panda Village onward.
+The family confirms landscape (not portrait). [landscape-art.md](../design/landscape-art.md) is authoritative and supersedes portrait-art.md and earlier conflicting margin/orientation guidance. Master ratio 2.1:1, 3024 x 1440 px target; 10% left/right and 5% top/bottom crop-safe margins, central 80% x 90% rectangle. Keep existing approved art and use adaptive framing. Apply to Panda Village onward.
 
 
 ## P3.1 — Panda Village playable
-See [panda-village.md](panda-village.md) for approved art, residents, interactions, save compatibility and current scope.
+See [panda-village.md](../design/panda-village.md) for approved art, residents, interactions, save compatibility and current scope.
 
 
 ## P3.2 — Tropico playable
@@ -90,10 +92,10 @@ Formerly Tropico; tropical timber and thatch, natural beige market canvas, no in
 
 
 ## P3.3 — Music Town playable
-See [Music Town](music-town.md) for the approved city, seven locations, six exclusively avian residents, and the flying harmonica tradition. V1 uses one approved sprite per resident with varied postures and gaze; five expression variants remain a later art milestone. All scenes are landscape; preserve crop-safe margins and visual consistency across city and places. New ZDA4 case codes include Music Town; earlier codes remain reproducible.
+See [Music Town](../design/music-town.md) for the approved city, seven locations, six exclusively avian residents, and the flying harmonica tradition. V1 uses one approved sprite per resident with varied postures and gaze; five expression variants remain a later art milestone. All scenes are landscape; preserve crop-safe margins and visual consistency across city and places. New ZDA4 case codes include Music Town; earlier codes remain reproducible.
 
 ## P3.4 — Zootown and Iron Hollow exploration (2026-12-15)
-Six city-level destinations, 36 scenes and 32 residents are now included in the runtime catalogue. The prior art patches are prerequisites; no approved images regenerated or replaced. Existing ZDA1–ZDA4 seeds stay unchanged; new cities support exploration, generic conversation and ordinary inspections/collections but are not yet procedural case destinations. See doc/new-cities-integration.md.
+Six city-level destinations, 36 scenes and 32 residents are now included in the runtime catalogue. The prior art patches are prerequisites; no approved images regenerated or replaced. Existing ZDA1–ZDA4 seeds stay unchanged; new cities support exploration, generic conversation and ordinary inspections/collections but are not yet procedural case destinations. See doc/frontend/new-cities-integration.md.
 
 P3.5 Bearstone: 4 cities, 18 locations and 12 residents; see bearstone-art.md and handoff.md. All 38 tests and PWA build passed; all 34 new runtime WebP assets are precached. Atlas pin positions are provisional. Legacy case generation unchanged.
 
@@ -161,7 +163,7 @@ P3.39: capital composition, vegetation, terrain and camera polish; legacy raccoo
 
 P3.40: southern tropical/Bearstone arrangement and coastline, inland waterfall, urban stone/bridge and Music Town rotations, stronger zoom perspective. No changes to playable content or case logic.
 
-P3.41 — Investigation trail pilot: see [gameplay-trail.md](gameplay-trail.md) for the latest family direction, clue catalogue and next milestones. New default authored multi-city case, explicit clue presentation and dependency-based notebook ticks, ZDA resident register, two-page handwritten notebook and 18-slot paged backpack. Original authored case, deterministic legacy generated cases and free exploration remain available. The surveillance photo is textual; moving culprit, multi-criteria deduction and procedural trail generation are deferred.
+P3.41 — Investigation trail pilot: see [gameplay-trail.md](../gameplay/gameplay-trail.md) for the latest family direction, clue catalogue and next milestones. New default authored multi-city case, explicit clue presentation and dependency-based notebook ticks, ZDA resident register, two-page handwritten notebook and 18-slot paged backpack. Original authored case, deterministic legacy generated cases and free exploration remain available. The surveillance photo is textual; moving culprit, multi-criteria deduction and procedural trail generation are deferred.
 
 P3.42 — Family first-play polish: 3D atlas also available during investigations (same travel costs); full-screen briefing and immediate victory, compact HUD/personal pages, independent static resident register with 12 cards/page and public family/species/city/region filters, 24 inventory slots/page, anchored scrollable dialogue, outside-tap dismiss, Junior confrontation highlighting, sourced testimony and motivations, global sound toggle, local voice audition studio (six profiles per installed compatible voice, separate narrator and resident pool). See gameplay-trail.md. Actual phone layout/audio/3D performance pending.
 
@@ -179,3 +181,6 @@ New canonical mission_types.md; ZDA5 seeded pilot with two orders for corroborat
 
 ## P3.48 — family treasure expansion and optional branches
 Five family-referenced golden treasures (Book, Serum, Egg, Thor, Archer); egg illustration provisional due to duplicated source photos. ZDA6 uses 12 treasures, dedicated motives and a 35% chance of parallel proof/testimony leads versus a sequential chain in either direction. Version 5 remains unchanged. Reference sheet audit: runtime sprites present, original sheets/flag retained. No phone test yet.
+
+## P3.49 — treasure corrections and documentation organization
+All-gold Book relief, corrected dotted dragon Egg, unbranded golden Serum, Thor direct STL render; Archer unchanged. Ref now reserved for family/real-world sources; game art masters archived outside ref and runtime assets unchanged other than four new treasure icons. General mission graph contract clarified; no change to topology of ZDA6 or old cases.
