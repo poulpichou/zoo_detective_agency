@@ -44,13 +44,16 @@ test('audition bank offers distinct local profiles and previews selected rate an
  const options=speech.options('fr');expect(options).toHaveLength(12);expect(new Set(options.map(o=>o.pitch)).size).toBe(6);
  const young=options.find(o=>o.style==='young')!;const done=speech.preview(line('detective'),young.id);expect(queued.at(-1)?.pitch).toBe(young.pitch);expect(queued.at(-1)?.voice).toBe(young.voice);speech.stop();await done;
 });
-test('Baxter prioritizes British/US accents and slower speech; English auditions offer more profiles',async()=>{
+test('Baxter prioritizes British/US accents and natural speech; English auditions offer more profiles',async()=>{
  const en=[voice('UK','en-GB'),voice('US','en-US'),voice('India','en-IN'),voice('Australia','en-AU'),voice('Nigeria','en-NG')];
  const queued:SpeechSynthesisUtterance[]=[];
  const speech=new DeviceSpeech({getVoices:()=>en,speak:u=>queued.push(u),cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
- const chief=voiceProfile(en,'chief-baxter','en')!;expect(chief.voice.lang).toBe('en-GB');expect(chief.rate).toBeLessThan(.95);
- const done=speech.speak(line('chief-baxter','en'));expect(queued[0].volume).toBe(1);expect(queued[0].rate).toBeLessThan(.95);speech.stop();await done;
+ const chief=voiceProfile(en,'chief-baxter','en')!;expect(chief.voice.lang).toBe('en-GB');expect(chief.rate).toBeGreaterThanOrEqual(1);
+ const done=speech.speak(line('chief-baxter','en'));expect(queued[0].volume).toBe(1);expect(queued[0].rate).toBe(chief.rate);speech.stop();await done;
  expect(speech.options('en').filter(o=>o.voice.lang==='en-GB').length).toBeGreaterThan(6);
  const profiles=Array.from({length:200},(_,i)=>voiceProfile(en,'npc'+i,'en')!);
  expect(profiles.filter(p=>['en-GB','en-US'].includes(p.voice.lang)).length).toBeGreaterThan(150);
 });
+
+
+test('Baxter chooses a known masculine US voice rather than a British female voice',()=>{const en=[voice('Google UK English Female','en-GB'),voice('Microsoft David','en-US'),voice('Indian Male','en-IN')];expect(voiceProfile(en,'chief-baxter','en')?.voice.name).toBe('Microsoft David');expect(voiceProfile([voice('Thomas','fr-FR'),voice('Audrey','fr-FR')],'chief-baxter','fr')?.voice.name).toBe('Thomas');});

@@ -48,3 +48,9 @@ Book, Egg, cylindrical Serum and Knight Bear approved. Fantasy spherical Serum r
 
 ## P3.50 checkpoint
 All five final family golden objects (Book, Egg, cylindrical Serum, Archer, Thor) are approved. Use npm run case:context before proposing stories. The optional Surprise provider stays available but can be hidden independently; authored cases are the priority. Propose a small set of distinct family-reviewed stories next, then integrate selected cases.
+
+### P3.51 family playtest
+- Notebook: explicit selectable briefing above the clue list; no deselection gesture.
+- Victory: one landscape four-column report with facing sprites, clue checklist, recovered object/culprit, Baxter debrief and two actions; overflow only for exceptional long lists/reports.
+- Baxter: prefer known masculine local US/UK voices (French equivalent), natural 1.03 rate; explicit audition preference keeps its exact prosody. Device voices and loudness remain OS-dependent.
+- The Impossible Solo v2 adds four meaningful discoveries (two suspect accounts, key witness and key search). Version 1 remains resolvable for saved games, but new games select v2.

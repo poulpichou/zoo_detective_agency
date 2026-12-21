@@ -14,12 +14,15 @@ export function localVoices(voices:readonly SpeechSynthesisVoice[],language:Lang
 const accent=(v:SpeechSynthesisVoice)=>v.lang.toLowerCase().replace('_','-');
 const mainEnglish=(v:SpeechSynthesisVoice)=>['en-us','en-gb'].includes(accent(v));
 const preferredPool=(pool:SpeechSynthesisVoice[],language:Language)=>language==='en'&&pool.some(mainEnglish)?pool.filter(mainEnglish):pool;
+// Web Speech exposes names, not gender; prefer known masculine voice names without guessing opaque IDs.
+const masculine=(v:SpeechSynthesisVoice)=>/(?<!fe)\bmale\b|\b(daniel|george|arthur|oliver|ryan|james|guy|david|mark|aaron|alex|fred|tom|lee|thomas|henri|paul|nicolas|daniel|louis|remy|rémy)\b/i.test(v.name+' '+v.voiceURI);
+const feminine=(v:SpeechSynthesisVoice)=>/\bfemale\b|\b(samantha|zira|jenny|susan|karen|moira|tessa|hazel|sonia|libby|emma|allison|ava|serena|amelie|amélie|audrey|julie|denise|virginie)\b/i.test(v.name+' '+v.voiceURI);
 export function voiceProfile(voices:readonly SpeechSynthesisVoice[],speakerId:string,language:Language){
  const pool=localVoices(voices,language),n=hash(speakerId);
  if(!pool.length)return null;
  const main=preferredPool(pool,language);
  const detectiveVoice=main.find(v=>v.default)||main[0];
- if(speakerId==='chief-baxter')return {voice:main.find(v=>accent(v)==='en-gb')||detectiveVoice,pitch:.93,rate:.85};
+ if(speakerId==='chief-baxter'){const male=main.filter(masculine),unknown=main.filter(v=>!feminine(v)),choices=male.length?male:unknown.length?unknown:main;return {voice:choices.find(v=>accent(v)==='en-gb')||choices[0],pitch:.88,rate:1.03};}
  if(speakerId==='detective')return {voice:detectiveVoice,pitch:1.16,rate:1.02};
  // Most English residents use UK/US; smaller groups use other installed accents.
  const other=pool.filter(v=>!main.includes(v)),accentPool=other.length&&n%10===0?other:main;
@@ -30,7 +33,7 @@ export function voiceProfile(voices:readonly SpeechSynthesisVoice[],speakerId:st
 }
 export type Audition={id:string;name:string;voice:SpeechSynthesisVoice;pitch:number;rate:number;style:string};
 const styles=[{style:'natural',pitch:1.08,rate:1.10},{style:'warm',pitch:1.20,rate:1.06},{style:'young',pitch:1.40,rate:1.12},{style:'calm',pitch:.92,rate:.90},{style:'deep',pitch:.78,rate:1.02},{style:'lively',pitch:1.28,rate:1.25}];
-const englishExtra=[{style:'bright',pitch:1.34,rate:1.02},{style:'gentle',pitch:1.06,rate:.92},{style:'storyteller',pitch:1.13,rate:.87},{style:'cheerful',pitch:1.24,rate:1.09},{style:'professor',pitch:.87,rate:.85},{style:'sprightly',pitch:1.48,rate:1.06}];
+const englishExtra=[{style:'bright',pitch:1.34,rate:1.02},{style:'gentle',pitch:1.06,rate:.92},{style:'storyteller',pitch:1.13,rate:.87},{style:'cheerful',pitch:1.24,rate:1.09},{style:'professor',pitch:.87,rate:1.02},{style:'sprightly',pitch:1.48,rate:1.06}];
 export function auditions(voices:readonly SpeechSynthesisVoice[],lang:Language):Audition[]{return localVoices(voices,lang).flatMap(voice=>(lang==='en'&&mainEnglish(voice)?[...styles.filter(s=>s.style!=='deep'),...englishExtra]:lang==='en'&&accent(voice)==='en-au'?styles.filter(s=>!['deep','calm'].includes(s.style)):styles).map(s=>({...s,voice,name:voice.name,id:voice.voiceURI+'|'+s.style})))}
 type VoicePreferences={narrator?:string;chief?:string;characters?:string[]};
 const voiceKey=(lang:Language)=>'zda.voice.profiles.'+lang;
@@ -57,7 +60,7 @@ export class DeviceSpeech implements SpeechOutput{
   return new Promise(resolve=>{
    const finish=()=>{this.pending.delete(finish);resolve()};this.pending.add(finish);
    try{
-    const u=this.makeUtterance!(line.text);u.voice=profile.voice;u.lang=profile.voice.lang;u.pitch=profile.pitch;u.rate=!previewId&&line.speakerId==='chief-baxter'?Math.min(.90,profile.rate):profile.rate;u.volume=1;
+    const u=this.makeUtterance!(line.text);u.voice=profile.voice;u.lang=profile.voice.lang;u.pitch=profile.pitch;u.rate=profile.rate;u.volume=1;
     u.onend=finish;u.onerror=finish;this.synth!.speak(u);
    }catch{finish()}
   });
@@ -69,3 +72,4 @@ export class DeviceSpeech implements SpeechOutput{
 export function createDeviceSpeech():DeviceSpeech{
  try{return new DeviceSpeech(window.speechSynthesis??null,typeof SpeechSynthesisUtterance==='function'?text=>new SpeechSynthesisUtterance(text):null)}catch{return new DeviceSpeech(null,null)}
 }
+

@@ -187,3 +187,6 @@ All-gold Book relief, corrected dotted dragon Egg, unbranded golden Serum, Thor 
 
 ## P3.50 — Authoring context
 All final family treasures approved. Added developer-only context export (npm run case:context) and a separate optional procedural resolver. New Surprise cases enabled by default and legacy codes preserved; no generator expansion. Next work: family/LLM authored cases.
+
+### P3.51 — Family playtest refinement
+Explicit notebook briefing, single-page victory dossier, more energetic local Baxter voice, and extended Magic Guitar authored case. Existing Magic Guitar v1 saves use the legacy case definition.
