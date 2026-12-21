@@ -68,7 +68,7 @@ function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,m
    go(w.places.find(p=>p.residents.includes(npc))!.id,npc);act(q.task?{type:'help',id:q.id,items:q.task.items}:clue?{type:'confront',clue}:{type:'talk',id:q.id})
   }
   for(const ev of evidence){const task=c.analyses?.[ev];if(task&&s[ev]&&!s.verified.includes(ev)&&s.place)act({type:'analyse',evidence:ev,option:task.correct})}
-  if(!s.arrested&&has(c.arrestClues)&&c.arrestEvidence[difficulty].some(ev=>e.usable(s,ev))){go(w.places.find(p=>p.residents.includes(c.culprit))!.id,c.culprit);act({type:'accuse',suspect:c.culprit,justification:c.arrestEvidence[difficulty].find(ev=>e.usable(s,ev))!})}
+  if(!s.arrested&&c.requirements[difficulty].every(ev=>e.usable(s,ev))&&has(c.arrestClues)&&c.arrestEvidence[difficulty].some(ev=>e.usable(s,ev))){go(w.places.find(p=>p.residents.includes(c.culprit))!.id,c.culprit);act({type:'accuse',suspect:c.culprit,justification:c.arrestEvidence[difficulty].find(ev=>e.usable(s,ev))!})}
   if(e.won(s))return {status:'solved',visited:pass+1,actions,turns:s.turn};
   if(s.dossier.length+s.verified.length===previous)return {status:'unsolvable',visited:pass+1,actions:[],turns:null};
  }

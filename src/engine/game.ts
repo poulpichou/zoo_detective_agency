@@ -1,5 +1,6 @@
 import {dossierCatalog,dialogueId,searchId,type DossierEntry,type ClueMark} from '../cases/dossier';
 import {genericRules,giftReaction,initialTrust,clampTrust,questions} from '../dialogue/library';
+import {alibiReply,rumourReply,objectionReply} from '../dialogue/replies';
 import type {DialogueContext} from '../dialogue/contracts';
 import {adjustBag,quantity,startingBag,itemById,type Bag,type ItemId} from '../world/items';
 import {world} from '../world/content';
@@ -11,9 +12,10 @@ import {activeCase,resolveCase,EXPLORATION_ID} from '../cases/index';
 import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};
 export type Message={speaker:'npc'|'detective';text:Copy};
-export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;lucidity?:number;insight?:Copy|null;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy}[]};
-export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'help';id:string;items:string[]}|{type:'confront';clue:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
-const record=(s:State,text:Copy,cost=1):State=>({...s,turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),feedback:text,log:[...s.log,{turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),text}]});
+export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;lucidity?:number;insight?:Copy|null;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy;journal?:{kind:'travel'|'interview'|'clue'|'milestone';text:Copy}}[]};
+export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'help';id:string;items:string[]}|{type:'confront';clue:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence|'confession'}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
+const arrivalNote=(city:World['cities'][number])=>{const extra=city.region==='Mango Jungle'?copy(' Il fait chaud ici !',' It’s warm here!'):city.region==='Coconut Islands'?copy(' Je sens l’air de la mer.',' I can smell the sea air.'):city.region==='Iron Hollow'?copy(' Les montagnes se dressent devant moi.',' The mountains rise before me.'):city.region==='Grand Central'?copy(' Il y a du mouvement partout.',' There is bustle everywhere.'):city.region==='Bearstone'?copy(' Les sculptures de pierre sont impressionnantes.',' The stone sculptures are impressive.'):copy('','');return copy('Me voici à '+city.name.fr+'.'+extra.fr,'Here I am in '+city.name.en+'.'+extra.en)};
+const record=(s:State,text:Copy,cost=1,journal?:State['log'][number]['journal']):State=>({...s,turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),feedback:text,log:[...s.log,{turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),text,...(journal?{journal}:{})}]});
 export function createEngine(w:World,c:CaseDefinition){
  const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,dossier:c.opening?dossierCatalog(w,c).filter(e=>e.id===c.opening!.id):[],marks:{},verified:[],turn:0,arrived:false,city:null,place:null,npc:null,seed,lucidity:0,insight:null,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
  const catalog=dossierCatalog(w,c);
@@ -23,7 +25,7 @@ export function createEngine(w:World,c:CaseDefinition){
  const won=(s:State)=>c.id!==EXPLORATION_ID&&s.arrested&&c.requirements[s.difficulty].every(e=>usable(s,e));
  const budget=(s:State)=>c.budgets[s.difficulty];
  const medal=(s:State)=>s.turn<=budget(s)?'gold':s.turn<=budget(s)*2?'silver':'bronze';
- const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...(c.date&&!c.dialogues[id]?.some(q=>q.id==='alibi')?[{id:'case:alibi',question:copy('Que faisiez-vous le '+c.date.fr+' ?','What were you doing on '+c.date.en+'?'),answer:copy('Je n’ai rien remarqué de particulier.','I did not notice anything unusual.'),cost:0}]:[]),...(c.date?[{id:'case:treasure',question:copy('Avez-vous entendu parler du '+c.treasure.name+' ?','Have you heard about the '+c.treasure.name+'?'),answer:copy('Oui, on parle de sa disparition !','Yes, everyone is talking about its disappearance!'),cost:0}]:[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
+ const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...(c.date&&!c.dialogues[id]?.some(q=>q.id==='alibi')?[{id:'case:alibi',question:copy('Que faisiez-vous le '+c.date.fr+' ?','What were you doing on '+c.date.en+'?'),answer:alibiReply(w.residents.find(n=>n.id===id)!),cost:0}]:[]),...(c.date?[{id:'case:treasure',question:copy('Avez-vous entendu parler du '+c.treasure.name+' ?','Have you heard about the '+c.treasure.name+'?'),answer:rumourReply(w.residents.find(n=>n.id===id)!),cost:0}]:[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
  const availableChoices=(s:State)=>s.npc?dialogueRules(s.npc).filter(q=>!s.asked[s.npc!]?.includes(q.id)&&(!q.gift||quantity(s.bag,q.gift)>0)&&(!q.requiresItem||quantity(s.bag,q.requiresItem)>0)&&(!q.requires||s[q.requires])&&hasClues(s,q.requiresClues)&&(q.minTrust===undefined||(s.trust[s.npc!]??0)>=q.minTrust)):[];
  const context=(s:State,language:'fr'|'en'):DialogueContext|null=>{
   const n=w.residents.find(n=>n.id===s.npc);if(!n)return null;
@@ -46,7 +48,7 @@ export function createEngine(w:World,c:CaseDefinition){
   if(a.type==='travel'){
    const city=w.cities.find(x=>x.id===(a.city||c.startCity)&&x.background);
    if(!city||city.id===s.city)return s;
-   return record({...s,arrived:true,city:city.id,place:null,npc:null},copy('Arrivée à '+city.name.fr+'.','Arrived in '+city.name.en+'.'),travelCostFor(s.city,city.id,city.travelCost,s.caseId===EXPLORATION_ID));
+   return record({...s,arrived:true,city:city.id,place:null,npc:null},copy('Arrivée à '+city.name.fr+'.','Arrived in '+city.name.en+'.'),travelCostFor(s.city,city.id,city.travelCost,s.caseId===EXPLORATION_ID),{kind:'travel',text:arrivalNote(city)});
   }
   if(a.type==='visit'){
    const place=w.places.find(x=>x.id===a.place&&x.city===s.city);
@@ -78,7 +80,7 @@ export function createEngine(w:World,c:CaseDefinition){
    const rule=c.searches[a.id],result=rule?.result||prop.inspection;
    if(rule&&!hasClues(s,rule.requiresClues))return {...s,feedback:copy('Rien de nouveau pour le moment. Reviens avec un autre indice.','Nothing new yet. Come back with another clue.')};
    if(s.searched.includes(a.id))return {...s,feedback:result};
-   return record({...s,...(rule?.grants?{[rule.grants]:true}:{}),searched:[...s.searched,a.id],dossier:addEntry(s,searchId(a.id),rule?1:0),clues:rule?[...s.clues,result]:s.clues},result,rule?1:0);
+   return record({...s,...(rule?.grants?{[rule.grants]:true}:{}),searched:[...s.searched,a.id],dossier:addEntry(s,searchId(a.id),rule?1:0),clues:rule?[...s.clues,result]:s.clues},result,rule?1:0,rule?{kind:rule.grants==='treasure'?'milestone':'clue',text:copy('En fouillant '+prop.name.fr+' : '+result.fr,'Searching '+prop.name.en+': '+result.en)}:undefined);
   }
   const npc=s.npc,wNpc=w.residents.find(x=>x.id===npc);
   if(!npc||!wNpc)return s;
@@ -107,9 +109,12 @@ export function createEngine(w:World,c:CaseDefinition){
   }
   if(a.type==='accuse'){
    if(c.id===EXPLORATION_ID)return s;
-   if(a.suspect!==npc||!usable(s,a.justification)||s.arrested)return s;
-   if(npc!==c.culprit||!c.arrestEvidence[s.difficulty].includes(a.justification)||!hasClues(s,c.arrestClues))return record({...s,trust:trust(-1)},copy('Accusation refusée. Continue ton enquête !','Accusation rejected. Keep investigating!'));
-   return record({...s,arrested:true},c.admission);
+   if(a.suspect!==npc||s.arrested)return s;
+   const confession=a.justification==='confession'&&s.dossier.some(e=>e.source===npc&&e.visual==='motive'&&c.arrestClues?.includes(e.id));
+   const validEvidence=a.justification==='confession'?confession&&c.arrestEvidence[s.difficulty].some(e=>usable(s,e)):usable(s,a.justification);
+   if(!validEvidence||c.opening&&!c.requirements[s.difficulty].every(e=>usable(s,e)))return s;
+   if(npc!==c.culprit||!(a.justification==='confession'?confession:c.arrestEvidence[s.difficulty].includes(a.justification))||!hasClues(s,c.arrestClues))return record({...s,trust:trust(-1)},copy('Accusation refusée. Continue ton enquête !','Accusation rejected. Keep investigating!'));
+   return record({...s,arrested:true},c.admission,1,{kind:'milestone',text:c.admission});
   }
   if(a.type!=='talk'&&a.type!=='confront'&&a.type!=='help')return s;
   const presented=a.type==='confront'?s.dossier.find(e=>e.id===a.clue):undefined;
@@ -117,7 +122,7 @@ export function createEngine(w:World,c:CaseDefinition){
   const q=availableChoices(s).find(x=>a.type==='talk'?x.id===a.id&&!x.confrontWith&&!x.task:a.type==='help'?x.id===a.id&&!!x.task:x.confrontWith?.includes(a.clue));
   const witness=presented&&w.residents.find(n=>n.id===presented.source);
   const challenge=presented?(witness?copy('J’ai un témoignage de '+witness.name.fr+' : « '+presented.text.fr+' » Qu’en dites-vous ?','I have a statement from '+witness.name.en+': “'+presented.text.en+'” What do you say?'):copy('Regardez cet indice : '+presented.text.fr+' Qu’en dites-vous ?','Look at this clue: '+presented.text.en+' What do you say?')):undefined;
-  if(a.type==='confront'&&!q){const response=copy('Cet indice ne contredit rien de ce que je vous ai dit.','That clue does not contradict anything I have told you.');return record({...s,messages:append(s,npc,challenge!,response)},response,0);}
+  if(a.type==='confront'&&!q){const response=objectionReply(wNpc,(s.messages[npc]||[]).filter(m=>m.speaker==='detective'&&(m.text.en.startsWith('I have a statement')||m.text.en.startsWith('Look at this clue'))).length);return record({...s,messages:append(s,npc,challenge!,response)},response,0);}
   if(!q)return s;
   if(a.type==='help'){
    const task=q.task!;if(!Array.isArray(a.items)||a.items.length!==task.items.length||new Set(a.items).size!==task.items.length||!task.items.every(id=>a.items.includes(id)&&quantity(s.bag,id)))return record(s,copy('Essaie une autre combinaison. Tes objets restent dans le sac.','Try another combination. Your items stay in the bag.'),0);
@@ -125,7 +130,7 @@ export function createEngine(w:World,c:CaseDefinition){
   if(q.gift&&!canGift(w,c,q.gift))return s;
   let nextBag=q.gift?adjustBag(s.bag,q.gift,-1):s.bag;
   if(a.type==='help'&&q.task){for(const id of q.task.items)if(canGift(w,c,id)&&counted(w,c,id))nextBag=adjustBag(nextBag,id,-1);if(q.task.produces)nextBag=addInventory(w,c,nextBag,q.task.produces,1)}
-  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:nextBag,messages:append(s,npc,challenge||q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1,a.type==='confront'?[...(q.requiresClues||[]),a.clue]:undefined),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
+  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:nextBag,messages:append(s,npc,challenge||q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1,a.type==='confront'?[...(q.requiresClues||[]),a.clue]:undefined),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1,(q.clue||q.grants||q.id==='request')?{kind:q.clue||q.grants?'clue':'interview',text:copy('Discussion avec '+wNpc.name.fr+' : « '+q.answer.fr+' »','Spoke with '+wNpc.name.en+': “'+q.answer.en+'”')}:undefined);
  }
  return {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable};
 }

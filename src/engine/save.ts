@@ -13,7 +13,7 @@ export const SAVE_KEY='zda.save',EXPLORATION_SAVE_KEY='zda.exploration',SESSION_
 export type Session='case'|'explore';
 const keyFor=(session:Session)=>session==='explore'?EXPLORATION_SAVE_KEY:SAVE_KEY;
 export type SavedView='world'|'city'|'place';
-export type SavedPanel='start'|'travel'|'talk'|'detective'|'backpack'|'notebook'|'registry'|'briefing'|'search'|'accuse'|'settings'|'hq'|null;
+export type SavedPanel='start'|'travel'|'talk'|'detective'|'backpack'|'notebook'|'journal'|'registry'|'briefing'|'search'|'accuse'|'settings'|'hq'|null;
 export type Snapshot={state:State;started:boolean;view:SavedView;lang:Language;panel:SavedPanel;destination:string;searchedObject:string|null;showHint:boolean};
 type StorageLike=Pick<Storage,'getItem'|'setItem'>;
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -33,14 +33,14 @@ export function validSnapshot(x:unknown):x is Snapshot{
  if(!Array.isArray(s.dossier)||!s.dossier.every(e=>obj(e)&&catalog.some(c=>c.id===e.id)&&text(e.text)&&cities.includes(String(e.city))&&places.includes(String(e.place))&&(e.turn===null||count(e.turn))&&(e.uses===undefined||strings(e.uses,catalog.map(c=>c.id))))||!obj(s.marks)||!Object.entries(s.marks).every(([id,m])=>catalog.some(c=>c.id===id)&&['accepted','uncertain','discarded'].includes(String(m)))||!strings(s.verified,['photo','treasure','witness']))return false;
  if(s.lucidity!==undefined&&(!count(s.lucidity)||s.lucidity>2)||s.insight!==undefined&&s.insight!==null&&!text(s.insight))return false;
  if(!count(s.turn)||!count(s.seed)||!['junior','expert'].includes(String(s.difficulty))||!bag(s.bag)||!obj(s.dropped)||!Object.entries(s.dropped).every(([id,b])=>places.includes(id)&&bag(b)))return false;
- if(!['arrived','photo','treasure','witness','arrested'].every(k=>typeof s[k]==='boolean')||!strings(s.searched,props)||!strings(s.collected,props)||!(s.feedback===null||text(s.feedback))||!Array.isArray(s.clues)||!s.clues.every(text)||!Array.isArray(s.log)||!s.log.every(l=>obj(l)&&count(l.turn)&&text(l.text)))return false;
+ if(!['arrived','photo','treasure','witness','arrested'].every(k=>typeof s[k]==='boolean')||!strings(s.searched,props)||!strings(s.collected,props)||!(s.feedback===null||text(s.feedback))||!Array.isArray(s.clues)||!s.clues.every(text)||!Array.isArray(s.log)||!s.log.every(l=>obj(l)&&count(l.turn)&&text(l.text)&&(l.journal===undefined||(obj(l.journal)&&['travel','interview','clue','milestone'].includes(String(l.journal.kind))&&text(l.journal.text)))))return false;
  if(!obj(s.messages)||!obj(s.asked)||!obj(s.trust)||!obj(s.socialDone))return false;
  const trust=s.trust,social=s.socialDone;
  if(!npcs.every(id=>Number.isInteger(trust[id])&&Number(trust[id])>=-3&&Number(trust[id])<=5&&strings(social[id],['trade','service'])))return false;
  const messages=s.messages,asked=s.asked;
  if(!npcs.every(id=>Array.isArray(messages[id])&&(messages[id] as unknown[]).every(m=>obj(m)&&['npc','detective'].includes(String(m.speaker))&&text(m.text))&&strings(asked[id],rules.dialogueRules(id).map(d=>d.id))))return false;
  if(!(s.city===null||cities.includes(String(s.city)))||!(s.place===null||world.places.some(p=>p.id===s.place&&p.city===s.city))||!(s.npc===null||world.places.some(p=>p.id===s.place&&p.residents.includes(String(s.npc))))||s.arrived!==(s.city!==null))return false;
- return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','backpack','notebook','registry','briefing','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
+ return typeof x.started==='boolean'&&['world','city','place'].includes(String(x.view))&&(x.view!=='city'||s.city!==null)&&(x.view!=='place'||s.place!==null)&&['fr','en'].includes(String(x.lang))&&(x.panel===null||['start','travel','talk','detective','backpack','notebook','journal','registry','briefing','search','accuse','settings','hq'].includes(String(x.panel)))&&(!(x.panel==='talk'||x.panel==='accuse')||(x.view==='place'&&s.npc!==null))&&(x.panel!=='search'||(x.view==='place'&&world.props.some(p=>p.id===x.searchedObject&&p.place===s.place)))&&cities.includes(String(x.destination))&&(x.searchedObject===null||props.includes(String(x.searchedObject)))&&typeof x.showHint==='boolean';
 }
 export function readSave(storage:StorageLike,session:Session='case'):{snapshot:Snapshot|null;error:boolean}{
  try{

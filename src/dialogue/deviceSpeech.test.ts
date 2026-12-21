@@ -33,7 +33,7 @@ test('even one installed voice has a faster detective and varied resident pitche
  const one=[voice('Local','fr-FR')],detective=voiceProfile(one,'detective','fr')!;
  const residents=['morris','timus','pip','chief-baxter','rocky','dr-rosie','woody'].map(id=>voiceProfile(one,id,'fr')!);
  expect(detective.rate).toBeGreaterThan(1);
- expect(residents.every(p=>p.rate>=1&&p.voice===one[0])).toBe(true);
+ expect(residents.every(p=>p.rate>=.85&&p.voice===one[0])).toBe(true);
  expect(new Set(residents.map(p=>p.pitch)).size).toBeGreaterThanOrEqual(4);
  expect(new Set(residents.map(p=>p.rate)).size).toBeGreaterThanOrEqual(3);
  expect(Math.max(...residents.map(p=>p.pitch))-Math.min(...residents.map(p=>p.pitch))).toBeGreaterThan(0.4);
@@ -43,4 +43,14 @@ test('audition bank offers distinct local profiles and previews selected rate an
  const speech=new DeviceSpeech({getVoices:()=>voices,speak:u=>queued.push(u),cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
  const options=speech.options('fr');expect(options).toHaveLength(12);expect(new Set(options.map(o=>o.pitch)).size).toBe(6);
  const young=options.find(o=>o.style==='young')!;const done=speech.preview(line('detective'),young.id);expect(queued.at(-1)?.pitch).toBe(young.pitch);expect(queued.at(-1)?.voice).toBe(young.voice);speech.stop();await done;
+});
+test('Baxter prioritizes British/US accents and slower speech; English auditions offer more profiles',async()=>{
+ const en=[voice('UK','en-GB'),voice('US','en-US'),voice('India','en-IN'),voice('Australia','en-AU'),voice('Nigeria','en-NG')];
+ const queued:SpeechSynthesisUtterance[]=[];
+ const speech=new DeviceSpeech({getVoices:()=>en,speak:u=>queued.push(u),cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+ const chief=voiceProfile(en,'chief-baxter','en')!;expect(chief.voice.lang).toBe('en-GB');expect(chief.rate).toBeLessThan(.95);
+ const done=speech.speak(line('chief-baxter','en'));expect(queued[0].volume).toBe(1);expect(queued[0].rate).toBeLessThan(.95);speech.stop();await done;
+ expect(speech.options('en').filter(o=>o.voice.lang==='en-GB').length).toBeGreaterThan(6);
+ const profiles=Array.from({length:200},(_,i)=>voiceProfile(en,'npc'+i,'en')!);
+ expect(profiles.filter(p=>['en-GB','en-US'].includes(p.voice.lang)).length).toBeGreaterThan(150);
 });

@@ -11,21 +11,30 @@ const hash=(id:string)=>{let n=2166136261;for(let i=0;i<id.length;i++)n=Math.imu
 export function localVoices(voices:readonly SpeechSynthesisVoice[],language:Language):SpeechSynthesisVoice[]{
  return voices.filter(v=>v.localService&&languageOf(v.lang)===language).sort((a,b)=>a.voiceURI.localeCompare(b.voiceURI)||a.name.localeCompare(b.name));
 }
+const accent=(v:SpeechSynthesisVoice)=>v.lang.toLowerCase().replace('_','-');
+const mainEnglish=(v:SpeechSynthesisVoice)=>['en-us','en-gb'].includes(accent(v));
+const preferredPool=(pool:SpeechSynthesisVoice[],language:Language)=>language==='en'&&pool.some(mainEnglish)?pool.filter(mainEnglish):pool;
 export function voiceProfile(voices:readonly SpeechSynthesisVoice[],speakerId:string,language:Language){
  const pool=localVoices(voices,language),n=hash(speakerId);
  if(!pool.length)return null;
- // Keep the detective steady; use different local voices and stronger but intelligible profiles for residents.
- const detectiveVoice=pool.find(v=>v.default)||pool[0];
- if(speakerId==='detective')return {voice:detectiveVoice,pitch:1.20,rate:1.12};
- const pitches=[0.70,0.80,0.90,1.15,1.28,1.42,1.55],rates=[1.02,1.08,1.14,1.20,1.26];
- return {voice:pool[(n>>>8)%pool.length],pitch:pitches[(n>>>5)%pitches.length],rate:rates[(n>>>16)%rates.length]};
+ const main=preferredPool(pool,language);
+ const detectiveVoice=main.find(v=>v.default)||main[0];
+ if(speakerId==='chief-baxter')return {voice:main.find(v=>accent(v)==='en-gb')||detectiveVoice,pitch:.93,rate:.85};
+ if(speakerId==='detective')return {voice:detectiveVoice,pitch:1.16,rate:1.02};
+ // Most English residents use UK/US; smaller groups use other installed accents.
+ const other=pool.filter(v=>!main.includes(v)),accentPool=other.length&&n%10===0?other:main;
+ const voice=accentPool[(n>>>8)%accentPool.length];
+ if(language==='en'){const preferred=[{pitch:1.40,rate:1.12},{pitch:1.28,rate:1.18},{pitch:1.40,rate:1.08},{pitch:1.28,rate:1.14},{pitch:1.13,rate:.98},{pitch:1.08,rate:1.06}];const picked=preferred[(n>>>5)%preferred.length];return {voice,...picked}}
+ const pitches=[.88,.83,1.10,1.32,1.39,1.43,1.47],rates=[.96,1.00,1.04,1.08,1.12];
+ return {voice,pitch:pitches[(n>>>5)%pitches.length],rate:rates[(n>>>16)%rates.length]};
 }
 export type Audition={id:string;name:string;voice:SpeechSynthesisVoice;pitch:number;rate:number;style:string};
 const styles=[{style:'natural',pitch:1.08,rate:1.10},{style:'warm',pitch:1.20,rate:1.06},{style:'young',pitch:1.40,rate:1.12},{style:'calm',pitch:.92,rate:.90},{style:'deep',pitch:.78,rate:1.02},{style:'lively',pitch:1.28,rate:1.25}];
-export function auditions(voices:readonly SpeechSynthesisVoice[],lang:Language):Audition[]{return localVoices(voices,lang).flatMap(voice=>styles.map(s=>({...s,voice,name:voice.name,id:voice.voiceURI+'|'+s.style})))}
-type VoicePreferences={narrator?:string;characters?:string[]};
+const englishExtra=[{style:'bright',pitch:1.34,rate:1.02},{style:'gentle',pitch:1.06,rate:.92},{style:'storyteller',pitch:1.13,rate:.87},{style:'cheerful',pitch:1.24,rate:1.09},{style:'professor',pitch:.87,rate:.85},{style:'sprightly',pitch:1.48,rate:1.06}];
+export function auditions(voices:readonly SpeechSynthesisVoice[],lang:Language):Audition[]{return localVoices(voices,lang).flatMap(voice=>(lang==='en'&&mainEnglish(voice)?[...styles.filter(s=>s.style!=='deep'),...englishExtra]:lang==='en'&&accent(voice)==='en-au'?styles.filter(s=>!['deep','calm'].includes(s.style)):styles).map(s=>({...s,voice,name:voice.name,id:voice.voiceURI+'|'+s.style})))}
+type VoicePreferences={narrator?:string;chief?:string;characters?:string[]};
 const voiceKey=(lang:Language)=>'zda.voice.profiles.'+lang;
-export function readVoicePreferences(lang:Language):VoicePreferences{try{const p=JSON.parse(localStorage.getItem(voiceKey(lang))||'{}');return {narrator:typeof p.narrator==='string'?p.narrator:undefined,characters:Array.isArray(p.characters)?p.characters.filter((v:unknown)=>typeof v==='string'):undefined}}catch{return {}}}
+export function readVoicePreferences(lang:Language):VoicePreferences{try{const p=JSON.parse(localStorage.getItem(voiceKey(lang))||'{}');return {chief:typeof p.chief==='string'?p.chief:undefined,narrator:typeof p.narrator==='string'?p.narrator:undefined,characters:Array.isArray(p.characters)?p.characters.filter((v:unknown)=>typeof v==='string'):undefined}}catch{return {}}}
 export function writeVoicePreferences(lang:Language,p:VoicePreferences){try{localStorage.setItem(voiceKey(lang),JSON.stringify(p))}catch{}}
 type SpeechPort=Pick<SpeechSynthesis,'getVoices'|'speak'|'cancel'|'addEventListener'|'removeEventListener'>;
 export class DeviceSpeech implements SpeechOutput{
@@ -41,13 +50,14 @@ export class DeviceSpeech implements SpeechOutput{
  }
  speak(line:SpeechLine,previewId?:string):Promise<void>{
   const options=this.options(line.language),prefs=readVoicePreferences(line.language),pool=options.filter(o=>prefs.characters?.includes(o.id));
-  const selected=previewId?options.find(o=>o.id===previewId):line.speakerId==='detective'?options.find(o=>o.id===prefs.narrator):pool.length?pool[hash(line.speakerId)%pool.length]:undefined;
+  const preferred=pool.filter(o=>line.language!=='en'||mainEnglish(o.voice)),other=pool.filter(o=>!preferred.includes(o)),n=hash(line.speakerId),residentPool=preferred.length?(other.length&&n%10===0?other:preferred):pool;
+  const selected=previewId?options.find(o=>o.id===previewId):line.speakerId==='chief-baxter'?options.find(o=>o.id===prefs.chief&& (line.language!=='en'||mainEnglish(o.voice))):line.speakerId==='detective'?options.find(o=>o.id===prefs.narrator):residentPool.length?residentPool[n%residentPool.length]:undefined;
   const profile=selected||voiceProfile(this.voices(),line.speakerId,line.language);
   if(!this.synth||!this.makeUtterance||!profile||!line.text.trim())return Promise.resolve();
   return new Promise(resolve=>{
    const finish=()=>{this.pending.delete(finish);resolve()};this.pending.add(finish);
    try{
-    const u=this.makeUtterance!(line.text);u.voice=profile.voice;u.lang=profile.voice.lang;u.pitch=profile.pitch;u.rate=profile.rate;
+    const u=this.makeUtterance!(line.text);u.voice=profile.voice;u.lang=profile.voice.lang;u.pitch=profile.pitch;u.rate=!previewId&&line.speakerId==='chief-baxter'?Math.min(.90,profile.rate):profile.rate;u.volume=1;
     u.onend=finish;u.onerror=finish;this.synth!.speak(u);
    }catch{finish()}
   });
