@@ -3,7 +3,7 @@ export type Vec3=readonly [number,number,number];
 export type Camera3D={x:number;z:number;zoom:number;yaw:number;pitch:number};
 export type Viewport={width:number;height:number};
 export type Motion={x:number;y:number};
-export const DEFAULT_CAMERA:Camera3D={x:0,z:0,zoom:1,yaw:0,pitch:48};
+export const DEFAULT_CAMERA:Camera3D={x:0,z:0,zoom:1,yaw:0,pitch:70};
 const rad=Math.PI/180,tanHalf=Math.tan(40*rad/2);
 export const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
 export const sub=(a:Vec3,b:Vec3):Vec3=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
@@ -16,6 +16,12 @@ function lookAt(eye:Vec3,target:Vec3){
  return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]);
 }
 function perspective(aspect:number){const f=1/tanHalf,near=.5,far=1500,nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0])}
+// High overhead overview becomes an oblique, more dimensional visit at close zoom.
+export function automaticPitch(zoom:number){
+ const t=clamp(Math.log(Math.max(.8,zoom))/Math.log(6),0,1);
+ return 70-35*t;
+}
+export function zoomCamera(c:Camera3D,zoom:number,automatic=true){return clampCamera({...c,zoom,pitch:automatic?automaticPitch(zoom):c.pitch})}
 export function clampCamera(c:Camera3D):Camera3D{
  const zoom=clamp(c.zoom,.8,6),f=Math.max(0,Math.min(1,(zoom-1)/1.25));
  return {zoom,yaw:((c.yaw%360)+360)%360,pitch:clamp(c.pitch,28,82),x:f?clamp(c.x,-55*f,55*f):0,z:f?clamp(c.z,-48*f,36*f):0};

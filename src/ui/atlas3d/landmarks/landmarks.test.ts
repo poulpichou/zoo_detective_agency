@@ -108,3 +108,13 @@ test('all visible atlas destinations have modular landmarks, except intentionall
  const hidden=['toyforge','iron-mine'];
  for(const p of PLACEMENTS)for(const n of p.model.nodes)expect(!!p.model.landmarks?.some(l=>l.id===n.id)).toBe(!hidden.includes(n.id));
 });
+test('whole-city yaw rotates component offsets and meshes together',()=>{
+ const l:Landmark={id:'test',reference:'test',yaw:-90,parts:[part('box',1,2,m=>m.box(0,0,0,1,2,1,0xaabbcc,9))]};
+ const t={x:8,y:0,z:12,yaw:15,scale:2},anchor=[3,0,-1] as const;
+ const {mesh,components}=assembleLandmark(l,t,anchor,()=>0);
+ const origin=transform(transform([1,0,2],{x:3,y:0,z:-1,yaw:-90,scale:1}),t),local=new Mesh();l.parts[0].draw(local);
+ for(let i=0;i<local.data.length;i+=STRIDE){
+  const target=transform([local.data[i],local.data[i+1],local.data[i+2]],{...t,x:origin[0],y:components[0].floor,z:origin[2],yaw:-75});
+  expect(mesh.data.slice(i,i+3)).toEqual([...target]);
+ }
+});

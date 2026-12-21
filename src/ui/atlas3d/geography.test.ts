@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
-import {channelAt,ground,rawGround,shore,RIVERS,riverSamples} from './geography';
-import {worldStops} from './model';
+import {channelAt,ground,rawGround,shore,RIVERS,riverSamples,urbanCover,bearstoneTerrace} from './geography';
+import {worldStops,heightAt,worldRoute} from './model';
 import {bakeSurface,SURFACE_BOUNDS} from './terrainSurface';
 test('shared northern highlands, raised Bearstone and coastal underwater anchors',()=>{
  expect(rawGround(-18,-19)).toBeGreaterThan(2.5);
@@ -60,4 +60,16 @@ test('northern bay is connected to open sea and local towns no longer overlap',(
  expect(b[2]).toBeLessThan(p[2]-4);
  for(let z=-32;z>=-46;z-=.5)expect(shore(-17,z)).toBeGreaterThan(0);
  expect(shore(b[0]+1.35*1.12,b[2]-.8*1.12)).toBeGreaterThan(0);
+});
+test('capital preserves a northern green park and a walkable estuary crossing; Acropolis alone is on the terrace',()=>{
+ const d=worldStops.zootown,m=worldStops['main-street'],p=worldStops['squirrel-park'];
+ expect(p[0]).toBeGreaterThan(d[0]);expect(p[0]).toBeLessThan(m[0]);
+ expect(p[2]).toBeLessThan(Math.min(d[2],m[2])-4);
+ expect(urbanCover(p[0],p[2])).toBe(0);expect(urbanCover(d[0],d[2])).toBeGreaterThan(.4);
+ expect(shore(-32.65,2.8)).toBeGreaterThan(0);
+ expect(shore(-34.9,2.8)).toBeLessThan(0);expect(shore(-30.5,2.8)).toBeLessThan(0);
+ expect(heightAt(-32.65,2.8)).toBeGreaterThan(1);
+ expect(worldRoute('zootown','main-street').some(([x,y,z])=>Math.abs(x+32.65)<.4&&Math.abs(z-2.8)<.43&&y>1)).toBe(true);
+ const s=worldStops.stoneworks,a=worldStops.acropolis;
+ expect(s[1]+1).toBeLessThan(a[1]);expect(bearstoneTerrace(s[0],s[2])).toBeLessThan(.2);
 });

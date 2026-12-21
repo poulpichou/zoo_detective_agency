@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
 import {atlasCities} from '../../world/atlas';
-import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D} from './math';
+import {cameraMatrix,clampCamera,DEFAULT_CAMERA,orbit3D,pan3D,project3D,automaticPitch,zoomCamera} from './math';
 import {assembleWorld,WORLD_IDS,worldLabels,worldRoute,worldStops,pointOnRoute,heightAt,smoothRoute,edgePoints} from './model';
 import {PLACEMENTS} from './layout';
 import {Mesh,STRIDE,transform,inverseXZ} from './mesh';
@@ -35,7 +35,7 @@ test('camera has real height, full orbit, bounded pitch/zoom and pan',()=>{
  expect(project3D([0,5,0],matrix,size).y).toBeLessThan(project3D([0,0,0],matrix,size).y);
  expect(clampCamera({x:100,z:-100,zoom:100,yaw:560,pitch:100})).toEqual({x:55,z:-48,zoom:6,yaw:200,pitch:82});
  expect(clampCamera({...DEFAULT_CAMERA,yaw:-20,pitch:0}).yaw).toBe(340);
- expect(orbit3D(DEFAULT_CAMERA,100,50).pitch).toBe(59);
+ expect(orbit3D(DEFAULT_CAMERA,100,50).pitch).toBe(81);
  expect(pan3D({...DEFAULT_CAMERA,zoom:3},100,50,size).x).toBeLessThan(0);
  expect(project3D(worldLabels['toyforge'],cameraMatrix({...DEFAULT_CAMERA,yaw:180},size),size)).not.toEqual(project3D(worldLabels['toyforge'],matrix,size));
 });
@@ -74,4 +74,11 @@ test('ordinary labels wait for zoom, keep their side and require space before re
  expect(hidden.boxes.a).toBeUndefined();expect(hidden.slots.a).toBe(first.slots.a);
  const back=stableAtlasLabels([{...a,x:202}],640,360,hidden.slots,hidden.boxes);
  expect(back.slots.a).toBe(first.slots.a);expect(back.boxes.a).toBeDefined();
+});
+
+test('automatic camera pitch descends continuously with zoom and keeps expert override',()=>{
+ expect(automaticPitch(1)).toBe(70);expect(automaticPitch(6)).toBe(35);
+ for(let z=1.1;z<6;z+=.1)expect(automaticPitch(z)).toBeLessThan(automaticPitch(z-.1));
+ expect(zoomCamera(DEFAULT_CAMERA,3).pitch).toBe(automaticPitch(3));
+ expect(zoomCamera(DEFAULT_CAMERA,3,false).pitch).toBe(DEFAULT_CAMERA.pitch);
 });

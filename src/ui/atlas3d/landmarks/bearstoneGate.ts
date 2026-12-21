@@ -7,16 +7,16 @@ import {MAT} from '../architectureMaterials';
 function knight(m:Mesh,x:number,y:number,z:number,s:number,variant=0){
  const stone=0xd1c8b0,shade=0x89806d,edge=0xe5dbc3;
  m.box(x,y-.04*s,z,1.05*s,.19*s,.62*s,shade,MAT.carvedStone);
- for(const d of [-1,1]){m.box(x+d*.22*s,y+.11*s,z,.34*s,.51*s,.39*s,stone,MAT.carvedStone);m.ellipsoid(x+d*.29*s,y+.68*s,z+.04*s,.19*s,.16*s,.21*s,edge,7,3,undefined,MAT.carvedStone)}
- m.ellipsoid(x,y+1.03*s,z,.49*s,.50*s,.32*s,stone,10,5,undefined,MAT.carvedStone);
+ for(const d of [-1,1]){m.box(x+d*.22*s,y+.11*s,z,.34*s,.51*s,.39*s,stone,MAT.carvedStone);m.ellipsoid(x+d*.29*s,y+.68*s,z+.06*s,.19*s,.16*s,.26*s,edge,7,3,undefined,MAT.carvedStone)}
+ m.ellipsoid(x,y+1.03*s,z,.49*s,.50*s,.40*s,stone,10,5,undefined,MAT.carvedStone);
  m.box(x,y+.94*s,z+.29*s,.71*s,.13*s,.08*s,shade,MAT.carvedStone);
- m.ellipsoid(x,y+1.71*s,z,.43*s,.37*s,.35*s,edge,10,5,undefined,MAT.carvedStone);
+ m.ellipsoid(x,y+1.71*s,z,.43*s,.37*s,.40*s,edge,10,5,undefined,MAT.carvedStone);
  for(const d of [-1,1]){m.ellipsoid(x+d*.31*s,y+2.00*s,z+.04*s,.18*s,.19*s,.15*s,stone,7,3,undefined,MAT.carvedStone);m.ellipsoid(x+d*.50*s,y+1.12*s,z,.17*s,.31*s,.16*s,stone,7,4,undefined,MAT.carvedStone)}
- m.ellipsoid(x,y+1.63*s,z+.29*s,.29*s,.17*s,.145*s,edge,8,4,undefined,MAT.carvedStone);
+ m.ellipsoid(x,y+1.63*s,z+.38*s,.29*s,.17*s,.19*s,edge,8,4,undefined,MAT.carvedStone);
  m.box(x,y+1.84*s,z+.30*s,.64*s,.09*s,.15*s,shade,MAT.carvedStone);
- for(const d of [-1,1])m.ellipsoid(x+d*.15*s,y+1.74*s,z+.38*s,.048*s,.048*s,.026*s,0x625d50,6,3);
- m.ellipsoid(x,y+1.66*s,z+.45*s,.10*s,.06*s,.035*s,0x756b59,6,3);
- const shieldX=x+(variant===1?.31:-.36)*s,shieldY=y+.99*s,front=z+.37*s;
+ for(const d of [-1,1])m.ellipsoid(x+d*.15*s,y+1.74*s,z+.45*s,.048*s,.048*s,.026*s,0x625d50,6,3);
+ m.ellipsoid(x,y+1.66*s,z+.55*s,.10*s,.06*s,.035*s,0x756b59,6,3);
+ const shieldX=x+(variant===1?.31:-.36)*s,shieldY=y+.99*s,front=z+.46*s;
  disk(m,shieldX,shieldY,front,.36*s,shade,MAT.carvedStone,12);disk(m,shieldX,shieldY,front+.012*s,.31*s,edge,MAT.carvedStone,12);
  disk(m,shieldX,shieldY,front+.025*s,.105*s,shade,MAT.carvedStone,10);for(let i=0;i<6;i++){let a=i*Math.PI/3;disk(m,shieldX+Math.cos(a)*.23*s,shieldY+Math.sin(a)*.23*s,front+.025*s,.031*s,shade,MAT.carvedStone,6)}
  const weapon=x+(variant===1?-.55:.54)*s;m.box(weapon,y+.18*s,z+.26*s,.074*s,1.24*s,.065*s,edge,MAT.carvedStone);m.box(weapon,y+.93*s,z+.28*s,.30*s,.075*s,.08*s,shade,MAT.carvedStone);
@@ -28,7 +28,7 @@ export const bearstoneGate:Landmark={id:'bearstone-gate',reference:'assets/citie
   for(const [x,z,w,h,d] of [[-1.45,-.65,2.05,1.62,2.3],[0,-.70,2.5,1.88,2.6],[1.45,-.65,2.05,1.62,2.3]] as const)cliff(m,x,-.26,z,w,h,d,0x989583,MAT.cliff);
   for(const [x,scale,variant] of [[-1.28,.61,0],[0,.91,1],[1.28,.61,2]] as const){
    const figure=new Mesh();knight(figure,0,0,0,scale,variant);
-   m.append(figure,{x,y:-.16,z:.65,yaw:0,scale:1},p=>[p[0],p[1],.65+(p[2]-.65)*.65]);
+   m.append(figure,{x,y:-.16,z:.85,yaw:0,scale:1});
   }
  })
 

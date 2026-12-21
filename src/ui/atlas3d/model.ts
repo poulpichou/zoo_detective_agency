@@ -24,6 +24,8 @@ export const worldLabels:Record<string,Vec3>=Object.fromEntries(placements.flatM
 export function heightAt(x:number,z:number){
  const ch=channelAt(x,z);let y=Math.max(0,ground(x,z),ch&&ch.distance<ch.width+.1?ch.level+.19:0);
  for(const p of placements){if(!p.model.relief)continue;const [lx,lz]=inverseXZ(x,z,p.t);if(Math.abs(lx)>13||Math.abs(lz)>15)continue;const h=p.model.relief(lx,lz);if(h>.03)y=Math.max(y,p.t.y+baseAt(p,x,z)+h*p.scale)}
+ // Deck height only for the driveable central strip; the underlying sea remains untouched.
+ if(Math.abs(z-2.8)<.43&&Math.abs(x+32.65)<1.77)y=Math.max(y,.05+.76*1.35);
  return y;
 }
 const length=(a:Vec3,b:Vec3)=>Math.hypot(...sub(a,b));
@@ -40,7 +42,7 @@ export function roadTint(x:number,z:number){
 }
 function edgeControls(edge:Edge):Vec3[]{
  const [a,b,mode]=edge,A=worldStops[a],B=worldStops[b],dx=B[0]-A[0],dz=B[2]-A[2],len=Math.hypot(dx,dz);
- if(a==='main-street'&&b==='zootown'||b==='main-street'&&a==='zootown')return [A,[-32.65,0,2.8],B];
+ if(a==='main-street'&&b==='zootown'||b==='main-street'&&a==='zootown')return a==='zootown'?[A,[-34.28,0,2.8],[-31.00,0,2.8],B]:[A,[-31.00,0,2.8],[-34.28,0,2.8],B];
  const amplitude=Math.min(1.9,len*.13),side=(a.charCodeAt(0)+b.charCodeAt(0))%2?1:-1;
  const candidate=(sign:number):Vec3=>[(A[0]+B[0])/2-dz/Math.max(.001,len)*amplitude*sign,0,(A[2]+B[2])/2+dx/Math.max(.001,len)*amplitude*sign];
  const p=candidate(side),q=candidate(-side),mid=mode==='sea'?p:shore(p[0],p[2])<=shore(q[0],q[2])?p:q;
@@ -89,6 +91,7 @@ export function assembleWorld(withOverview=false){
  const before=mesh.triangles,roadPoints:Vec3[]=[];
  for(const edge of EDGES){if(edge[2]==='sea')continue;const points=edgePoints(edge);roadPoints.push(...points);for(let i=1;i<points.length;i++){
   const a=points[i-1],b=points[i],x=(a[0]+b[0])/2,z=(a[2]+b[2])/2,ch=channelAt(x,z);
+  if(Math.abs(z-2.8)<.43&&Math.abs(x+32.65)<1.77)continue;
   if(ch&&ch.distance<ch.width+.12&&shore(x,z)<1.5){
    const deck=(p:Vec3):Vec3=>[p[0],p[1]+.04,p[2]];line(mesh,deck(a),deck(b),.62,rgb(0xa98556),2);
    const dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1;

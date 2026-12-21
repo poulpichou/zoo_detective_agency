@@ -12,6 +12,11 @@ export function shore(x:number,z:number){
 // Continuous heightfield, with broad uplands, foothills and coast-driven cliffs.
 // Coordinates are world geography, never dependent on the placement of a city mesh.
 const hill=(x:number,z:number,cx:number,cz:number,rx:number,rz:number)=>Math.exp(-(((x-cx)/rx)**2+((z-cz)/rz)**2));
+// Urban ground lies around the two southern city groups, with a green northern park reserve.
+export function urbanCover(x:number,z:number){
+ const oval=1-smooth(.65,1.2,Math.hypot((x+31.6)/10.3,(z-2.3)/4.5));
+ const weight=oval*smooth(-2.1,.2,z);return weight?weight*smooth(.1,1.0,-shore(x,z)):0;
+}
 export function marsh(x:number,z:number){return hill(x,z,15,-19,8,6)}
 // Smooth northern shoulder and irregular, steeper south-facing terrace edge.
 export function bearstoneTerrace(x:number,z:number){

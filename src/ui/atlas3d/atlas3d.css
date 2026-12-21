@@ -7,3 +7,13 @@
 .atlas3d-pin{min-height:0;width:26px;height:26px;display:grid;place-items:center;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}.atlas3d-dot{width:10px;height:10px;background:#b9c3b9;box-shadow:0 1px 3px #143343}.atlas3d-pin.live .atlas3d-dot{background:#f7d082}.atlas3d-pin.here .atlas3d-dot{background:#8ee4a1}.atlas3d-pin.chosen{box-shadow:none}.atlas3d-pin.chosen .atlas3d-dot{outline:2px solid #ffe4a7}.atlas3d-label{position:absolute;height:19px;display:grid;place-items:center;white-space:nowrap;font-size:10px;color:#fff4da;background:#233d38df;border:1px solid #d1b77d77;border-radius:4px;pointer-events:auto;line-height:1}.atlas3d-controls{z-index:12;grid-template-columns:repeat(2,34px)}.atlas3d-controls button{height:32px;font-size:17px}.atlas3d-controls button[aria-pressed=true]{background:#c4a15d;color:#182e2d}.atlas3d .atlas-info{z-index:11}.atlas3d-switch{z-index:14}
 
 .atlas3d,.atlas-experiment-shell{touch-action:none;overscroll-behavior:none}.atlas3d button{touch-action:none}
+
+/* Normal view exposes only a small settings button. The panel never takes map layout space. */
+.atlas3d-view-menu{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:12;display:grid;justify-items:end;gap:5px}
+.atlas3d-settings{width:38px;height:38px;min-height:0;padding:2px;font-size:22px;background:#203b37ed;border-color:#d4b77c}
+.atlas3d-view-menu .atlas3d-controls{position:static;grid-row:1;grid-template-columns:repeat(2,minmax(75px,1fr));padding:6px;background:#203b37ef;border:1px solid #d4b77c88;border-radius:9px;gap:4px;max-width:min(190px,44vw)}
+.atlas3d-view-menu .atlas3d-controls button{height:29px;font-size:11px;white-space:nowrap;padding:3px 5px}
+.atlas3d-view-menu .atlas3d-controls button:nth-child(-n+4){font-size:18px}
+.atlas3d-view-menu .atlas3d-calibrate{grid-column:1/-1}
+.atlas3d .atlas3d-sensor{right:54px}
+.atlas3d-view-menu .atlas3d-settings{grid-row:2;grid-column:1}.atlas3d-view-menu .atlas3d-controls{grid-column:1}

@@ -43,3 +43,5 @@ Use the family's attached planning sketch as the starting point: essential city 
 
 ## P3.38 — Provisional final miniature batch
 Woodwork, freiroom, Sneaker City, Honey Hollow and Kangaroo Springs now have small separately editable map models based on existing catalogue themes. Honey Hollow remains paused and its confectionery model can be replaced; no new concept approval or artwork integration. Pumpkin Hollow's tall manor, pumpkins and marsh pools are now independently editable. Remaining artistic iterations should follow approved city panoramas, not treat these provisional models as canonical. Piou Circus stays a decorative flying fleet while its three views await separate content production.
+
+P3.39: 3D-only central composition: Main Street rotated, Squirrel Park north of the junction, shared estuary bridge, urban ground blend and satellite blocks outside park. Music Town orientation cleaned; Snowpeak reduced, Iron Gate mountain extended, Stoneworks moved off the Acropolis terrace, Bearstone sculptures given more depth. Added vegetation and toned down fields. Pirate/Turtle unchanged.
