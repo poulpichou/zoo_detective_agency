@@ -20,5 +20,5 @@ export const missionTreasuresV6=[
  treasure('Golden Knight Bear','golden-knight-bear','Un ours chevalier archer sculpté dans l’or.','A golden sculpture of a knight bear archer.')
 ] as const;
 // Authored catalogue may grow without changing the frozen ZDA5/ZDA6 seed pools.
-export const goldenHat=treasure('Golden Hat','golden-hat','Une casquette entièrement dorée, avec deux petites oreilles rondes.','An all-gold cap with two little round animal ears.');
+export const goldenHat=treasure('Golden Hat','golden-hat','Une casquette snapback entièrement dorée, à visière plate et deux longues oreilles pointues.','An all-gold snapback cap with a flat brim and two long pointed animal ears.');
 export const authoredTreasures=[...missionTreasuresV6,goldenHat] as const;

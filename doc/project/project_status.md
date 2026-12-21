@@ -199,3 +199,5 @@ Proposed 11 transparent treasure WebPs based on approved originals, retaining Go
 
 ### P3.54 — Five longer investigations
 Added five bilingual authored cases, 11–13 discoveries apiece excluding briefing/arrest; explicit mixed mission graphs, two independent branch joins, one alibi-elimination case, scene search, gifts, repairs, recipes, photo analysis, document trails and contextual confessions. Golden Hat joins the authored treasure catalogue; seeded providers unchanged. 11 selectable authored cases and 14 treasure sprites including Magic Guitar. See [batch design and validation](../gameplay/authored_cases_p354.md). Family device testing pending.
+
+### P3.55 — Golden Hat artwork and catalogue wording refined from family reference photos; flat snapback visor, long outward-pointing ears, transparent WebP. No change to the five new investigations, saved games or legacy generator.

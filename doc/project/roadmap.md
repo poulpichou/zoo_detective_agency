@@ -1,5 +1,5 @@
 # Roadmap — consolidated after P3.49 (2026-12-21)
-Current code release: P3.54. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
+Current code release: P3.55. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
 ## Completed foundation
 - P1–P2: Snowflake pilot, data-driven world and case model, bilingual deterministic engine, inventory, NPC profiles/trust, save/resume, legacy seeded generator and Inspector/Solver.
 - P3.1–P3.15: 19 playable cities, 101 locations, 86 residents and 290 props in current runtime, free exploration, map interaction, local links, personal screens and local narration, mobile PWA/private preview.

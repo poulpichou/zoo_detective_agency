@@ -65,3 +65,5 @@ Audit: 13 treasure illustrations, 11 formerly opaque and 2 already transparent; 
 
 ### P3.54 — Five authored family investigations
 Five fixed bilingual cases added alongside the six existing selectable investigations: Frozen Ears (Golden Hat), Talking Fish (Golden Fishy), Roar Contest (Thor), Tick-Tock Book (Golden Book), Flying Egg (Golden Egg). See [authored case batch](../gameplay/authored_cases_p354.md) for story dependencies and testing. Existing ZDA5/6 pools and save IDs remain frozen. Golden Hat has real alpha. No new world assets or gameplay engine redesign. Family playtest and Hat artwork review pending.
+
+### P3.55 — Golden Hat artwork revised to follow the family snapback shape from ref/golden_hat/: flat visor and long pointed ears. Stable treasure path, case IDs and gameplay unchanged; visual approval pending.

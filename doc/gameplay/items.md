@@ -32,7 +32,7 @@ ItemTask specifies a localized request, required exact distinct IDs and optional
 | Golden Egg | Œuf doré | Dragon egg, a favorite of Félix; smooth gold with circular dots of varying sizes based on the actual family reference |
 | Golden Dinosaur Transformer | Dinosaure Transformer doré | Thor, Basile's favorite, based on family STL |
 | Golden Knight Bear | Ours chevalier doré | Archer, Oscar's favorite, based on family STL |
-| Golden Hat | Casquette dorée | All-gold baseball cap with two rounded animal ears |
+| Golden Hat | Casquette dorée | All-gold snapback with a flat visor and two long outward-pointing ears |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
 
 ## P2.2 runtime catalogue (historical legacy behavior)
