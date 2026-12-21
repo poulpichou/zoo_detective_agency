@@ -8,7 +8,7 @@ import {world} from '../world/content';
 import {travelCostFor} from '../world/neighbors';
 import {addInventory,canGift,collection,collectionAvailable,counted} from './inventory';
 import {copy,type World,type Copy,type CityId,type PlaceId,type ObjectId,type NpcId,type Sauce} from '../world/model';
-import {parseCaseCode} from '../cases/generator';
+import {parseCaseCode} from '../cases/caseCodes';
 import {activeCase,resolveCase,EXPLORATION_ID} from '../cases/index';
 import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};

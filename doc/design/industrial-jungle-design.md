@@ -1,9 +1,9 @@
 # Jungle guardians and industrial production — family decisions (2026-12-13)
-These decisions supersede conflicting older locality descriptions in doc/world-map.md. Preserve the approved world map art until a dedicated atlas update.
+These decisions supersede conflicting older locality descriptions in doc/design/world-map.md. Preserve the approved world map art until a dedicated atlas update.
 ## Canonical family references
 Original figures designed in Blender by the family with Oscar and Basile, then 3D printed. Photos added to the repository:
-- [Knight Bear](../ref/knight_bear/) — reference for monumental temple guardians.
-- [Dino Transformer](../ref/dino_transformer/) — reference for metal manufacturing and finished figures, as well as the previously approved giant gate in Dino Valley.
+- [Knight Bear](../../ref/knight_bear/) — reference for monumental temple guardians.
+- [Dino Transformer](../../ref/dino_transformer/) — reference for metal manufacturing and finished figures, as well as the previously approved giant gate in Dino Valley.
 The photographs and original models determine the silhouettes, proportions, faces, armor and mechanical components. Do not substitute generic bears, generic dinosaur robots or unrelated commercial toys. Inspect the photos visually from multiple angles before generating final artwork. Keep the references intact.
 ## Mango Jungle — temple settlement (Banana Falls, provisional catalogue name)
 - Ancient jungle temples and monumental stone Knight Bear statues, as guardians of the sanctuary. Make them genuinely imposing, integrated into temple entrances, processional avenues and ruins among tropical vegetation. Retain recognizably family-designed silhouettes even under stone texture, moss and age.

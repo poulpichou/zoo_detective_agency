@@ -1,8 +1,8 @@
 # Iron Hollow — final approved artwork (2026-12-14)
-This document supersedes the two-destination proposal in doc/industrial-jungle-design.md for Iron Hollow only. The industrial region now has three nearby city-level destinations, in the same spirit as District/Main Street/Squirrel Park. World-map positions and navigation are not yet changed.
+This document supersedes the two-destination proposal in doc/design/industrial-jungle-design.md for Iron Hollow only. The industrial region now has three nearby city-level destinations, in the same spirit as District/Main Street/Squirrel Park. World-map positions and navigation are not yet changed.
 ## Status and assets
 - Iron Gate: approved city overview and four locations. The sleeping ibex and eagle are painted into the relevant backgrounds.
-- Iron Mine: approved city overview, seven locations and seven resident designs. Transparent WebP sprites are supplied as separate files; original approved lineup is retained in ref/iron_hollow/iron-mine-residents.png.
+- Iron Mine: approved city overview, seven locations and seven resident designs. Transparent WebP sprites are supplied as separate files; original approved lineup is retained in art-source/residents/iron-mine/iron-mine-residents.png.
 - Toyforge: final revised city overview, four approved workshop backgrounds and four approved resident designs. The approved close-up assembly view has no foreground jib crane or central hook; its finishing crane remains on the right.
 - All backgrounds use full native panoramic resolution (~2.1:1), WebP; the new Toyforge backgrounds are encoded losslessly from the final approved images; 10% horizontal and 5% vertical crop-safe margins when possible. Maintain sharp textures and a believable floor area for resident sprites.
 ## Iron Gate
@@ -34,7 +34,7 @@ Map: public/assets/cities/toyforge.webp (final refined-texture overview). Locati
 | Component Workshop | component-workshop.webp | lizard_component_machinist.webp | Lizard machinist |
 | Design Office | design-office.webp | bat_design_engineer.webp | Bat design engineer |
 | Assembly Workshop | assembly-workshop.webp | armadillo_assembler.webp | Armadillo assembly mechanic |
-Approved original lineup: ref/iron_hollow/toyforge-residents.png. The four individual sprites retain transparent backgrounds.
+Approved original lineup: art-source/residents/toyforge/toyforge-residents.png. The four individual sprites retain transparent backgrounds.
 ### Spatial and visual continuity
 - Underground production complex: only the family's original Dino Transformers (ref/dino_transformer/) are manufactured; recognizable gray/light-blue/blue metallic parts, muted saturation, warm lantern light, deep cave shadows and crisp material textures.
 - Upper left: ore carts parked on a single rail beside the furnace, hopper, three molds on the right, connected stairs to the upper machining and component storage level. Stair flights meet at a landing. Railings protect exposed edges without obstructing circulation.

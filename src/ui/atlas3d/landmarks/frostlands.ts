@@ -3,7 +3,7 @@ import {part,type Landmark} from './types';
 import {MAT,roof,window,archPanel,frontBar,banner,stairs,disk} from './kit';
 import {pond,cliff} from '../regions/kit';
 const snow=0xe4edf1,ice=0x91c6d6,stone=0x9da9ae,wood=0x916443,gold=0xe4bc70;
-const draft='doc/world.md'; // Concept-only destinations: no approved panorama exists yet.
+const draft='doc/design/world.md'; // Concept-only destinations: no approved panorama exists yet.
 function snowyCabin(m:Mesh,w:number,d:number,h:number,wall=0xc09569){
  m.box(0,0,0,w,h,d,wall,MAT.timber);
  roof(m,0,h,0,w,d,w*.40,0xe0e8ec,MAT.plaster);

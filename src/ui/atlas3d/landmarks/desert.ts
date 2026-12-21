@@ -3,7 +3,7 @@ import {Mesh,rgb} from '../mesh';
 import {archPanel,roof,pillar,stairs,window,MAT} from './kit';
 import {cliff,pond,tree} from '../regions/kit';
 const part=(...args:Parameters<typeof rigidPart>):Part=>({...rigidPart(...args),foundationShape:'tapered',groundBlend:true});
-const draft='doc/world-consolidation.md',sand=0xd7b37e,cream=0xe9cda0,roofTint=0xb98e62;
+const draft='doc/design/world-consolidation.md',sand=0xd7b37e,cream=0xe9cda0,roofTint=0xb98e62;
 function sandstoneHouse(m:Mesh,w:number,d:number,h:number){
  m.box(0,0,0,w,h,d,sand,MAT.plaster);m.box(0,h-.03,0,w*1.07,.12,d*1.08,cream,MAT.stone);
  for(const x of [-w*.38,w*.38])m.box(x,h+.08,0,.11,.12,d*.95,cream,MAT.stone);

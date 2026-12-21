@@ -4,7 +4,7 @@ import {part,type Landmark,type Part} from './types';
 import {MAT,roof,disk,window,wheel,frontBar} from './kit';
 import {pond,cliff} from '../regions/kit';
 import type {Vec3} from '../math';
-const reference='doc/world-map.md',wood=0x9d754b,cream=0xe1c99e,slate=0x637b79,brass=0xc09a52;
+const reference='doc/design/world-map.md',wood=0x9d754b,cream=0xe1c99e,slate=0x637b79,brass=0xc09a52;
 const base=(...args:Parameters<typeof part>):Part=>({...part(...args),foundationShape:'tapered',groundBlend:true,skirtWidth:.28});
 function shed(m:Mesh,w:number,d:number,h:number,wall:number,top:number,mat:Material=MAT.timber){
  m.box(0,0,0,w,h,d,wall,mat);roof(m,0,h,0,w,d,.32,top,MAT.slate);
@@ -95,7 +95,7 @@ export const sneakerCity:Landmark={id:'sneaker-city',reference,parts:[
  },[1.44,.73],0xb9ae92,9)
 ]};
 // Honey Hollow's art production is explicitly paused. This is a small removable confectionery reservation.
-export const honeyHollow:Landmark={id:'honey-hollow',reference:'doc/world-identity.md',parts:[
+export const honeyHollow:Landmark={id:'honey-hollow',reference:'doc/design/world-identity.md',parts:[
  base('confectionery-factory',-.36,-.48,m=>{
   m.box(0,0,0,1.37,.85,1.0,0xd5b98c,MAT.plaster);roof(m,0,.85,0,1.37,1,.32,0x956b5b,MAT.terracotta);
   for(const x of [-.46,.46])window(m,x,.35,.52,.24,.30);

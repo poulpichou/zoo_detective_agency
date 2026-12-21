@@ -5,7 +5,7 @@ import {dossierCatalog,dialogueId,searchId} from '../cases/dossier';
 import {engineFor,type State} from './game';
 import {initialTrust,clampTrust,giftReaction} from '../dialogue/library';
 import {world} from '../world/content';
-import {parseCaseCode} from '../cases/generator';
+import {parseCaseCode} from '../cases/caseCodes';
 import {activeCase,resolveCase,EXPLORATION_ID} from '../cases/index';
 import {itemById} from '../world/items';
 import type {Language,Copy} from '../world/model';

@@ -2,9 +2,8 @@ import {copy,type World,type Copy} from '../world/model';
 import {questions} from '../dialogue/library';
 import type {CaseDefinition,DialogueRule} from './model';
 import {generateMissionCase} from './missionGenerator';
-export const LATEST_CASE_VERSION=6;
-export const caseCode=(seed:number,version=4)=>'ZDA'+version+'-'+(seed>>>0).toString(16).toUpperCase().padStart(8,'0');
-export function parseCaseCode(code:string):number|null{const m=/^ZDA[123456]-([0-9A-F]{8})$/i.exec(code.trim());return m?parseInt(m[1],16):null;}
+import {caseCode} from './caseCodes';
+export {caseCode,parseCaseCode,LATEST_CASE_VERSION} from './caseCodes'; // compatibility for legacy callers/tests
 function random(seed:number){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 const treasures=[
  {name:'Golden Pickle',image:'/assets/items/treasures/golden-pickle.webp'},

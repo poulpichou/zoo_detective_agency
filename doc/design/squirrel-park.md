@@ -1,5 +1,5 @@
 # Squirrel Park — approved art (2026-12-13)
-This document supersedes the proposed scene list in doc/zootown.md. Squirrel Park is one of three adjacent city-level destinations in Zootown, with District and Main Street. Central Park inspiration; Felix/Ounet's personal reference is the upright stone pickle monument. No separate Outnet-ville.
+This document supersedes the proposed scene list in doc/design/zootown.md. Squirrel Park is one of three adjacent city-level destinations in Zootown, with District and Main Street. Central Park inspiration; Felix/Ounet's personal reference is the upright stone pickle monument. No separate Outnet-ville.
 ## Locations and residents
 | Location | Background | Resident | Species / proposed role |
 |---|---|---|---|

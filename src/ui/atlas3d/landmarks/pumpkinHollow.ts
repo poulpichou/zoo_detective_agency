@@ -6,7 +6,7 @@ import {rgb,type Mesh} from '../mesh';
 function pumpkin(m:Mesh,x:number,z:number,r:number){
  m.ellipsoid(x,r*.69,z,r,r*.66,r,0xd28a3f,7,3,0xb86b32,MAT.plaster);m.box(x,r*1.29,z,.09,r*.36,.09,0x69734c,MAT.timber);
 }
-export const pumpkinHollow:Landmark={id:'pumpkin-hollow',reference:'doc/world-map.md',parts:[
+export const pumpkinHollow:Landmark={id:'pumpkin-hollow',reference:'doc/design/world-map.md',parts:[
  {...part('haunted-manor',-.48,-.38,m=>{
   const wall=0x898074,dark=0x4e424b;
   m.box(0,0,0,1.38,1.76,1.05,wall,MAT.stone);roof(m,0,1.76,0,1.38,1.05,.66,dark,MAT.slate);

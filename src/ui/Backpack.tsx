@@ -2,7 +2,7 @@ import {assetUrl} from './assetUrl';
 import {useState} from 'react';
 import {itemById,type Bag} from '../world/items';
 import {activeCase as authoredCase,resolveCase,EXPLORATION_ID} from '../cases/index';
-import {parseCaseCode} from '../cases/generator';
+import {parseCaseCode} from '../cases/caseCodes';
 import {hint,type Action,type State} from '../engine/game';
 import {counted} from '../engine/inventory';
 import type {ItemTask} from '../cases/model';

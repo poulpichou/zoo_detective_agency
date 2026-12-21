@@ -1,5 +1,5 @@
 # District — approved art (2026-12-13)
-This document supersedes the proposed District scene list in doc/zootown.md. District is a city-level destination within Zootown, with Main Street and Squirrel Park adjacent. World > City > Location only. The corrected city overview is canonical: cargo boat moored at the warehouse loading dock, with a gangplank, open warehouse doors and crane. The overview simplifies the sail rigging; the approved harbor scene is the detailed reference.
+This document supersedes the proposed District scene list in doc/design/zootown.md. District is a city-level destination within Zootown, with Main Street and Squirrel Park adjacent. World > City > Location only. The corrected city overview is canonical: cargo boat moored at the warehouse loading dock, with a gangplank, open warehouse doors and crane. The overview simplifies the sail rigging; the approved harbor scene is the detailed reference.
 ## Locations and residents
 | Scene | Asset | Resident | Species | Personality |
 |---|---|---|---|---|

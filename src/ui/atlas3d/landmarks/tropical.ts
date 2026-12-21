@@ -58,7 +58,7 @@ export const tropico:Landmark={id:'tropico',reference:'assets/cities/tropico.web
  },[1.45,1.15],0xb29a66,-8)
 ]};
 // Provisional city reservation: waterfall remains in the Bearstone landscape per P3.29.
-export const bananaFalls:Landmark={id:'banana-falls',reference:'doc/world-map.md',parts:[
+export const bananaFalls:Landmark={id:'banana-falls',reference:'doc/design/world-map.md',parts:[
  groundPart('jungle-ruin',0,-.15,m=>{
   for(let i=0;i<3;i++)m.box(0,i*.18,0,1.33-i*.28,.19,1.12-i*.20,stone,MAT.moss);
   m.box(0,.54,0,.55,.36,.47,0xb0a58d,MAT.carvedStone);m.box(0,.62,.25,.19,.27,.035,0x56543f,MAT.stone);
@@ -67,7 +67,7 @@ export const bananaFalls:Landmark={id:'banana-falls',reference:'doc/world-map.md
  },[1.45,1.3],0x9e9b73,9)
 ]};
 // Concept-only floating settlement: magical island above luminous spring, no new playable scenes.
-export const canopyCity:Landmark={id:'canopy-city',reference:'doc/world.md',parts:[
+export const canopyCity:Landmark={id:'canopy-city',reference:'doc/design/world.md',parts:[
  {...part('luminous-spring',0,0,m=>{
   pond(m,0,.034,0,.88,.62,0x65c7c5);
   for(const [x,z] of [[-.75,-.24],[.71,.25],[.18,.57]])cliff(m,x,-.04,z,.36,.20,.25,0x9da78a,MAT.moss);

@@ -2,7 +2,7 @@
 ## Start here
 Baseline Git main confirmed: 9455989 (P3.48 and corrected egg photos). P3.49 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Current creative direction
-Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor awaits approval. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; no new case generation inside the game is planned. See [case authoring guide](../gameplay/case_authoring.md).
+Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor is approved. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; new general case generation inside the game is not planned; existing Surprise mode is retained as an optional legacy provider. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
 | Area | Status verified from P3.49 |
 |---|---|
@@ -184,3 +184,6 @@ Five family-referenced golden treasures (Book, Serum, Egg, Thor, Archer); egg il
 
 ## P3.49 — treasure corrections and documentation organization
 All-gold Book relief, corrected dotted dragon Egg, unbranded golden Serum, Thor direct STL render; Archer unchanged. Ref now reserved for family/real-world sources; game art masters archived outside ref and runtime assets unchanged other than four new treasure icons. General mission graph contract clarified; no change to topology of ZDA6 or old cases.
+
+## P3.50 — Authoring context
+All final family treasures approved. Added developer-only context export (npm run case:context) and a separate optional procedural resolver. New Surprise cases enabled by default and legacy codes preserved; no generator expansion. Next work: family/LLM authored cases.

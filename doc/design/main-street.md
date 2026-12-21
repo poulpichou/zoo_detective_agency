@@ -1,5 +1,5 @@
 # Main Street — approved art (2026-12-13)
-This document supersedes the proposed scene list in doc/zootown.md. Main Street is one of three adjacent city-level destinations within Zootown, alongside District and Squirrel Park. Its approved overview remains unchanged. Fifth Avenue inspiration, fantasy Art Deco high-rise architecture, no waterfront, no modern transit technology.
+This document supersedes the proposed scene list in doc/design/zootown.md. Main Street is one of three adjacent city-level destinations within Zootown, alongside District and Squirrel Park. Its approved overview remains unchanged. Fifth Avenue inspiration, fantasy Art Deco high-rise architecture, no waterfront, no modern transit technology.
 ## Locations and residents
 | Scene | Asset | Resident | Species | Personality |
 |---|---|---|---|---|

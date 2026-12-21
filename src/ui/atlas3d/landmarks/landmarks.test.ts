@@ -8,7 +8,7 @@ test('city landmarks have separate components and bounded geometry',()=>{
  expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','banana-falls','bearstone-gate','canopy-city','dino-valley','freiroom','honey-hollow','iceberg-bay','iron-gate','kangaroo-springs','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pilgrim-village','pine-valley','pirate-ship','pirate-village','pumpkin-hollow','secret-dock','sneaker-city','snowflake','snowpeak','spy-turtle-lab','squirrel-park','stoneworks','tropico','turtle-bay','woodwork','zootown']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
-  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='honey-hollow'?'doc/world-identity.md':['banana-falls','pumpkin-hollow','woodwork','freiroom','sneaker-city','kangaroo-springs'].includes(l.id)?'doc/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
+  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='honey-hollow'?'doc/design/world-identity.md':['banana-falls','pumpkin-hollow','woodwork','freiroom','sneaker-city','kangaroo-springs'].includes(l.id)?'doc/design/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/design/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/design/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
   expect(new Set(l.parts.map(q=>q.id)).size).toBe(l.parts.length);
   const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale},a=assembleLandmark(l,t,anchor.at,heightAt);
   expect(a.mesh.triangles).toBeLessThan(4500);expect(a.mesh.data.every(Number.isFinite)).toBe(true);
@@ -80,7 +80,7 @@ test('tropical and Bearstone settlements retain independent approved-reference c
  const canopy=all.find(l=>l.id==='canopy-city')!,floating=new Mesh();
  canopy.parts.find(p=>p.id==='floating-market-and-library')!.draw(floating);
  expect(Math.min(...floating.data.filter((_,i)=>i%STRIDE===1))).toBeGreaterThan(0.9);
- expect(all.find(l=>l.id==='banana-falls')?.reference).toBe('doc/world-map.md');
+ expect(all.find(l=>l.id==='banana-falls')?.reference).toBe('doc/design/world-map.md');
 });
 
 test('Bearstone reliefs stay below the temple roofs and contain no separate gate structures',()=>{

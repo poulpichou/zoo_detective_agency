@@ -28,8 +28,8 @@ ItemTask specifies a localized request, required exact distinct IDs and optional
 | Golden Fishy | Poisson doré | Mechanical fish: turning the crank tail drives the mouth and fins on a central axle |
 | Golden Spaceship | Fusée dorée | Decorative golden rocket, opens into two halves as a container |
 | Golden Book | Livre doré | Family comic Genius Raccoon, cover in raised golden relief |
-| Golden Serum | Sérum doré | Elegant Pioupiou bottle with floral leaf medallion; possible future Piou Circus story |
-| Golden Egg | Œuf doré | Dragon egg, a favorite of Félix; artwork provisional pending correct reference |
+| Golden Serum | Sérum doré | Elegant all-gold flask with engraved calligraphic ornament; no commercial logo or name; possible future Piou Circus story |
+| Golden Egg | Œuf doré | Dragon egg, a favorite of Félix; smooth gold with circular dots of varying sizes based on the actual family reference |
 | Golden Dinosaur Transformer | Dinosaure Transformer doré | Thor, Basile's favorite, based on family STL |
 | Golden Knight Bear | Ours chevalier doré | Archer, Oscar's favorite, based on family STL |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
