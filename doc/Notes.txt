@@ -64,3 +64,44 @@ Les villes de la vallees sont un peu faiblement connectees. Il faudrait trouver 
 - quand on resout l'enquete, mets une image amusante du raccoon fier de lui, et avec un petit resume, la photo du coupable et de l'objet, a gauche. Puis a droite, Baxter qui debriefe en expliquant un peu et puis remercie d'avoir resolu l'enquete, avec une pointe d'humour bien sur. On pourrait reprendre aussi en onglet la liste des indices avec les tick comme dans la partie gauche du carnet.
 - pour l'icone en bas a droite de la vue 3D, mets une image qui differe de la roue dentee du haut a droite pour ne pas confondre.
 - dans la vue log, fais en sorte que les fleches < 7/7 > soit superposees au cahier pour ne pas gacher la top ligne du carnet. Utilise une ecriture manuscrite pour ecrire, et mets des date fictive depuis la date du crime, e.g. "10 Dec, 7:43 - J'arrive a la Mine. Il y a une drole d'ambiance ici.". Pour le datetime, fais des petits increment 5-20min (random), pour un deplacement, prend 1h-2h. Si tu arrives 21h, on passe au prochain jour (demarre a 7h). La ligne du log est ecrite a la premiere personne, et la deuxieme partie est une impression sur l'atmosphere ou un commentaire, essaie de preparer un jeu de phrases variees pour ne pas toujours avoir les memes. Ecris bien de haut en bas, d'abord sur la page de gauche, puis lorsque la page de gauche est pleine, sur la page de droite. Le texte doit avoir l'impression d'etre sticky car ecrit a la main. En ce moment, il est justifie en bas on dirait, c'est bizarre.
+
+
+
+Golden objects
+- golden book: la cover doit etre tout golden aussi. Donc enleve les couleurs, et donne une sorte d'apparance de gravure / de relief pour le dessin de la cover (avion, aviateur et titre)
+- golden egg: pars de l'image que je t'ai donnee, je voudrais retrouver les petits points de tailles differentes, Felix aime ceci.
+- golden serum: tu peux garder des sortes d'elements de caligraphies, mais enleve le titre et le logo (marque privee). Rend tout golden. Tu peux aussi tenter une variante un peu plus fantaisiste.
+- golden knight bear -> il est bien, on valide.
+- golden dinosaure transformer -> il est rate, tu as melange l'avant, le cote, le derriere c'est bizarre, et la tete est etrange aussi avec le casque melange aux yeux. Repars de mon stl je pense.
+
+
+Beta v3
+- la voix de Baxter est feminine est vraiment boring, on s'endort c'est terrible. Il faut vraiment ameliorer les voix, c'est un peu limitant.
+- dans le carnet, tu displayes a droite a la fois les explication des mini-mission qu'on selectione a gauche si jamais on selectionne, et si on ne selectionne rien, tu displayes les instructions de base de la mission. En fait, tu devrais mettre une ligne au debut a gauche qui serait le briefing de la mission, et qu'on verrait comme les lignes des clues. Le carnet aura donc le briefing + la listes des mini-missions (ca rajoute juste une liste en haut de la liste qui n'est pas techniquement), et ca rend la selection plus intuitive (c'est bizarre de deselectionner pour afficher quelque chose).
+- L'ecran de victoire un peu moche, il faut ameliorer. Nos images doivent etre des vrais sprites avec fond transparent, le raccoon content n'a pas un fond transparent.
+
+
+Spy turtle update
+On va faire deux updates
+1/ on va rajouter des gens qui pourront potentiellement etre detectes par la turtle
+Ces gens sont:
+- "mamie" ou "mamie de la mer". Repo "mamie_anne". Adore le cafe, le caramel, deteste le sucre. Infirmiere de profession.
+- "Nany" ou "Mamie"; nom long = mamie nany. Repo "mamie_nany". Adore le pain d'epice, aime faire la cuisine, les gateaux; Raconte des blagues.
+- "papy" ou "papy de la mer". Repo "papy_eric". Aime les fruits de mer, en particulier les moules et les bigorneaux, aussi le velo, et le bricolage.
+- "papy" ou "papy moustache". Repo "papy_moustache". Aime la lecture.
+- "tonton" ou "tonton parapente". Repo "tonton_vincent". Aime faire du parapente, des activite outdoor en tout genre, et courir dans les montagnes.
+- "tata" ou "tata parapente". Repo "tata_cynthia". La copine de tonton parapente; aime le the, le sirop, la raclette; infirmiere.
+- "tonton" ou "tonton Flavien". Repo "tonton_flavien". Aime faire du tir a l'arc, de la chimie.
+- "tata" ou "tata Audrey". Repo "tata_audrey". L'epouse de tonton Flavien; aime ecouter du heavy metal.
+Ces gens sont tous des gens "occasionnels" qui vont venir quelque jours. On va donc les rajouter au registre des gens, mais avec un attribut "occasionnel", contrairement a Oscar, Basile, Felix, Papa et Maman qui sont permanent. Pour l'instant, activons les personnes occasionnelles dans la detection de la turtle. Plus tard, on pourra imaginer du contrôle (dans admin pour decocher des gens par exemple) pour pouvoir desactiver certaines personnes (si jamais on les vois rarement), pour rendre plus rapide l'algo d'identification et limiter les cas.
+Genere aussi des petites icones a mettre sur le screen quand la personne est detectee, pour ces 6 nouvelles personnes en fonction de la courte description que j'ai faite. Genere aussi 5-6 petites phrases gentilles a dire a chacun, comme "Salut Papy, ca te dit, on va manger des bigorneaux?" choses comme ca. Fais en aussi pour Oscar, Basile, Felix, Papa, Maman sachant ce que tu sais d'eux.
+2/ un mode surveillance "Silent sentinelle".
+Il faut choisir une petite icone qui va bien pour le frontend. On peut activer ce mode (vrai/faux), juste un toggle on/off qui sera place entre "le bras de robot" et "la tete qui parle" dans la partie gauche du frontend. Quand ce toggle est on, on trace le coutour en jaune comme pour les headlights.
+Ce toggle va activer le mode suivant (a structurer de manière assez independante stp):
+- la turtle snappe une image a partir de la camera qui devient une image de ref
+- puis 10 (mais parametre reglable) secondes plus tard, elle en prend une autre.
+- a la prise de la seconde image, on swappe, la nouvelle image devient l'image de ref, et l'ancienne devient l'image "previous".
+- on fait ensuite une analyse de la difference de ces deux images (ref et prev). Si elles sont suffisamment differentes, on sauvegarde ref (toute seule) -> le but est "de prendre en photo ce qui bouge".
+- pour isoler un peu les sauvegardes qui peuvent etre lourdes, fais des folders photos/sentinelle_YYMMDD pour y placer les photos, ca les triera un peu tout seul, ca sera plus pratique.
+- limitons a 100 photos par mode sentinelle (si le compteur passe a plus que ca, on est juste en train de remplir la memoire pour rien donc on s'arrete).
+

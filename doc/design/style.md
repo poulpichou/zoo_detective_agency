@@ -39,3 +39,6 @@ The family confirms landscape (not portrait). [landscape-art.md](landscape-art.m
 
 ## P3.3 — Music Town playable
 See [Music Town](music-town.md) for the approved city, seven locations, six exclusively avian residents, and the flying harmonica tradition. V1 uses one approved sprite per resident with varied postures and gaze; five expression variants remain a later art milestone. All scenes are landscape; preserve crop-safe margins and visual consistency across city and places. New ZDA4 case codes include Music Town; earlier codes remain reproducible.
+
+### Foreground/background separation
+Every reusable treasure, item, character and UI icon is an isolated full object with true transparent alpha, no baked rectangular background, vignette, parchment or ground/contact shadow. Preserve approved artwork and silhouettes; when editing an existing image, review the result against the original before acceptance. Background textures are distinct reusable assets and belong to the composition/UI, not the sprite. Check foregrounds on both light and dark surfaces. Panoramas, environment illustrations and intentional background textures remain opaque.

@@ -193,3 +193,6 @@ Explicit notebook briefing, single-page victory dossier, more energetic local Ba
 
 ### P3.52 — Menu cleanup
 Two-column landscape case menu, compact General/Admin settings, version-aware update action, default 3D atlas and admin-only 2D override. Authored catalogue now selects the current Magic Guitar edition. Separate exploration and investigation saves retained. RELEASE bumped to P3.52.
+
+### P3.53 — foreground artwork separation
+Proposed 11 transparent treasure WebPs based on approved originals, retaining Golden Pickle and Magic Guitar unchanged; independent parchment backing available for optional UI composition. No gameplay/catalogue change. Verified alpha of all 88 currently referenced character/detective/victory sprites and checked four navigation icons. Visual review by the family is pending.
