@@ -1,5 +1,6 @@
 import type {World} from '../world/model';
 import type {CaseDefinition,Evidence} from './model';
+import {dossierCatalog} from './dossier';
 import {itemById} from '../world/items';
 const evidence:Evidence[]=['photo','witness','treasure'];
 export type Issue={severity:'error'|'warning';code:string;detail:string};
@@ -10,15 +11,21 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
  unique(w.cities.map(x=>x.id),'city');unique(w.places.map(x=>x.id),'place');unique(w.residents.map(x=>x.id),'resident');unique(w.props.map(x=>x.id),'prop');
  if(!playable.some(x=>x.id===c.startCity))error('start-city',c.startCity);
  if(!resident(c.culprit))error('culprit-unreachable',c.culprit);
- const sources=new Set<Evidence>();
+ const sources=new Set<Evidence>(),entries=new Set(dossierCatalog(w,c).map(e=>e.id));
+ const dependencies=(ids:readonly string[]|undefined,source:string)=>{for(const id of ids||[])if(!entries.has(id))error('unknown-clue-dependency',source+':'+id)};
+ if(c.opening&&!places.some(p=>p.id===c.opening!.place&&p.city===c.startCity))error('opening-location',c.opening.place);
+ dependencies(c.arrestClues,'arrest');for(const h of c.trailHints||[])dependencies([h.entry],'hint');
  for(const [id,r] of Object.entries(c.searches)){
+  dependencies(r.requiresClues,id);
   if(!w.props.some(p=>p.id===id&&places.some(l=>l.id===p.place)))error('search-unreachable',id);
-  if(!evidence.includes(r.grants))error('unknown-evidence',id);else sources.add(r.grants);
+  if(r.grants){if(!evidence.includes(r.grants))error('unknown-evidence',id);else sources.add(r.grants);}else if(!r.clueSpec)error('missing-clue',id);
  }
  for(const [id,rules] of Object.entries(c.dialogues)){
   if(!resident(id))error('resident-unreachable',id);
   unique(rules.map(r=>r.id),'dialogue:'+id);
   for(const r of rules){
+   dependencies(r.requiresClues,id+':'+r.id);dependencies(r.confrontWith,id+':'+r.id);
+   if(r.confrontWith&&!r.confrontWith.length)error('empty-confrontation',id+':'+r.id);
    if(r.id.startsWith('generic:'))error('reserved-dialogue-id',id+':'+r.id);
    if(r.grants){if(!evidence.includes(r.grants))error('unknown-evidence',id+':'+r.id);else sources.add(r.grants);}
    if(r.requires&&!evidence.includes(r.requires))error('unknown-dependency',id+':'+r.id);

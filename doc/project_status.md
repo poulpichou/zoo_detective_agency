@@ -156,3 +156,5 @@ P3.38: remaining Valley provisional models (Woodwork, freiroom, Sneaker City, Ho
 P3.39: capital composition, vegetation, terrain and camera polish; legacy raccoon launcher icon aliases; 3D controls grouped behind settings, selectable labels and debug statistics. No changes to gameplay, destinations, or approved 2D assets.
 
 P3.40: southern tropical/Bearstone arrangement and coastline, inland waterfall, urban stone/bridge and Music Town rotations, stronger zoom perspective. No changes to playable content or case logic.
+
+P3.41 — Investigation trail pilot: see [gameplay-trail.md](gameplay-trail.md) for the latest family direction, clue catalogue and next milestones. New default authored multi-city case, explicit clue presentation and dependency-based notebook ticks, ZDA resident register, two-page handwritten notebook and 18-slot paged backpack. Original authored case, deterministic legacy generated cases and free exploration remain available. The surveillance photo is textual; moving culprit, multi-criteria deduction and procedural trail generation are deferred.

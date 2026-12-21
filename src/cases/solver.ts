@@ -10,6 +10,7 @@ export function solveCase(w:World,c:CaseDefinition,difficulty:Difficulty,seed=1,
  // Travel is direct and free of prerequisites in the current reducer. Only places with
  // case evidence, case dialogue or the culprit can advance the monotonic search.
  const relevantPlaces=w.places.filter(p=>p.residents.some(id=>id===c.culprit||Object.hasOwn(c.dialogues,id))||w.props.some(o=>o.place===p.id&&Object.hasOwn(c.searches,o.id)));
+ if(c.opening)return solveTrail(w,c,difficulty,seed,maxStates);
  const relevantCities=new Set([c.startCity,...relevantPlaces.map(p=>p.city)]);
  const e=createEngine(w,c),initial=e.initial(difficulty,seed);
  const start:State={...initial,bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
@@ -41,7 +42,30 @@ export function validateCase(w:World,c:CaseDefinition,seed=1,maxStates=20000):Va
  const issues=inspectCase(w,c),solutions:Validation['solutions']={};
  if(!issues.some(i=>i.severity==='error'))for(const d of ['junior','expert'] as const){
   const r=solveCase(w,c,d,seed,maxStates);solutions[d]=r;
+  if(c.opening&&r.turns!==null&&r.turns>c.budgets[d])issues.push({severity:'error',code:'trail-budget',detail:d});
   if(r.status!=='solved')issues.push({severity:'error',code:r.status==='limit'?'solver-limit':'no-recovery-path',detail:d});
  }
  return {ok:!issues.some(i=>i.severity==='error'),issues,solutions};
+}
+
+// Trail actions only add discoveries. The proof path never relies on a consumable or trust score.
+function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,maxStates:number):SolveResult{
+ const e=createEngine(w,c);let s={...e.initial(difficulty,seed),bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
+ const actions:Action[]=[];const done=(id:string)=>s.dossier.some(x=>x.id===id),has=(ids:string[]=[])=>ids.every(done);
+ const act=(a:Action)=>{const n=e.reduce(s,a);if(n===s)return false;s=n;actions.push(a);return true};
+ const go=(place:string,npc?:string)=>{const p=w.places.find(x=>x.id===place)!;if(s.city!==p.city)act({type:'travel',city:p.city});if(s.place!==place)act({type:'visit',place});if(npc&&s.npc!==npc)act({type:'selectNpc',npc})};
+ for(let pass=0;pass<maxStates;pass++){
+  const previous=s.dossier.length+s.verified.length;
+  for(const [id,r] of Object.entries(c.searches))if(!s.searched.includes(id)&&has(r.requiresClues)){go(w.props.find(x=>x.id===id)!.place);act({type:'search',id})}
+  for(const [npc,rules] of Object.entries(c.dialogues))for(const q of rules){
+   if(s.asked[npc].includes(q.id)||(!q.clue&&!q.grants)||q.gift||q.minTrust!==undefined||!has(q.requiresClues)||q.requires&&!s[q.requires])continue;
+   const clue=q.confrontWith?.find(done);if(q.confrontWith&&!clue)continue;
+   go(w.places.find(p=>p.residents.includes(npc))!.id,npc);act(clue?{type:'confront',clue}:{type:'talk',id:q.id})
+  }
+  for(const ev of evidence){const task=c.analyses?.[ev];if(task&&s[ev]&&!s.verified.includes(ev)&&s.place)act({type:'analyse',evidence:ev,option:task.correct})}
+  if(!s.arrested&&has(c.arrestClues)&&c.arrestEvidence[difficulty].some(ev=>e.usable(s,ev))){go(w.places.find(p=>p.residents.includes(c.culprit))!.id,c.culprit);act({type:'accuse',suspect:c.culprit,justification:c.arrestEvidence[difficulty].find(ev=>e.usable(s,ev))!})}
+  if(e.won(s))return {status:'solved',visited:pass+1,actions,turns:s.turn};
+  if(s.dossier.length+s.verified.length===previous)return {status:'unsolvable',visited:pass+1,actions:[],turns:null};
+ }
+ return {status:'limit',visited:maxStates,actions:[],turns:null};
 }

@@ -11,24 +11,25 @@ import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};
 export type Message={speaker:'npc'|'detective';text:Copy};
 export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy}[]};
-export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
+export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'confront';clue:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
 const record=(s:State,text:Copy,cost=1):State=>({...s,turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),feedback:text,log:[...s.log,{turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),text}]});
 export function createEngine(w:World,c:CaseDefinition){
- const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,dossier:[],marks:{},verified:[],turn:0,arrived:false,city:null,place:null,npc:null,seed,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
+ const initial=(difficulty:Difficulty='junior',seed=1):State=>({caseId:c.id,dossier:c.opening?dossierCatalog(w,c).filter(e=>e.id===c.opening!.id):[],marks:{},verified:[],turn:0,arrived:false,city:null,place:null,npc:null,seed,trust:Object.fromEntries(w.residents.map(n=>[n.id,initialTrust(n)])),socialDone:Object.fromEntries(w.residents.map(n=>[n.id,[]])),bag:startingBag(seed,c.initialItems),dropped:{},collected:[],messages:Object.fromEntries(w.residents.map(n=>[n.id,[]])),asked:Object.fromEntries(w.residents.map(n=>[n.id,[]])),clues:[],searched:[],photo:false,treasure:false,witness:false,arrested:false,difficulty,feedback:null,log:[]});
  const catalog=dossierCatalog(w,c);
- const addEntry=(s:State,id:string,cost:number)=>{const entry=catalog.find(e=>e.id===id);return !entry||s.dossier.some(e=>e.id===id)?s.dossier:[...s.dossier,{...entry,city:s.city!,place:s.place!,turn:s.turn+cost}]};
+ const hasClues=(s:State,ids:readonly string[]=[])=>ids.every(id=>s.dossier.some(e=>e.id===id));
+ const addEntry=(s:State,id:string,cost:number,used?:string[])=>{const entry=catalog.find(e=>e.id===id);return !entry||s.dossier.some(e=>e.id===id)?s.dossier:[...s.dossier,{...entry,...(used?{uses:used}:{}),city:s.city!,place:s.place!,turn:s.turn+cost}]};
  const usable=(s:State,e:Evidence)=>s[e]&&(s.difficulty==='junior'||!c.analyses?.[e]||s.verified.includes(e));
  const won=(s:State)=>c.id!==EXPLORATION_ID&&s.arrested&&c.requirements[s.difficulty].every(e=>usable(s,e));
  const budget=(s:State)=>c.budgets[s.difficulty];
  const medal=(s:State)=>s.turn<=budget(s)?'gold':s.turn<=budget(s)*2?'silver':'bronze';
- const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
- const availableChoices=(s:State)=>s.npc?dialogueRules(s.npc).filter(q=>!s.asked[s.npc!]?.includes(q.id)&&(!q.gift||quantity(s.bag,q.gift)>0)&&(!q.requires||s[q.requires])&&(q.minTrust===undefined||(s.trust[s.npc!]??0)>=q.minTrust)):[];
+ const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...(c.date&&!c.dialogues[id]?.some(q=>q.id==='alibi')?[{id:'case:alibi',question:copy('Que faisiez-vous le '+c.date.fr+' ?','What were you doing on '+c.date.en+'?'),answer:copy('Je n’ai rien remarqué de particulier.','I did not notice anything unusual.'),cost:0}]:[]),...(c.date?[{id:'case:treasure',question:copy('Avez-vous entendu parler du '+c.treasure.name+' ?','Have you heard about the '+c.treasure.name+'?'),answer:copy('Oui, on parle de sa disparition !','Yes, everyone is talking about its disappearance!'),cost:0}]:[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
+ const availableChoices=(s:State)=>s.npc?dialogueRules(s.npc).filter(q=>!s.asked[s.npc!]?.includes(q.id)&&(!q.gift||quantity(s.bag,q.gift)>0)&&(!q.requires||s[q.requires])&&hasClues(s,q.requiresClues)&&(q.minTrust===undefined||(s.trust[s.npc!]??0)>=q.minTrust)):[];
  const context=(s:State,language:'fr'|'en'):DialogueContext|null=>{
   const n=w.residents.find(n=>n.id===s.npc);if(!n)return null;
   return {language,npc:{id:n.id,name:n.name,personality:n.profile?.personality||'neutral'},city:s.city,place:s.place,history:s.messages[n.id]||[],briefing:c.briefing,knownClues:s.clues,inventory:s.bag,visibleChoices:availableChoices(s).map(q=>({id:q.id,question:q.question}))};
  };
  const currentProp=(s:State,id:ObjectId)=>w.props.find(o=>o.id===id&&o.place===s.place);
- const hint=(s:State):Copy=>s.difficulty==='expert'&&s.photo&&!usable(s,'photo')?copy('Examine la photo dans ton dossier, depuis un lieu.','Examine the photo in your case file while at a location.'):c.hints.find(h=>!s[h.needs])?.text||copy('Bravo !','Well done!');
+ const hint=(s:State):Copy=>s.difficulty==='expert'&&s.photo&&!usable(s,'photo')?copy('Examine la photo dans ton dossier, depuis un lieu.','Examine the photo in your case file while at a location.'):c.trailHints?.find(h=>!hasClues(s,[h.entry]))?.text||(c.trailHints&&!s.arrested?copy('Accuse le coupable avec la photo.','Accuse the culprit with the photograph.'):c.hints.find(h=>!s[h.needs])?.text)||copy('Bravo !','Well done!');
  const append=(s:State,n:NpcId,question:Copy,answer:Copy)=>({...s.messages,[n]:[...(s.messages[n]||[]),{speaker:'detective' as const,text:question},{speaker:'npc' as const,text:answer}]});
  function reduce(s:State,a:Action):State{
   if(a.type==='reset')return initial(a.difficulty,a.seed);
@@ -72,8 +73,9 @@ export function createEngine(w:World,c:CaseDefinition){
    const prop=currentProp(s,a.id);
    if(!prop)return s;
    const rule=c.searches[a.id],result=rule?.result||prop.inspection;
+   if(rule&&!hasClues(s,rule.requiresClues))return {...s,feedback:copy('Rien de nouveau pour le moment. Reviens avec un autre indice.','Nothing new yet. Come back with another clue.')};
    if(s.searched.includes(a.id))return {...s,feedback:result};
-   return record({...s,...(rule?{[rule.grants]:true}:{}),searched:[...s.searched,a.id],dossier:addEntry(s,searchId(a.id),rule?1:0),clues:rule?[...s.clues,result]:s.clues},result,rule?1:0);
+   return record({...s,...(rule?.grants?{[rule.grants]:true}:{}),searched:[...s.searched,a.id],dossier:addEntry(s,searchId(a.id),rule?1:0),clues:rule?[...s.clues,result]:s.clues},result,rule?1:0);
   }
   const npc=s.npc,wNpc=w.residents.find(x=>x.id===npc);
   if(!npc||!wNpc)return s;
@@ -103,12 +105,16 @@ export function createEngine(w:World,c:CaseDefinition){
   if(a.type==='accuse'){
    if(c.id===EXPLORATION_ID)return s;
    if(a.suspect!==npc||!usable(s,a.justification)||s.arrested)return s;
-   if(npc!==c.culprit||!c.arrestEvidence[s.difficulty].includes(a.justification))return record({...s,trust:trust(-1)},copy('Accusation refusée. Continue ton enquête !','Accusation rejected. Keep investigating!'));
+   if(npc!==c.culprit||!c.arrestEvidence[s.difficulty].includes(a.justification)||!hasClues(s,c.arrestClues))return record({...s,trust:trust(-1)},copy('Accusation refusée. Continue ton enquête !','Accusation rejected. Keep investigating!'));
    return record({...s,arrested:true},c.admission);
   }
-  const q=availableChoices(s).find(x=>x.id===a.id);
+  if(a.type!=='talk'&&a.type!=='confront')return s;
+  const presented=a.type==='confront'?s.dossier.find(e=>e.id===a.clue):undefined;
+  if(a.type==='confront'&&(!c.opening||!presented))return s;
+  const q=availableChoices(s).find(x=>a.type==='talk'?x.id===a.id&&!x.confrontWith:x.confrontWith?.includes(a.clue));
+  if(a.type==='confront'&&!q){const response=copy('Cet indice ne contredit rien de ce que je vous ai dit.','That clue does not contradict anything I have told you.');return record({...s,messages:append(s,npc,copy('Regardez : '+presented!.text.fr,'Look: '+presented!.text.en),response)},response,0);}
   if(!q)return s;
-  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:q.gift?adjustBag(s.bag,q.gift,-1):s.bag,messages:append(s,npc,q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
+  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:q.gift?adjustBag(s.bag,q.gift,-1):s.bag,messages:append(s,npc,q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1,a.type==='confront'?[...(q.requiresClues||[]),a.clue]:undefined),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
  }
  return {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable};
 }

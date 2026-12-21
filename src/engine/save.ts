@@ -30,7 +30,7 @@ export function validSnapshot(x:unknown):x is Snapshot{
  const generatedSeed=parseCaseCode(definition.id);if(generatedSeed!==null&&s.seed!==generatedSeed)return false;
  const rules=engineFor(definition.id)!;
  const catalog=dossierCatalog(world,definition);
- if(!Array.isArray(s.dossier)||!s.dossier.every(e=>obj(e)&&catalog.some(c=>c.id===e.id)&&text(e.text)&&cities.includes(String(e.city))&&places.includes(String(e.place))&&(e.turn===null||count(e.turn)))||!obj(s.marks)||!Object.entries(s.marks).every(([id,m])=>catalog.some(c=>c.id===id)&&['accepted','uncertain','discarded'].includes(String(m)))||!strings(s.verified,['photo','treasure','witness']))return false;
+ if(!Array.isArray(s.dossier)||!s.dossier.every(e=>obj(e)&&catalog.some(c=>c.id===e.id)&&text(e.text)&&cities.includes(String(e.city))&&places.includes(String(e.place))&&(e.turn===null||count(e.turn))&&(e.uses===undefined||strings(e.uses,catalog.map(c=>c.id))))||!obj(s.marks)||!Object.entries(s.marks).every(([id,m])=>catalog.some(c=>c.id===id)&&['accepted','uncertain','discarded'].includes(String(m)))||!strings(s.verified,['photo','treasure','witness']))return false;
  if(!count(s.turn)||!count(s.seed)||!['junior','expert'].includes(String(s.difficulty))||!bag(s.bag)||!obj(s.dropped)||!Object.entries(s.dropped).every(([id,b])=>places.includes(id)&&bag(b)))return false;
  if(!['arrived','photo','treasure','witness','arrested'].every(k=>typeof s[k]==='boolean')||!strings(s.searched,props)||!strings(s.collected,props)||!(s.feedback===null||text(s.feedback))||!Array.isArray(s.clues)||!s.clues.every(text)||!Array.isArray(s.log)||!s.log.every(l=>obj(l)&&count(l.turn)&&text(l.text)))return false;
  if(!obj(s.messages)||!obj(s.asked)||!obj(s.trust)||!obj(s.socialDone))return false;

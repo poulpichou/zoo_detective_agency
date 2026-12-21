@@ -23,7 +23,7 @@ const files=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory(
 const sw=readFileSync(join(dist,'sw.js'),'utf8'),urls=new Set([...sw.matchAll(/url:"([^"]+)"/g)].map(m=>m[1].replace(/^\.\//,'')));
 requireCheck(!urls.has('build-info.json'),'Server release metadata must not be precached');
 requireCheck(index.includes('launch-repair')&&index.includes('launch-retry'),'Missing independent launch recovery controls');
-const intended=files(dist).filter(p=>/\.(js|css|html|svg|webp|png|webmanifest)$/.test(p)&&!/^sw\.js$|^workbox-.*\.js$/.test(relative(dist,p)));
+const intended=files(dist).filter(p=>/\.(js|css|html|svg|webp|png|ttf|webmanifest)$/.test(p)&&!/^sw\.js$|^workbox-.*\.js$/.test(relative(dist,p)));
 const missing=intended.map(p=>relative(dist,p).split(sep).join('/')).filter(p=>!urls.has(p));
 requireCheck(!missing.length,'Missing offline resources: '+missing.join(', '));
 const bytes=intended.reduce((n,p)=>n+statSync(p).size,0);
