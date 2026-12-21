@@ -1,5 +1,21 @@
-# Architecture — v1.4
-Proposed stack: TypeScript, React, Vite, Capacitor (Android/iOS), SVG map, JSON world data, IndexedDB local saves, Vitest. Approved target: installable mobile app, bilingual French/English and fully offline. Offline-first; no server, account, analytics, remote database or live LLM needed for V1. PWA installation is another option. Android builds on Windows; native iOS compilation needs macOS. Verify tooling versions when implementation begins.
+# Architecture — current overview and history (P3.45)
+Actual stack: React 19 + TypeScript + Vite + Vitest, offline installable PWA via vite-plugin-pwa/Workbox, custom WebGL 3D atlas with 2D fallback, localStorage snapshots (v3), Web Speech API using installed local voices. No server-side game logic, account, live AI, Capacitor/native wrapper or IndexedDB migration required at present. Native packaging remains a future option. See [gameplay.md](gameplay.md) and [roadmap.md](roadmap.md).
+## Current modules and guarantees
+| Module | Responsibility |
+|---|---|
+| src/world/content.ts, model.ts, regional files | Authoritative playable catalogue, stable IDs, ordinary prop inspections, resident profiles; separate from case overlays. |
+| src/world/atlas.ts, atlasLayout.ts, neighbors.ts, encyclopedia.ts | 35 atlas identifiers, independent 2D layout and routes, explicit free neighbor links, public lore. 3D placement separate in src/ui/atlas3d; routes/camera presentation never change game costs. |
+| src/cases/model.ts, index.ts, dossier.ts | Authored definitions, legacy case resolver, evidence/requirements, clue dependencies, claim/filter/artifact interfaces and stable source IDs. New graph templates should compile to these concepts, not invent a competing engine. |
+| src/cases/generator.ts, inspector.ts, solver.ts | Legacy versioned deterministic generator (ZDA1–ZDA4); reference validation and actual reducer paths. Legacy BFS; authored constructive solver gathers renewable supplies and performs tasks from empty bag/low trust. A path is not exhaustive recovery proof. |
+| src/engine/game.ts, inventory.ts, save.ts | Pure reducer factory and dispatcher; legal actions, protected evidence, safe/legacy inventory, tasks, trust, elapsed turns, hints, arrest and victory; validated localStorage snapshots, case/exploration isolation, migrations. No DOM dependencies. |
+| src/dialogue/library.ts, replies.ts, contracts.ts, deviceSpeech.ts | Profile/topic data, deterministic bilingual reply variants, speech line contract and playback; selected local voices and Baxter preference. No runtime-generated facts. ConversationProvider remains only a prospective interface. |
+| src/ui/App.tsx, Scene.tsx, Dialogue.tsx, investigationGuidance.ts | Persistent spatial shell, legal actions from reducer, Junior guidance derived from known evidence/available choices, visible transcript, objective/accusation gating. |
+| src/ui/CaseFile.tsx, ClueArtifact.tsx, ResidentRegister.tsx, Backpack.tsx, TravelJournal.tsx, VoiceStudio.tsx | Separate UI views on state/public data; journal metadata in event log, optional for old saves; visual artifacts only collected; user belief marks not truth. |
+| src/ui/WorldMap.tsx, atlas3d/ | Separate camera/geometry/materials, 2D fallback, travel animation and gesture handling; keep renderer isolated. |
+| public/assets/, scripts/, doc/ | Offline original art/assets, PWA verification and guarded build/restart workflows, current design and historical notes. |
+Runtime tests live alongside modules. P3.45 verified 164 tests; no actual Android audio/visual measure. Preserve legacy seed behavior, stable public IDs, case truth, v3 snapshot readability. New journal metadata is optional; old saves reconstruct discovered events. For a new procedural trail generator, use explicit versioned seed/code and validated compilation, check graph/reference/resource constraints, avoid side effects in render, secret truth stays out of public UI. Add new artifact types/traits incrementally (case scoped), don't couple narrative to map geometry. Keep code compact and deterministic, tests from empty bag and adverse progress states. No engine requirement for a server or remote AI.
+## Historical architecture milestones
+The older stack, directory and implementation descriptions below are preserved for context only, not a current proposed migration plan.
 ## Separation
 - src/engine/: pure deterministic state transitions and actions, case generator, validator, timeline, travel, interaction, inventory, investigation, arrest. No React or browser dependencies.
 - src/world/: regions, cities, locations, characters, species, detectives, items, crimes and clue templates, with stable IDs and validated references.

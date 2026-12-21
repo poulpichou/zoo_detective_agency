@@ -1,5 +1,9 @@
-# Items and treasures — v1.0
-W6 approved: 100 ordinary objects, extensible; the specific list below is a proposed generation baseline, not individually family-approved. Permanent ZDA kit and protected case evidence are separate. Gifts are consumed; tools reusable; drops recoverable. Each item needs stable ID, EN/FR labels, icon, category, stackability, consumption policy, compatible targets, preferences and optional combinations. Food is fictional and animal-safe in the setting.
+# Items and treasures — current catalog and policy (P3.45)
+Current runtime defines 109 item records including ordinary items, variants, crafted additions and protected permanent kit. The original 100 ordinary-item catalogue below remains a creative baseline, not proof all have custom illustrations or collectible sources. See [gameplay.md](gameplay.md) for authoritative inventory rules.
+## Safe inventory (authored trails and free exploration)
+Ten reproducibly sampled starting units + permanent ZDA kit; essential tasks may never rely on lucky initial supplies. Evidence and recovered treasure separate. Edible items and renewable nature/craft materials counted up to 3; unique durable tools/non-counted items up to 1. Only renewable counted eligible items are given/traded/consumed by contextual missions; repeatable prop sources including case-specific itemSources. Eating consumes edible items and every three grants a lucidity hint (fictional meter); no mandatory finite food. Dropping disabled in safe mode; previous dropped items recoverable. Existing original/legacy generated rules retain uncapped bag and drop/recover for compatibility; do not silently normalize or delete saved inventory.
+ItemTask specifies a localized request, required exact distinct IDs and optional product. Junior outlines eligible owned inputs. Wrong combinations/cancel preserve everything. Counted renewable inputs consumed on success; tools remain; output can unlock dialogue. Example recipes: thread + needle + scissors (shoe repair), harmonica + feather (flying harmonica), bread + mushroom (soup). Pineapple gift enables club help. Future authoring should specify repeatable obtainable sources, purpose, success output, flavor text and hint; test from empty bag and after early food/gift use. No general freeform crafting, currency, tool wear or expiry.
+## Original catalogue proposal (preserved for creative reference)
 | Category | Ten ordinary items (100 total) |
 |---|---|
 | Fruit | Banana, mango, apple, pear, pineapple, coconut, strawberry, blueberry, orange, grapes |
@@ -22,5 +26,5 @@ W6 approved: 100 ordinary objects, extensible; the specific list below is a prop
 | Magic Guitar | Guitare magique | Enchanted musical instrument |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
 
-## P2.2 runtime catalogue
+## P2.2 runtime catalogue (historical legacy behavior)
 src/world/items.ts implements all 100 proposed ordinary items with stable IDs, bilingual labels, categories and temporary emoji icons, plus two hot-dog sauce variants and three permanent ZDA kit entries. Quantities stack in an unlimited bag. Ten initial units are sampled reproducibly from a seed; the authored pilot reserves two pickle units and samples eight other distinct items. Evidence/treasure remain protected outside the bag. Food can be eaten, gifts consume the named item, and ordinary objects can be dropped and recovered at the same location free of turns. Tool/target compatibility, contextual combinations and illustrated item sprites are future work.

@@ -1,24 +1,28 @@
-# Zoo Detective Agency — project handoff (2026-12-07)
+# Zoo Detective Agency — project status (P3.45, 2026-12-21)
 ## Start here
-Design phase complete: G1–G10 and W1–W10 approved. P1.1 scaffold delivered; generation and subsequent prototype phases are next. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows workflow: downloadable ZIP, apply_patch.ps1, local git commit/push by the user only. Speak French with the family; English source code and docs. Read all documents below before generating. Do not reopen accepted design questions without a concrete reason.
+Current Git main baseline confirmed: 6c346bc (P3.45 Family dialogue and travel diary). The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+## Current implementation
+| Area | Status verified from P3.45 |
+|---|---|
+| World | Atlas has 35 destinations / 10 regions; 19 playable cities, 101 locations, 86 residents, 290 props (runtime catalogue counts). |
+| Map | Modular textured full 3D atlas with 2D fallback, orbit/zoom, route animation, optional labels; approved illustrated city/scene backgrounds. |
+| Cases | Original Golden Pickle, four authored multi-city trails (Pickle, Wrong Notes, Five Guardians, Golden Banana), legacy ZDA1–ZDA4 surprise cases, separate free exploration. |
+| Gameplay | Protected clues, honest witnesses/liars, tasks/gifts/crafting, visual artifacts, confession/recovery/accusation, no failure timer, Junior/Expert. |
+| UI | Chief Baxter briefing, compact HUD, backpack, scrolling chronological notebook, encyclopedia, diary, immediate victory, voiced dialogues/inspection and audition studio. |
+| Mobile | Installable offline-first PWA, private HTTPS preview via Tailscale, landscape gate, local autosave with separate case/exploration sessions. |
+| Validation | P3.45: 164 tests, successful production build and PWA verifier, 237 precached files (~255 MB). Real audio, installed UI and 3D performance are not proven by tests. |
+## Latest family feedback / outstanding
+Oscar and Basile like ZDA. After family testing, prioritize varied and contextual conversations; next-action highlights for Junior; make Wrong Notes club question explicit; smooth confession-to-search-to-accuse-to-victory; notebook in chronological order with many visible rows; independent two-page diary; audible events and better voices. P3.45 implements these changes and automated regressions; waiting for real family retest. Sound set to max device utterance volume but actual loudness unresolved. Baxter slower and preferably British/US; prefer Young/Lively voices, additional UK/US profiles, rare strong accents. Confirm phone map 3D available, responsiveness, labels/gestures and cold offline load.
+## Current constraints and next action
+Family original fantasy animal world, nine proposed playable detective species (selection/art not complete), original approved art, bilingual, no account/online dependency, no permanent failure. Travel and safe inventory follow current gameplay.md, not initial proposed timed itinerary or unlimited bag. New authored trail arrests after final confession and required evidence/recovery. Legacy behavior and codes preserved. Next: polish after family retest, richer evidence and scoped deduction, reusable narrative blocks, then versioned procedural trail generation. No scheduled pursuit as core. World art in separate thread, approved batches only.
 ## Source of truth
-- [gameplay.md](gameplay.md): engine rules, investigation, guaranteed resolution, difficulty and victory.
-- [world.md](world.md): family charter, full 11-region/30-city working catalogue, locations, detectives, characters, W6–W10, all family-requested city themes.
-- [items.md](items.md): proposed 100-item baseline, five required treasures.
-- [style.md](style.md): approved visual direction and reference approval process.
-- [architecture.md](architecture.md): proposed technical stack and approved offline requirements.
-- [frontend.md](frontend.md): mobile UI and navigation.
-- [roadmap.md](roadmap.md): ordered generation and implementation milestones.
-- [ai_interactions.md](ai_interactions.md): mandatory ZIP workflow and creative ownership.
-## Non-negotiable requirements
-Family game for Oscar and Basile (ages 7–10 target). Nine playable species: panda, monkey, bear, mammoth, dinosaur, Scottish Highland cow, red panda, donkey, hippopotamus. Identical capabilities. Warm painted 2D medieval animal fantasy, occasional steampunk only. No goblins/orcs or modern buses/trains/aircraft. Include hockey, hot dogs, pasta pesto, pickles, family city ideas and the five exact treasure names.
-Never lose: unlimited turns/extensions, thief waits at final location, recovery guaranteed. Junior requires arrest and stolen object; Expert adds proof and witness. No real-time clock. Victory quality only final turns, gold within budget, silver through twice budget, bronze thereafter. Free progressive hints. Deterministic solution-first generation, secret route, repeatable seed, solver/inspector, no live AI. Travel 1–3 turns; local movement free. Ten random initial items + permanent kit, unlimited bag, protected evidence, hidden evolving trust.
-## Production scope and next action
-Five pilots: Panda Village, Tropico, Snowflake, Honey Hollow, Zootown. Full V1: 30 cities, 11 regions. Mobile installable, FR/EN, fully offline. P1.1 code scaffold exists; no final art yet. Start with a small representative art batch and family review, then generate approved references and pilot content; engine work can proceed in parallel with art. Do not generate all assets in one go. Record every batch in GitHub with prompts and approval status. 
-## Open creative/implementation choices
-Family has not approved detective names, dinosaur subtype, individual outfits, exact city-theme assignments except explicit city names/features, map coordinates, flags, most NPCs, individual 100-item choices, precise artwork or transport network. These are working proposals; family can freely edit them, no need for another long design questionnaire. Six earlier style reference files were supplied in chat; not checked into repo, reattach if needed. Technical stack is proposed, verify versions and packaging at implementation. Update this file after each milestone.
-
-## Latest family additions
+- [gameplay.md](gameplay.md): current rules and design commitments; [gameplay-trail.md](gameplay-trail.md): milestone history and detailed authored pilots.
+- [roadmap.md](roadmap.md): proposed next sequence, dependencies and acceptance criteria.
+- [architecture.md](architecture.md): runtime architecture and technical constraints; [frontend.md](frontend.md): interface; [mobile-beta.md](mobile-beta.md): installation/verification.
+- [world.md](world.md), [world-consolidation.md](world-consolidation.md), [atlas-3d-world.md](atlas-3d-world.md) and approved city docs: world and art; [items.md](items.md): catalogue and current inventory policy.
+- [style.md](style.md), [assets.md](assets.md), [landscape-art.md](landscape-art.md): production references; [ai_interactions.md](ai_interactions.md): delivery workflow.
+## Historical release notes (chronological; not current rules)
+### Early family additions (historical)
 Snowpeak: one imposing mountaintop academy, the only building on the mountain, with a common polo uniform. Snowflake: separate hot dog stand/vendor and players’ locker room. UI: prioritize direct taps on world/city/scene illustrations and a persistent contextual panel, initially around half of the display; test side vs bottom layouts on phones before fixing proportions, and avoid frequent full-screen view changes. See world.md and frontend.md.
 
 Latest UI refinement: simultaneous illustrated scene and dynamic conversation with detective/NPC portraits, scrolling speech bubbles and contextual response choices. Exactly world/city/location hierarchy, clear parent and world shortcuts. Regions establish geographic and cultural coherence but are not screens. Characters appear visibly and conversations unfold on screen; family approved this immersive direction. Test adaptive split on mobile before mass artwork.
