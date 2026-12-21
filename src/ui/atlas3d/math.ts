@@ -19,7 +19,7 @@ function perspective(aspect:number){const f=1/tanHalf,near=.5,far=1500,nf=1/(nea
 // High overhead overview becomes an oblique, more dimensional visit at close zoom.
 export function automaticPitch(zoom:number){
  const t=clamp(Math.log(Math.max(.8,zoom))/Math.log(6),0,1);
- return 70-35*t;
+ return 70-40*t;
 }
 export function zoomCamera(c:Camera3D,zoom:number,automatic=true){return clampCamera({...c,zoom,pitch:automatic?automaticPitch(zoom):c.pitch})}
 export function clampCamera(c:Camera3D):Camera3D{

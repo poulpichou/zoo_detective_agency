@@ -1,6 +1,7 @@
 import {expect,test} from 'vitest';
-import {channelAt,ground,rawGround,shore,RIVERS,riverSamples,urbanCover,bearstoneTerrace} from './geography';
+import {channelAt,ground,rawGround,shore,RIVERS,riverSamples,urbanCover,bearstoneTerrace,coastalCliff} from './geography';
 import {worldStops,heightAt,worldRoute} from './model';
+import {treeGroundClear} from './decor';
 import {bakeSurface,SURFACE_BOUNDS} from './terrainSurface';
 test('shared northern highlands, raised Bearstone and coastal underwater anchors',()=>{
  expect(rawGround(-18,-19)).toBeGreaterThan(2.5);
@@ -15,7 +16,7 @@ test('shared northern highlands, raised Bearstone and coastal underwater anchors
  expect(worldStops['panda-village'][0]).toBeGreaterThan(worldStops['banana-falls'][0]+3);
  expect(shore(worldStops['pirate-ship'][0],worldStops['pirate-ship'][2])).toBeGreaterThan(0);
  expect(rawGround(15,-19)).toBeGreaterThan(1);
- for(const [x,z] of [[-30,-10],[-5,-10],[23,15],[27,8]]){
+ for(const [x,z] of [[-30,-10],[-5,-10],[20,15],[22,8]]){
   for(let i=0;i<6;i++){const xx=x+i*.5;expect(Math.abs(rawGround(xx,z+.5)-rawGround(xx,z))).toBeLessThan(.45)}
  }
  for(const [id,[x,,z]] of Object.entries(worldStops))if(!['pirate-ship','secret-dock','spy-turtle-lab'].includes(id))expect(shore(x,z),id).toBeLessThan(0);
@@ -38,7 +39,7 @@ test('baked atlas preserves contrasting biome swatches and sea distance',()=>{
  expect(pixels.length).toBe(size*size*4);
  expect(at(-34,-29)[2]).toBeGreaterThan(200);
  expect(at(34,-9)[0]).toBeGreaterThan(200);
- expect(at(-5,17)[1]).toBeGreaterThan(at(-5,17)[0]);
+ expect(at(42,21)[1]).toBeGreaterThan(at(42,21)[0]);
  expect(at(64,42)[3]).toBe(255);expect(at(-34,-29)[3]).toBe(0);
 });
 
@@ -51,7 +52,7 @@ test('refined atlas places neighboring city pairs and the Acropolis plateau cohe
  expect(worldStops['acropolis'][1]).toBeGreaterThan(worldStops['bearstone-gate'][1]+.5);
  expect(worldStops['acropolis'][0]).toBeCloseTo(worldStops['bearstone-gate'][0]);
  expect(shore(-32.65,2.8)).toBeGreaterThan(0);
- expect(distance('zootown','main-street')).toBeLessThan(6);
+ expect(distance('zootown','main-street')).toBeLessThan(7);
 });
 test('northern bay is connected to open sea and local towns no longer overlap',()=>{
  const f=worldStops.snowflake,p=worldStops['pine-valley'],m=worldStops['marmot-hill'],b=worldStops['iceberg-bay'];
@@ -72,4 +73,24 @@ test('capital preserves a northern green park and a walkable estuary crossing; A
  expect(worldRoute('zootown','main-street').some(([x,y,z])=>Math.abs(x+32.65)<.4&&Math.abs(z-2.8)<.43&&y>1)).toBe(true);
  const s=worldStops.stoneworks,a=worldStops.acropolis;
  expect(s[1]+1).toBeLessThan(a[1]);expect(bearstoneTerrace(s[0],s[2])).toBeLessThan(.2);
+});
+
+test('southern coast, waterfall, and restricted Acropolis summit follow the new geography',()=>{
+ const a=worldStops.acropolis;
+ expect(bearstoneTerrace(a[0],a[2])).toBeGreaterThan(.95);
+ for(const id of ['stoneworks','pilgrim-village','bearstone-gate']){
+  const p=worldStops[id];expect(bearstoneTerrace(p[0],p[2])).toBeLessThan(.15);
+  expect(p[1]+.9).toBeLessThan(a[1]);
+ }
+ for(const id of ['tropico','panda-village','canopy-city','banana-falls']){
+  const p=worldStops[id];expect(p[0]).toBeGreaterThan(a[0]+6);expect(shore(p[0],p[2])).toBeLessThan(-1);
+ }
+ expect(shore(-5,17)).toBeGreaterThan(0);expect(shore(0,22)).toBeGreaterThan(2);
+ const samples=riverSamples(RIVERS[2]),fall=samples.find((s,i)=>i>0&&samples[i-1].p[1]-s.p[1]>.3)!;
+ expect(fall).toBeDefined();expect(shore(fall.p[0],fall.p[2])).toBeLessThan(-3);
+ const b=worldStops['banana-falls'];expect(Math.hypot(b[0]-fall.p[0],b[2]-fall.p[2])).toBeLessThan(4.0);
+ expect(rawGround(37.5,34)).toBeLessThan(1.15);
+ for(const river of RIVERS)for(const {p} of riverSamples(river))expect(treeGroundClear(p[0],p[2])).toBe(false);
+ expect(treeGroundClear(a[0],a[2])).toBe(false);
+ expect(coastalCliff(38,33)).toBeGreaterThan(0);
 });

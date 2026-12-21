@@ -44,3 +44,5 @@ P3.37: continuous terrace tint baked into existing terrain map; optional world-t
 P3.38: five Valley provisional landmark models plus independent Pumpkin Hollow model reuse existing semantic textured components, terrain foundations and scenery LOD. Full 68,366 / overview 63,118 triangles, combined 8.20 MB vertices. No shader, geometry pipeline or 2D map changes; validate actual phone FPS before further detail.
 
 P3.39: automatic zoom-dependent inclination (70° overview to 35° maximum zoom); adjustable in the map gear menu. Labels are opt-in and saved locally, markers and route selection remain available. Quality and debug counters are hidden by default; physical S23 profiling remains pending. Urban ground mask uses existing baked surface texture and reserves a green area north of the District/Main Street junction. Full/overview triangle counts: 69,540/64,292.
+
+P3.40: per-landmark stone UV repeat (2.5× capital, 2× Snowpeak), no new textures; tropical coastal rock modulation in existing baked terrain with a soft gradient, not an abrupt material boundary. Automatic pitch 70°→30°. Geometry 69,039/63,802 full/overview.

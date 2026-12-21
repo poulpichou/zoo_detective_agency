@@ -154,3 +154,5 @@ P3.37: family refinement pass (Inkberg coastal inlet, Pine Valley/Marmot Hill pl
 P3.38: remaining Valley provisional models (Woodwork, freiroom, Sneaker City, Honey Hollow, Kangaroo Springs) and Pumpkin Hollow modularized. 33 modeled destinations out of 35; Iron Mine/Toyforge deliberately underground. Decorative circus not yet playable. Full 68,366 / overview 63,118 triangles, 8.20 MB geometry resident. 135 tests, production build, offline verification and eight GLES2 software previews. No new scenes or gameplay changes. Next: actual mobile performance check and return to gameplay/notebook development.
 
 P3.39: capital composition, vegetation, terrain and camera polish; legacy raccoon launcher icon aliases; 3D controls grouped behind settings, selectable labels and debug statistics. No changes to gameplay, destinations, or approved 2D assets.
+
+P3.40: southern tropical/Bearstone arrangement and coastline, inland waterfall, urban stone/bridge and Music Town rotations, stronger zoom perspective. No changes to playable content or case logic.

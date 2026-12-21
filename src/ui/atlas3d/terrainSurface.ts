@@ -1,7 +1,7 @@
 // The surface is independent of geometry: four painted biome swatches and a small generated blend map.
 // Moving a region in layout.ts also moves its corresponding biome center.
 import {PLACEMENTS} from './layout';
-import {shore,marsh,bearstoneTerrace,urbanCover} from './geography';
+import {shore,marsh,bearstoneTerrace,urbanCover,coastalCliff} from './geography';
 export const SURFACE_BOUNDS={left:-66,top:-54,width:132,depth:98} as const;
 export const SURFACE_MASK_SIZE=256;
 export type BiomeWeights=readonly [number,number,number,number]; // meadow, snow, sand, tropical
@@ -16,7 +16,7 @@ export function biomeWeights(x:number,z:number):BiomeWeights{
  const u=x+2.4*Math.sin(z*.20+x*.07)+1.1*Math.sin(x*.51+z*.24),v=z+2.1*Math.sin(x*.19-z*.09)+.9*Math.cos(z*.57-x*.18);
  const snow=Math.max(influence(u,v,frost,32,22),.68*influence(u,v,iron,20,15)),sand=Math.max(influence(u,v,desert,29,22),.12*influence(u,v,dead,19,13));
  const tropical=Math.max(influence(u,v,jungle,21,15),influence(u,v,bear,23,17),influence(u,v,pirates,9,7),influence(u,v,turtle,8,7));
- const beach=smooth(-1.65,-.2,shore(x,z))*.83*(1-snow);
+ const d=shore(x,z),beach=smooth(-1.65,-.2,d)*.83*(1-snow)*(1-Math.max(coastalCliff(x,z,d)*.85,.40*smooth(19,29,x)*smooth(24,30,z)));
  const w0=(1-snow)*(1-sand)*(1-tropical),w1=snow,w2=(1-snow)*sand,w3=(1-snow)*(1-sand)*tropical;
  return [w0*(1-beach),w1*(1-beach),w2*(1-beach)+beach,w3*(1-beach)];
 }
@@ -57,8 +57,8 @@ export function bakeSurface(source:Uint8Array|Uint8ClampedArray,sourceSize:numbe
   for(let c=0;c<4;c++){const w=sample(mask,n,4,u,v,c);if(w<.2)continue;const [xx,yy]=coords[c],px=mirrored(xx)*.47+(c%2)*.5+.015,py=mirrored(yy)*.47+Math.floor(c/2)*.5+.015;
    r+=sample(source,sourceSize,4,px,py,0)*w;g+=sample(source,sourceSize,4,px,py,1)*w;bl+=sample(source,sourceSize,4,px,py,2)*w;total+=w
   }
-  const gloom=marsh(x,z)*.55,rock=bearstoneTerrace(x,z)*.84;
-  const grain=(r+g+bl)/Math.max(1,total*3),rockTint=[143+grain*.22,136+grain*.22,116+grain*.19];
+  const gloom=marsh(x,z)*.55,coastal=coastalCliff(x,z),rock=Math.max(bearstoneTerrace(x,z)*.84,coastal*.84);
+  const grain=(r+g+bl)/Math.max(1,total*3),strata=coastal*(10*Math.sin(z*8+x*.85+Math.sin(x*1.8))+5*Math.sin(x*12+z*4)),rockTint=[143+grain*.22+strata,136+grain*.22+strata,116+grain*.19+strata];
   const urban=urbanCover(x,z)*.86,grid=(Math.min(Math.abs(Math.sin(x*1.7)),Math.abs(Math.sin(z*1.7)))<.16?7:0),pigment=(grain-100)*.15+3*Math.cos(x*7.1+z*5.3);
   const raw=[r,g,bl],urbanTint=[153+pigment+grid,148+pigment+grid,135+pigment+grid];
   for(let c=0;c<3;c++){const groundColor=(raw[c]/Math.max(1,total)*(1-rock)+rockTint[c]*rock)*(1-gloom*[1,.73,.55][c]);out[k+c]=groundColor*(1-urban)+urbanTint[c]*urban;}out[k+3]=sample(coast,n,1,u,v,0);

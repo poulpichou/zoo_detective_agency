@@ -118,3 +118,14 @@ test('whole-city yaw rotates component offsets and meshes together',()=>{
   expect(mesh.data.slice(i,i+3)).toEqual([...target]);
  }
 });
+
+test('miniature masonry repeat scales UVs only, with unchanged geometry and other materials',()=>{
+ const l:Landmark={id:'test',reference:'test',parts:[part('box',0,0,m=>{m.box(0,0,0,1,1,1,0xaabbcc,9);m.box(0,1,0,1,1,1,0xaabbcc,10)})]};
+ const t={x:0,y:0,z:0,yaw:0,scale:1},a=assembleLandmark(l,t,[0,0,0],()=>0).mesh.data,b=assembleLandmark({...l,stoneRepeat:2.5},t,[0,0,0],()=>0).mesh.data;
+ expect(a.length).toBe(b.length);
+ for(let i=0;i<a.length;i+=STRIDE){expect(b.slice(i,i+6)).toEqual(a.slice(i,i+6));expect(b[i+8]).toBe(a[i+8]);for(const j of [6,7])expect(b[i+j]).toBeCloseTo(a[i+j]*(a[i+8]===9?2.5:1))}
+ const models=PLACEMENTS.flatMap(p=>p.model.landmarks??[]);
+ for(const id of ['main-street','zootown','snowpeak'])expect(models.find(l=>l.id===id)!.stoneRepeat).toBeGreaterThanOrEqual(2);
+ expect(models.find(l=>l.id==='zootown')!.yaw).toBe(45);
+ expect(models.find(l=>l.id==='music-town')!.parts.find(p=>p.id==='stadium')!.yaw).toBe(30);
+});

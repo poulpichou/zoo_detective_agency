@@ -1,6 +1,6 @@
 // Reusable low-poly scenery; do not add gameplay destinations or alter the world graph.
 import {Mesh,rand,rgb,line} from './mesh';
-import {ground,shore,wet,channelAt,urbanCover} from './geography';
+import {ground,shore,wet,channelAt,urbanCover,bearstoneTerrace} from './geography';
 import {MAT} from './architectureMaterials';
 import {tree} from './regions/kit';
 import type {Vec3} from './math';
@@ -36,9 +36,10 @@ export function overviewTree(m:Mesh,x:number,y:number,z:number,h:number,kind:Tre
  else if(kind==='palm'){for(let i=0;i<5;i++){const a=i*2*Math.PI/5;m.tri([x,y+h,z],[x+Math.cos(a+.65)*h*.31,y+h*.99,z+Math.sin(a+.65)*h*.31],[x+Math.cos(a)*h*.6,y+h*.76,z+Math.sin(a)*h*.6],rgb(0x4b8240),0,true)}}
  else m.ellipsoid(x,y+h*.82,z,h*.39,h*.46,h*.39,0x618d43,4,3,0x53833e,0);
 }
+export function treeGroundClear(x:number,z:number){const ch=channelAt(x,z);return !wet(x,z)&&shore(x,z)<-.75&&(!ch||ch.distance>ch.width+.40)&&bearstoneTerrace(x,z)<.13}
 export function buildDecor(nodes:readonly Vec3[],roadPoints:readonly Vec3[]=[],protectedZones:readonly (readonly [Vec3,number])[]=[],overview?:Mesh){
  const m=new Mesh(),used:[number,number][]=[];
- const clear=(x:number,z:number)=>!wet(x,z)&&shore(x,z)<-.7&&urbanCover(x,z)<.35&&!protectedZones.some(([n,r])=>Math.hypot(x-n[0],z-n[2])<r)&&!nodes.some(n=>Math.hypot(x-n[0],z-n[2])<1.7)&&!roadPoints.some(n=>Math.hypot(x-n[0],z-n[2])<.55);
+ const clear=(x:number,z:number)=>treeGroundClear(x,z)&&urbanCover(x,z)<.35&&!protectedZones.some(([n,r])=>Math.hypot(x-n[0],z-n[2])<r)&&!nodes.some(n=>Math.hypot(x-n[0],z-n[2])<1.7)&&!roadPoints.some(n=>Math.hypot(x-n[0],z-n[2])<.55);
  for(let g=0;g<GROVES.length;g++){const [cx,cz,r,baseCount,kind]=GROVES[g],count=Math.ceil(baseCount*1.22);for(let i=0,placed=0;i<count*5&&placed<count;i++){
   const seed=g*1000+i,a=rand(seed+11)*Math.PI*2,d=Math.sqrt(rand(seed+51))*r,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;
   if(!clear(x,z)||used.some(([u,v])=>Math.hypot(x-u,z-v)<.85)||FIELDS.some(([u,v,w,d])=>Math.hypot(x-u,z-v)<Math.hypot(w,d)*.57))continue;

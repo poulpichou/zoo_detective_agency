@@ -77,7 +77,7 @@ test('ordinary labels wait for zoom, keep their side and require space before re
 });
 
 test('automatic camera pitch descends continuously with zoom and keeps expert override',()=>{
- expect(automaticPitch(1)).toBe(70);expect(automaticPitch(6)).toBe(35);
+ expect(automaticPitch(1)).toBe(70);expect(automaticPitch(6)).toBe(30);
  for(let z=1.1;z<6;z+=.1)expect(automaticPitch(z)).toBeLessThan(automaticPitch(z-.1));
  expect(zoomCamera(DEFAULT_CAMERA,3).pitch).toBe(automaticPitch(3));
  expect(zoomCamera(DEFAULT_CAMERA,3,false).pitch).toBe(DEFAULT_CAMERA.pitch);

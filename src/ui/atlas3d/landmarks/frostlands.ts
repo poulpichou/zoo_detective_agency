@@ -59,7 +59,7 @@ function academyWing(m:Mesh,x:number,w:number,h:number){
  roof(m,x,h,0,w,1.25,.43,0x789cac,MAT.slate);
  for(let i=0;i<3;i++)archPanel(m,x+(i-1)*w*.27,.48,.64,w*.18,.64,0xf3d797,0xe5edf0,MAT.brass,.035);
 }
-export const snowpeak:Landmark={id:'snowpeak',reference:draft,parts:[
+export const snowpeak:Landmark={id:'snowpeak',stoneRepeat:2,reference:draft,parts:[
  part('single-mountaintop-academy',0,0,m=>{
   // One continuous building: central spire and attached refectory/classroom wings.
   academyWing(m,-.79,.90,1.37);academyWing(m,.79,.90,1.37);

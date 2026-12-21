@@ -21,7 +21,7 @@ export function marsh(x:number,z:number){return hill(x,z,15,-19,8,6)}
 // Smooth northern shoulder and irregular, steeper south-facing terrace edge.
 export function bearstoneTerrace(x:number,z:number){
  const offset=.45*Math.sin(x*.8)+.22*Math.sin(x*1.6);
- return (1-smooth(3.4,7.3,Math.abs(x-29.65)))*smooth(5.0,10.5,z)*(1-smooth(16.8+offset,19.0+offset,z));
+ return 1-smooth(.87,1.44,Math.hypot((x-29.65)/3.65,(z-11.63+offset*.25)/3.15));
 }
 export function rawGround(x:number,z:number){
  const d=shore(x,z),base=d<-1.1?.42:Math.max(-.68,.42-(d+1.1)*.48);
@@ -34,7 +34,11 @@ export function rawGround(x:number,z:number){
  // Inland gradients slope into the lowlands, coastal cliffs retain height until the final few units.
  const coast=-d,high=Math.max(0,northern-valleyDip)*smooth(.1,5.8,coast)+southeast*smooth(.05,1.75+.40*Math.sin(x*.66+z*.3),coast);
  const isles=.85*hill(x,z,-44,34,1.5,1.2)+1.05*hill(x,z,-30,36,2.0,1.2);
- return base+high+detail*smooth(.1,2,coast)+isles*smooth(.05,.8,coast);
+ const natural=base+high+detail*smooth(.1,2,coast)+isles*smooth(.05,.8,coast);
+ // Low coastal apron from the falls to the sea, with a continuous uphill shoulder.
+ const apron=(1-smooth(2.3,5.4,Math.abs(x-37.2)))*smooth(30.7,32.6,z);
+ const shelf=Math.min(natural,.42+.60*(1-smooth(33.0,37.0,z)));
+ return natural+(shelf-natural)*apron;
 }
 export type RiverPoint=readonly [number,number,number]; // x,z,half-width
 export const RIVERS:readonly (readonly RiverPoint[])[]=[
@@ -42,13 +46,21 @@ export const RIVERS:readonly (readonly RiverPoint[])[]=[
  [[-19,-17,.48],[-21,-11,.68],[-18,-6,.74],[-20,-1,.85],[-16,4,1.0],[-14,10,.95],[-18,16,1.02],[-14,22,1.12],[-12,30,1.46],[-12,37,1.8]],
  [[-16,4,.92],[-22,8.0,.92],[-27,8.0,1.25],[-33,8.5,1.7],[-40,10,2.3],[-48,11,2.7]],
  // Deep Bearstone jungle stream descends to the southern coastal escarpment.
- [[35,16,.55],[33.5,19.5,.72],[35,23,.82],[33.8,26,.9],[35.5,29.5,1.0],[37,33,1.05],[37.5,36,1.20],[37.5,39,1.2]]
+ [[33.5,17.5,.55],[33.5,19.5,.72],[35,23,.82],[33.8,26,.9],[35.5,29.5,1.0],[36.8,31.1,1.05],[37,32.5,1.1],[37.5,35.5,1.2],[37.5,39,1.2]]
 ];
 export type Channel={distance:number;width:number;level:number;river:number};
 export function waterLevel(x:number,z:number,river?:number){
  const natural=Math.max(0,rawGround(x,z)-.25);
  // A graded river forms a continuous descending course, with the fall at the coast.
- return river===2?Math.min(natural,Math.max(0,3.15-(z-16)*.052)):natural;
+ if(river!==2)return natural;
+ const upper=2.85-(z-17.5)*.048,lower=Math.max(0,.69-(z-32.5)*.16);
+ const drop=smooth(31.0,32.5,z);
+ return Math.min(natural,Math.max(0,upper*(1-drop)+lower*drop));
+}
+// Warm weathered tropical coastal rock, gradually blended into sand and green terrain.
+export function coastalCliff(x:number,z:number,d?:number){
+ if(x<=18||z<=22)return 0;d??=shore(x,z);
+ return smooth(18,27,x)*smooth(22,28,z)*(1-smooth(-2.8,-.3,d))*smooth(-5,-2.8,d);
 }
 // Cache only the polyline data, not a fixed terrain bitmap.
 export function channelAt(x:number,z:number):Channel|null{

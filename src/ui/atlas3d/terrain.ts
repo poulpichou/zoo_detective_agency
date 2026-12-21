@@ -18,7 +18,7 @@ export function makeTerrain(adaptive=true){
  const face=(a:Vec3,b:Vec3,c:Vec3,i:number)=>{
   const x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3,d=shore(x,z),height=(a[1]+b[1]+c[1])/3;
   if(Math.max(a[1],b[1],c[1])<-.44)return;
-  const slope=Math.max(a[1],b[1],c[1])-Math.min(a[1],b[1],c[1]),rock=slope>.62&&rawGround(x,z)>.85&&(d>-3.2||z<-10);
+  const slope=Math.max(a[1],b[1],c[1])-Math.min(a[1],b[1],c[1]),rock=slope>.62&&rawGround(x,z)>.85&&(d>-3.2||z<-10)&&!(x>18&&z>22);
   const tint=rock?rgb(x>12?0xa49b86:0x94958c):d>-.95?mix(rgb(0xd1bb83),biome(x,z),Math.max(0,Math.min(1,(-d-.1)/.95))):biome(x,z);
   m.tri(a,b,c,mix(tint,rgb(0xc8c2a1),rand(i)*.035),rock?(x>14&&z<1?8:1):4);
   if(d>-.35&&d<2.5&&height<.25){const near=Math.max(0,Math.min(1,(d+.35)/2.85)),c2=mix(rgb(0x67b7bc),water,near);m.tri([a[0],.009,a[2]],[b[0],.009,b[2]],[c[0],.009,c[2]],c2,6,true)}
@@ -49,6 +49,10 @@ export function makeTerrain(adaptive=true){
   for(let i=1;i<samples.length;i++){
    const a=samples[i-1].p,b=samples[i].p,drop=Math.abs(a[1]-b[1]);if(shore(a[0],a[2])>.1&&shore(b[0],b[2])>.1)continue;const tint=rgb(drop>.23?0xc6eeed:r===2?0x4bbbcc:0x54a8bb);
    m.quad(edges[i-1][0],edges[i-1][1],edges[i][1],edges[i][0],tint,7,true);
+   if(r===2&&drop>.23){
+    const lerp=(v:readonly [Vec3,Vec3],f:number):Vec3=>{const p=mix(v[0],v[1],f);return [p[0],p[1]+.024,p[2]]};
+    for(const f of [.16,.40,.67,.84])m.quad(lerp(edges[i-1],f),lerp(edges[i-1],f+.025),lerp(edges[i],f+.025),lerp(edges[i],f),rgb(0xe8f5ef),7,true);
+   }
    if(drop>.23&&i%2===0){const c=edges[i][0],d=edges[i][1];m.quad([c[0],c[1]+.025,c[2]],[d[0],d[1]+.025,d[2]],[d[0]+.10,d[1]+.035,d[2]+.08],[c[0]+.10,c[1]+.035,c[2]+.08],rgb(0xe8f5e9),3,true)}
   }
  }

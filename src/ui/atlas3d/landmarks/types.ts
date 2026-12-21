@@ -1,8 +1,8 @@
-import {Mesh,type Transform,transform} from '../mesh';
+import {Mesh,STRIDE,type Transform,transform} from '../mesh';
 import type {Vec3} from '../math';
 // A city contains individually movable rigid components. Footprints are local X/Z dimensions.
 export type Part={id:string;x:number;z:number;yaw?:number;footprint?:readonly [number,number];foundation?:number;settle?:'front';fixedFloor?:number;foundationShape?:'ellipse'|'tapered';groundBlend?:boolean;skirtWidth?:number;draw:(m:Mesh)=>void};
-export type Landmark={id:string;reference:string;yaw?:number;parts:readonly Part[]};
+export type Landmark={id:string;reference:string;yaw?:number;stoneRepeat?:number;parts:readonly Part[]};
 export const part=(id:string,x:number,z:number,draw:Part['draw'],footprint?:Part['footprint'],foundation?:number,yaw?:number):Part=>({id,x,z,draw,footprint,foundation,yaw});
 export type GroundSampler=(x:number,z:number)=>number;
 export function assembleLandmark(model:Landmark,parent:Transform,anchor:Vec3,sample:GroundSampler){
@@ -13,7 +13,7 @@ export function assembleLandmark(model:Landmark,parent:Transform,anchor:Vec3,sam
   const outline=p.foundationShape==='ellipse'?Array.from({length:24},(_,i)=>[Math.cos(i*Math.PI/12),Math.sin(i*Math.PI/12)] as const):[[-1,-1],[1,-1],[1,1],[-1,1]] as const;
   const corners=p.footprint?outline.map(([x,z])=>transform([x*p.footprint![0]/2,0,z*p.footprint![1]/2],t)):[];
   const heights=corners.map(q=>sample(q[0],q[2]));t.y=p.fixedFloor??(Math.max(sample(t.x,t.z),...(p.settle==='front'?heights.slice(2):heights))+.045);
-  const local=new Mesh();p.draw(local);const before=mesh.triangles;mesh.append(local,t);
+  const local=new Mesh();p.draw(local);if(model.stoneRepeat)for(let i=0;i<local.data.length;i+=STRIDE)if(local.data[i+8]===9){local.data[i+6]*=model.stoneRepeat;local.data[i+7]*=model.stoneRepeat}const before=mesh.triangles;mesh.append(local,t);
   if(corners.length){
    // The top is level while the skirt reaches the varying ground; no per-vertex building warp.
    const color=p.foundation??0xa99b7b, tint:[number,number,number]=[(color>>16&255)/255,(color>>8&255)/255,(color&255)/255];
