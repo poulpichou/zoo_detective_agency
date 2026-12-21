@@ -5,7 +5,9 @@ import {caseCode,parseCaseCode} from './caseCodes';
 import {world} from '../world/content';
 describe('optional legacy case provider',()=>{
  it('keeps authored definitions and exploration independent of procedural codes',()=>{
-  expect(authoredCases.length).toBe(6);
+  const ids=authoredCases.map(c=>c.id);
+  expect(ids).toEqual(expect.arrayContaining(['golden-pickle-01','trail-pickle-01','harmonica-club-01','stone-corn-01','golden-banana-01','magic-guitar-02','golden-hat-01','golden-fishy-01','golden-thor-01','golden-book-01','golden-egg-01']));
+  expect(new Set(ids).size).toBe(ids.length);expect(ids).not.toContain(EXPLORATION_ID);
   for(const c of authoredCases){expect(resolveCase(c.id)).toBe(c);expect(parseCaseCode(c.id)).toBeNull();expect(resolveProceduralCase(world,c.id)).toBeNull()}
   expect(resolveCase(EXPLORATION_ID)?.id).toBe(EXPLORATION_ID);
  });

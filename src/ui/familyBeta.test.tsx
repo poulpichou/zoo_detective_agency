@@ -1,6 +1,8 @@
 import {expect,test,vi} from 'vitest';
-vi.mock('./WorldMap',()=>({WorldMap:()=>null}));
+vi.mock('./WorldMap',()=>({WorldMap:()=> <div data-map="2d"/>}));
 import {renderToStaticMarkup} from 'react-dom/server';
+import {renderToReadableStream} from 'react-dom/server.browser';
+import type {ReactNode} from 'react';
 import {Briefing,briefingLines} from './Briefing';
 import {ResidentRegister} from './ResidentRegister';
 import {AtlasExperiment} from './atlas3d/AtlasExperiment';
@@ -15,8 +17,20 @@ test('register shows static entries in a scrolling list with public filters and 
  const html=renderToStaticMarkup(<ResidentRegister lang="fr" onClear={()=>{}}/>);
  expect(html.match(/class="register-entry"/g)).toHaveLength(world.residents.length);expect(html).toContain('Toutes espèces');expect(html).toContain('Toutes régions');expect(html).not.toContain('Coupable');
 });
-test('world atlas 3D switch is available in investigation mode',()=>{
- const previous=globalThis.sessionStorage;
- Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{getItem:()=> 'off',setItem:()=>{}}});
- try{const html=renderToStaticMarkup(<AtlasExperiment city={null} lang="fr" exploring={false} interactive onCity={()=>{}} onHQ={()=>{}}/>);expect(html).toContain('3D · Monde')}finally{Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:previous})}
+// Await the real lazy atlas, rather than treating the Suspense loading screen as its content.
+async function renderReady(node:ReactNode):Promise<string>{
+ const stream=await renderToReadableStream(node);
+ await stream.allReady;
+ return new Response(stream).text();
+}
+test('investigation defaults to the real 3D atlas; explicit admin fallback selects 2D',async()=>{
+ // The sensor hook reads browser preferences during rendering, but no effects/WebGL run in SSR.
+ vi.stubGlobal('window',{isSecureContext:false,matchMedia:()=>({matches:false})});
+ try{
+  const props={city:null,lang:'fr' as const,exploring:false,interactive:true,onCity:()=>{},onHQ:()=>{}};
+  const html=await renderReady(<AtlasExperiment {...props}/>);
+  expect(html).toContain('aria-label="Carte 3D du monde"');expect(html).not.toContain('data-map="2d"');
+  const fallback=renderToStaticMarkup(<AtlasExperiment {...props} enabled={false}/>);
+  expect(fallback).toContain('data-map="2d"');expect(fallback).not.toContain('Carte 3D du monde');
+ }finally{vi.unstubAllGlobals()}
 });

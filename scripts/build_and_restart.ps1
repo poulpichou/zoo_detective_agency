@@ -1,24 +1,36 @@
-param([string]$AllowedHost, [switch]$Foreground, [switch]$Status)
+param([string]$AllowedHost, [switch]$Foreground, [switch]$Status, [ValidatePattern('^[0-9]{17}-[a-f0-9]{32}$')][string]$RunId)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $port = 4173
 $vite = Join-Path $root 'node_modules\vite\bin\vite.js'
 $logs = Join-Path $root 'node_modules\.zda-preview'
-$stdout = Join-Path $logs 'preview.log'
-$stderr = Join-Path $logs 'preview.err.log'
-$buildLog = Join-Path $logs 'build.log'
-$buildErr = Join-Path $logs 'build.err.log'
-$statePath = Join-Path $logs 'status.txt'
+$runs = Join-Path $logs 'runs'
 $stage = Join-Path $logs 'dist-stage'
 $backup = Join-Path $logs 'dist-backup'
 $dist = Join-Path $root 'dist'
-New-Item -ItemType Directory -Path $logs -Force | Out-Null
+New-Item -ItemType Directory -Path $logs, $runs -Force | Out-Null
 if ($Status) {
-    if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $statePath } else { Write-Host "No background build has been started." }
-    if (Test-Path -LiteralPath $buildLog) { Get-Content -LiteralPath $buildLog -Tail 15 }
-    if (Test-Path -LiteralPath $buildErr) { Get-Content -LiteralPath $buildErr -Tail 5 }
+    # Older detached processes may retain log handles. Each new build has its own log directory.
+    $latest = Get-ChildItem -LiteralPath $runs -Directory | Sort-Object Name -Descending | Select-Object -First 1
+    $current = if ($latest) { $latest.FullName } else { $logs }
+    $state = Join-Path $current 'status.txt'
+    if (Test-Path -LiteralPath $state) { Get-Content -LiteralPath $state -ErrorAction Continue } else { Write-Host "No background build status available yet." }
+    foreach ($file in @('build.log','build.err.log')) {
+        $path = Join-Path $current $file
+        if (Test-Path -LiteralPath $path) {
+            try { Get-Content -LiteralPath $path -Tail 15 -ErrorAction Stop } catch { Write-Warning "Log temporarily in use: $path" }
+        }
+    }
+    Write-Host "Logs: $current"
     return
 }
+if (!$RunId) { $RunId = [DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff') + '-' + [Guid]::NewGuid().ToString('N') }
+$runLogs = Join-Path $runs $RunId
+$stdout = Join-Path $runLogs 'preview.log'
+$stderr = Join-Path $runLogs 'preview.err.log'
+$buildLog = Join-Path $runLogs 'build.log'
+$buildErr = Join-Path $runLogs 'build.err.log'
+$statePath = Join-Path $runLogs 'status.txt'
 if ($AllowedHost -and $AllowedHost -notmatch '^[A-Za-z0-9]+(?:[A-Za-z0-9.-]*[A-Za-z0-9])?$') { throw 'AllowedHost must be a hostname without scheme, port or path.' }
 if (!$Foreground) {
     # A separate hidden PowerShell process performs the *whole* build and restart.
@@ -27,10 +39,11 @@ if (!$Foreground) {
     try { $probe = [IO.File]::Open((Join-Path $logs 'restart.lock'), [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
     catch { Write-Host 'A ZDA build/restart is already running. Use -Status.'; return }
     finally { if ($probe) { $probe.Dispose() } }
+    New-Item -ItemType Directory -Path $runLogs -Force | Out-Null
     Set-Content -LiteralPath $statePath -Value "$([DateTime]::Now.ToString('s')) QUEUED" -Encoding UTF8
     $shell = (Get-Process -Id $PID).Path
     $script = $PSCommandPath.Replace("'", "''")
-    $command = "& '$script' -Foreground"
+    $command = "& '$script' -Foreground -RunId '$RunId'"
     if ($AllowedHost) { $command += " -AllowedHost '$AllowedHost'" }
     elseif ($env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS) {
         $escaped = $env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS.Replace("'", "''")
@@ -41,8 +54,6 @@ if (!$Foreground) {
     $outEsc = $buildLog.Replace("'", "''")
     $errEsc = $buildErr.Replace("'", "''")
     $command = "& { `$env:Path = '$pathEsc'; $command } 1>> '$outEsc' 2>> '$errEsc' 3>&1 4>&1 5>&1 6>&1"
-    [IO.File]::WriteAllText($buildLog, '')
-    [IO.File]::WriteAllText($buildErr, '')
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
     try {
         $startup = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0; CreateFlags=[uint32]8}
@@ -76,14 +87,15 @@ function Find-TailnetHost {
     $tool = Get-Command tailscale.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     $exe = if ($tool) { $tool.Source } else { Join-Path $env:ProgramFiles 'Tailscale\tailscale.exe' }
     if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { return $null }
-    $out = Join-Path $logs 'tailscale-status.json'
-    $err = Join-Path $logs 'tailscale-status.err'
+    $out = Join-Path $runLogs 'tailscale-status.json'
+    $err = Join-Path $runLogs 'tailscale-status.err'
     try {
         $query = Start-Process -FilePath $exe -ArgumentList @('status','--json') -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
         if (!$query.WaitForExit(5000)) { Stop-Process -Id $query.Id -ErrorAction SilentlyContinue; return $null }
         if ($query.ExitCode -eq 0) { return ([string](Get-Content -LiteralPath $out -Raw | ConvertFrom-Json).Self.DNSName).TrimEnd('.') }
     } catch { return $null }
 }
+New-Item -ItemType Directory -Path $runLogs -Force | Out-Null
 Push-Location $root
 try {
     try { $lock = [IO.File]::Open((Join-Path $logs 'restart.lock'), [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
@@ -149,7 +161,7 @@ try {
     }
     throw "Preview did not become ready. See $stderr and $stdout"
 } catch {
-    if ($lock) { Write-State "FAILED: $($_.Exception.Message)" }
+    Write-State "FAILED: $($_.Exception.Message)"
     throw
 } finally {
     if ($lock) { $lock.Dispose() }

@@ -22,12 +22,18 @@ test('every supported tilt at pan limits remains inside real artwork',()=>{
  for(const size of [landscape,{width:640,height:360},{width:932,height:400},{width:1024,height:768}])for(const zoom of [1,2,5])for(const x of [0,1])for(const y of [0,1]){
   for(const intensity of RELIEF_INTENSITIES){
    const f=mapFrame(clampCamera({zoom,x,y},size,intensity),size,intensity);
+   // Keep every angle/corner sample, but avoid creating 90k individual assertion objects.
+   let worst=0,worstAngle=0;
    for(let angle=0;angle<360;angle+=3){
-   const t={x:MAX_TILT*Math.cos(angle*Math.PI/180),y:MAX_TILT*Math.sin(angle*Math.PI/180)};
-   for(const p of [{x:0,y:0},{x:size.width,y:0},{x:0,y:size.height},{x:size.width,y:size.height}]){
-    const q=unprojectTilt(p,size,t,intensity);expect(q.x).toBeGreaterThanOrEqual(f.left-.01);expect(q.x).toBeLessThanOrEqual(f.left+f.width+.01);expect(q.y).toBeGreaterThanOrEqual(f.top-.01);expect(q.y).toBeLessThanOrEqual(f.top+f.height+.01);
+    const t={x:MAX_TILT*Math.cos(angle*Math.PI/180),y:MAX_TILT*Math.sin(angle*Math.PI/180)};
+    for(const p of [{x:0,y:0},{x:size.width,y:0},{x:0,y:size.height},{x:size.width,y:size.height}]){
+     const q=unprojectTilt(p,size,t,intensity);
+     const overflow=Math.max(f.left-q.x,q.x-f.left-f.width,f.top-q.y,q.y-f.top-f.height);
+     if(!Number.isFinite(overflow)||overflow>worst){worst=Number.isFinite(overflow)?overflow:Infinity;worstAngle=angle}
+    }
    }
-  }}
+   expect(worst,`${size.width}x${size.height}, zoom ${zoom}, pan ${x},${y}, ${intensity}, angle ${worstAngle}`).toBeLessThanOrEqual(.01);
+  }
  }
 });
 test('route framing uses local detail and eased camera endpoints remain valid',()=>{
