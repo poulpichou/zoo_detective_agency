@@ -1,0 +1,42 @@
+import {copy as c,type Copy} from './model';
+import {atlasCities} from './atlas';
+// Public lore proposals; never contain current-case secrets. Stable atlas IDs.
+const entries:Record<string,[string,string]> = {
+ snowflake:['Les habitants jurent que le premier palet de l’hiver porte bonheur. Ils lui tricotent un bonnet minuscule.','Residents swear the first puck of winter brings luck. They knit it a tiny hat.'],
+ 'penguin-port':['On salue les bateaux en dandinant trois fois. Les anciens comptent les pas depuis le quai.','Boats are greeted with three waddles. Elders count the steps from the quay.'],
+ 'iceberg-bay':['Les auteurs de BD dessinent une bulle vide pour chaque énorme iceberg aperçu. On les remplit au printemps.','Comic artists draw an empty speech bubble for every huge iceberg they see. They fill them in spring.'],
+ snowpeak:['À l’école de montagne, le concours du chant le plus silencieux est très disputé.','At the mountain school, the quietest singing competition is fiercely contested.'],
+ 'pine-valley':['La cloche du château sonne avant chaque dégustation de fromage. Les vaches trouvent cela très officiel.','The castle bell rings before every cheese tasting. The cows find it terribly official.'],
+ 'marmot-hill':['Une marmotte qui se lève avant midi reçoit un diplôme de courage, puis retourne se coucher.','A marmot who gets up before noon receives a bravery diploma, then goes back to bed.'],
+ 'iron-gate':['Les mineurs saluent l’ascenseur avant de descendre. Ils prétendent qu’il préfère les bonnes manières.','Miners greet the elevator before descending. They claim it prefers good manners.'],
+ 'iron-mine':['Le plus petit caillou du mois est exposé comme un trésor. Le plus gros est prié de rester au sol.','The smallest stone of the month is displayed as treasure. The largest is asked to stay on the ground.'],
+ toyforge:['Les constructeurs donnent un nom solennel à chaque dinosaure mécanique avant son premier boulon.','Builders give each mechanical dinosaur a solemn name before its first bolt.'],
+ 'kangaroo-springs':['Les habitants mesurent la température des sources en nombre de bonds de surprise.','Residents measure the springs’ temperature in startled hops.'],
+ 'pumpkin-hollow':['La Société des Citrouilles Chuchotantes tient des réunions où personne ne dépasse un murmure.','The Whispering Pumpkin Society holds meetings where nobody speaks above a whisper.'],
+ 'oasis-town':['On offre un verre d’eau à chaque visiteur, puis on débat très sérieusement de la meilleure forme de verre.','Every visitor is offered water, followed by a very serious debate on the best shape of glass.'],
+ 'dino-valley':['Le musée organise une minute de silence pour les dinosaures qui auraient raté le goûter.','The museum holds a minute of silence for dinosaurs who might have missed snack time.'],
+ 'lions-rock':['Les oiseaux du désert dessinent des spirales dans le sable pour souhaiter bon voyage aux passants.','Desert birds draw spirals in the sand to wish travellers a pleasant journey.'],
+ tropico:['Chaque invention doit réussir le test de la banane : peut-elle transporter une banane sans l’écraser ?','Every invention must pass the banana test: can it carry one without squashing it?'],
+ 'banana-falls':['Les habitants applaudissent la cascade une fois par an. La cascade refuse toujours de saluer.','Residents applaud the waterfall once a year. It always refuses to bow.'],
+ 'canopy-city':['Le festival des ponts suspendus récompense le pont qui grince le plus joliment.','The suspended bridge festival rewards the bridge with the prettiest creak.'],
+ 'panda-village':['Les maîtres sushi attribuent un nom à chaque rouleau particulièrement croustillant.','Sushi masters name every particularly crunchy roll.'],
+ freiroom:['La fête du dernier momo interdit de manger le dernier momo. On en prépare donc toujours un autre.','The last dumpling festival forbids eating the last dumpling. So another is always prepared.'],
+ 'sneaker-city':['Les habitants organisent une parade de lacets. Les chaussures sont jugées sur leur confort, jamais leur vitesse.','Residents hold a shoelace parade. Shoes are judged for comfort, never speed.'],
+ 'music-town':['La confrérie des fausses notes considère que plus un harmonica est insupportable, mieux il doit voler.','The Brotherhood of Wrong Notes believes the more unbearable a harmonica sounds, the better it should fly.'],
+ 'honey-hollow':['Les apiculteurs élisent le pot de miel le plus rond, sans jamais le goûter avant la fin du concours.','Beekeepers elect the roundest honey pot, never tasting it until the contest ends.'],
+ woodwork:['Le club des sculpteurs expose une bûche intacte comme œuvre intitulée « Pas encore ».','The sculptors’ club displays an untouched log titled “Not Yet”.'],
+ zootown:['Le chef de la ZDA vérifie que le tiroir à biscuits est fermé avant chaque briefing officiel.','The ZDA chief checks that the biscuit drawer is shut before every official briefing.'],
+ 'main-street':['Chaque vitrine fête son reflet préféré. Les commerçants discutent des reflets comme de véritables clients.','Every shop window celebrates its favourite reflection. Shopkeepers discuss reflections like actual customers.'],
+ 'squirrel-park':['Les visiteurs saluent le cornichon de pierre et prétendent qu’il exauce les vœux de pique-nique.','Visitors salute the stone pickle and say it grants picnic wishes.'],
+ stoneworks:['Les tailleurs de pierre décernent un prix au caillou qui ressemble le plus à un ours endormi.','Stone carvers prize the pebble that most resembles a sleeping bear.'],
+ 'bearstone-gate':['Les ours sculptés dans la falaise sont gardiens symboliques du plateau. On leur raconte les nouvelles du village.','Bears carved into the cliff are symbolic guardians of the plateau. Villagers tell them the local news.'],
+ acropolis:['Les cinq temples accueillent des concours de statues immobiles. Les participants doivent s’efforcer de ne pas rire.','The five temples host still-statue contests. Contestants try very hard not to laugh.'],
+ 'pilgrim-village':['Les pèlerins laissent des cailloux souriants sur les chemins pour encourager ceux qui suivent.','Pilgrims leave smiling stones along paths to encourage those following.'],
+ 'pirate-village':['Les pirates cachent parfois leurs biscuits plutôt que leur or : la carte du goûter est un document très précieux.','Pirates sometimes hide biscuits rather than gold: a snack map is a very precious document.'],
+ 'pirate-ship':['Le capitaine a institué le jour où tous les nœuds reçoivent un nom. Les marins en oublient la moitié.','The captain established a day when every knot receives a name. Sailors forget half of them.'],
+ 'turtle-bay':['Les tortues ont un concours de patience. Personne ne sait encore qui a gagné.','Turtles have a patience contest. Nobody knows who won yet.'],
+ 'secret-dock':['Les navigateurs se vantent de découvrir des portes secrètes, mais refusent de raconter où elles sont.','Sailors boast of discovering secret doors but refuse to say where they are.'],
+ 'spy-turtle-lab':['Les chercheurs tiennent un concours de la plus discrète des inventions. On a déjà perdu trois prototypes.','Researchers hold a competition for the quietest invention. Three prototypes have already gone missing.']
+};
+export const regionLore:Record<string,Copy>={'Frostlands':c('Sports de glace et histoires au coin du feu.','Ice sports and fireside stories.'),'Silver Peaks':c('Écoles, galeries et haute montagne.','Schools, tunnels and high mountains.'),'Iron Hollow':c('Inventeurs et mineurs, fiers de leurs machines.','Inventors and miners, proud of their machines.'),'The Deadlands':c('Des mystères sans danger et des soirées de frissons.','Harmless mysteries and spooky evenings.'),'Golden Dunes':c('Des oasiens hospitaliers et de curieuses ruines.','Welcoming oasis dwellers and curious ruins.'),'Mango Jungle':c('Cuisine, inventions et forêts luxuriantes.','Cooking, inventions and lush forests.'),'The Valley':c('Arts, artisanat et clubs insolites.','Art, crafts and unusual clubs.'),'Grand Central':c('Le cœur commerçant et curieux du monde.','The bustling, curious heart of the world.'),'Bearstone':c('Sculpture, monuments et traditions de pierre.','Carving, monuments and stone traditions.'),'Coconut Islands':c('Des marins, des tortues et des théories de trésor.','Sailors, turtles and treasure theories.')};
+export const encyclopediaCities=atlasCities.map(city=>({...city,lore:c(...entries[city.id]||['Tradition à découvrir.','Tradition to discover.'])}));

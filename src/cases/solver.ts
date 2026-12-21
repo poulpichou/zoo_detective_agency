@@ -1,6 +1,7 @@
 import type {World} from '../world/model';
 import type {CaseDefinition,Difficulty,Evidence} from './model';
 import {createEngine,type State,type Action} from '../engine/game';
+import {collection} from '../engine/inventory';
 import {inspectCase,type Issue} from './inspector';
 export type SolveResult={status:'solved'|'unsolvable'|'limit';visited:number;actions:Action[];turns:number|null};
 const evidence:Evidence[]=['photo','witness','treasure'];
@@ -50,17 +51,21 @@ export function validateCase(w:World,c:CaseDefinition,seed=1,maxStates=20000):Va
 
 // Trail actions only add discoveries. The proof path never relies on a consumable or trust score.
 function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,maxStates:number):SolveResult{
- const e=createEngine(w,c);let s={...e.initial(difficulty,seed),bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
+ const e=createEngine(w,c);let s:State={...e.initial(difficulty,seed),bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
  const actions:Action[]=[];const done=(id:string)=>s.dossier.some(x=>x.id===id),has=(ids:string[]=[])=>ids.every(done);
  const act=(a:Action)=>{const n=e.reduce(s,a);if(n===s)return false;s=n;actions.push(a);return true};
  const go=(place:string,npc?:string)=>{const p=w.places.find(x=>x.id===place)!;if(s.city!==p.city)act({type:'travel',city:p.city});if(s.place!==place)act({type:'visit',place});if(npc&&s.npc!==npc)act({type:'selectNpc',npc})};
+ const obtain=(id:string)=>{if(s.bag[id])return true;const prop=w.props.find(p=>collection(w,c,p)?.itemId===id&&(!c.searches[p.id]||has(c.searches[p.id].requiresClues)));if(!prop)return false;go(prop.place);act({type:'search',id:prop.id});act({type:'collect',id:prop.id});return !!s.bag[id]};
  for(let pass=0;pass<maxStates;pass++){
   const previous=s.dossier.length+s.verified.length;
   for(const [id,r] of Object.entries(c.searches))if(!s.searched.includes(id)&&has(r.requiresClues)){go(w.props.find(x=>x.id===id)!.place);act({type:'search',id})}
   for(const [npc,rules] of Object.entries(c.dialogues))for(const q of rules){
-   if(s.asked[npc].includes(q.id)||(!q.clue&&!q.grants)||q.gift||q.minTrust!==undefined||!has(q.requiresClues)||q.requires&&!s[q.requires])continue;
+   if(s.asked[npc].includes(q.id)||(!q.clue&&!q.grants)||q.minTrust!==undefined||!has(q.requiresClues)||q.requires&&!s[q.requires])continue;
    const clue=q.confrontWith?.find(done);if(q.confrontWith&&!clue)continue;
-   go(w.places.find(p=>p.residents.includes(npc))!.id,npc);act(clue?{type:'confront',clue}:{type:'talk',id:q.id})
+   if(q.requiresItem&&!s.bag[q.requiresItem])continue;
+   if(q.gift&&(!c.safeInventory||!Object.values(c.dialogues).flat().some(r=>r.requiresClues?.includes('talk:'+npc+':'+q.id))&&!q.grants||!obtain(q.gift)))continue;
+   if(q.task&&!q.task.items.every(obtain))continue;
+   go(w.places.find(p=>p.residents.includes(npc))!.id,npc);act(q.task?{type:'help',id:q.id,items:q.task.items}:clue?{type:'confront',clue}:{type:'talk',id:q.id})
   }
   for(const ev of evidence){const task=c.analyses?.[ev];if(task&&s[ev]&&!s.verified.includes(ev)&&s.place)act({type:'analyse',evidence:ev,option:task.correct})}
   if(!s.arrested&&has(c.arrestClues)&&c.arrestEvidence[difficulty].some(ev=>e.usable(s,ev))){go(w.places.find(p=>p.residents.includes(c.culprit))!.id,c.culprit);act({type:'accuse',suspect:c.culprit,justification:c.arrestEvidence[difficulty].find(ev=>e.usable(s,ev))!})}

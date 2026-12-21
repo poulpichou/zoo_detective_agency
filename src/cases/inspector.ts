@@ -14,6 +14,7 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
  const sources=new Set<Evidence>(),entries=new Set(dossierCatalog(w,c).map(e=>e.id));
  const dependencies=(ids:readonly string[]|undefined,source:string)=>{for(const id of ids||[])if(!entries.has(id))error('unknown-clue-dependency',source+':'+id)};
  if(c.opening&&!places.some(p=>p.id===c.opening!.place&&p.city===c.startCity))error('opening-location',c.opening.place);
+ for(const [id,item] of Object.entries(c.itemSources||{}))if(!w.props.some(p=>p.id===id)||!itemById[item]||itemById[item].permanent)error('invalid-item-source',id);
  dependencies(c.arrestClues,'arrest');for(const h of c.trailHints||[])dependencies([h.entry],'hint');
  for(const [id,r] of Object.entries(c.searches)){
   dependencies(r.requiresClues,id);
@@ -28,6 +29,8 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
    if(r.confrontWith&&!r.confrontWith.length)error('empty-confrontation',id+':'+r.id);
    if(r.id.startsWith('generic:'))error('reserved-dialogue-id',id+':'+r.id);
    if(r.grants){if(!evidence.includes(r.grants))error('unknown-evidence',id+':'+r.id);else sources.add(r.grants);}
+   if(r.task&&(!r.clue||!r.task.items.length||new Set(r.task.items).size!==r.task.items.length||[...r.task.items,...(r.task.produces?[r.task.produces]:[])].some(id=>!itemById[id]||itemById[id].permanent)))error('invalid-task',id+':'+r.id);
+   if(r.requiresItem&&!itemById[r.requiresItem])error('invalid-required-item',id+':'+r.id);
    if(r.requires&&!evidence.includes(r.requires))error('unknown-dependency',id+':'+r.id);
    if(r.gift&&(!Object.hasOwn(itemById,r.gift)||itemById[r.gift].permanent))error('invalid-gift',id+':'+r.id);
    if(r.cost!==undefined&&(!Number.isSafeInteger(r.cost)||r.cost<0))error('invalid-cost',id+':'+r.id);
