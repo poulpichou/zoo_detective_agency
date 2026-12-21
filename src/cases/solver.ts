@@ -1,3 +1,4 @@
+import {eliminationProgress} from './elimination';
 import type {World} from '../world/model';
 import type {CaseDefinition,Difficulty,Evidence} from './model';
 import {createEngine,type State,type Action} from '../engine/game';
@@ -67,6 +68,7 @@ function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,m
    if(q.task&&!q.task.items.every(obtain))continue;
    go(w.places.find(p=>p.residents.includes(npc))!.id,npc);act(q.task?{type:'help',id:q.id,items:q.task.items}:clue?{type:'confront',clue}:{type:'talk',id:q.id})
   }
+  const deduction=eliminationProgress(c,s.dossier);if(deduction&&!deduction.complete&&deduction.remaining.length===1)act({type:'deduce',suspect:deduction.remaining[0].resident});
   for(const ev of evidence){const task=c.analyses?.[ev];if(task&&s[ev]&&!s.verified.includes(ev)&&s.place)act({type:'analyse',evidence:ev,option:task.correct})}
   if(!s.arrested&&c.requirements[difficulty].every(ev=>e.usable(s,ev))&&has(c.arrestClues)&&c.arrestEvidence[difficulty].some(ev=>e.usable(s,ev))){go(w.places.find(p=>p.residents.includes(c.culprit))!.id,c.culprit);act({type:'accuse',suspect:c.culprit,justification:c.arrestEvidence[difficulty].find(ev=>e.usable(s,ev))!})}
   if(e.won(s))return {status:'solved',visited:pass+1,actions,turns:s.turn};

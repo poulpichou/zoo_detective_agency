@@ -53,3 +53,5 @@ Formerly Tropico; tropical timber and thatch, natural beige market canvas, no in
 
 ## P3.3 — Music Town playable
 See [Music Town](music-town.md) for the approved city, seven locations, six exclusively avian residents, and the flying harmonica tradition. V1 uses one approved sprite per resident with varied postures and gaze; five expression variants remain a later art milestone. All scenes are landscape; preserve crop-safe margins and visual consistency across city and places. New ZDA4 case codes include Music Town; earlier codes remain reproducible.
+
+P3.46: original warm parchment victory raccoon (public/assets/ui/victory-raccoon.webp, 640px) and four generated treasure illustrations (public/assets/items/treasures/{golden-corn,golden-banana,golden-flying-harmonica,magic-guitar}.webp, 512px). New compact vintage notebook/register vector icons. Existing Golden Pickle and all approved world artwork unchanged.

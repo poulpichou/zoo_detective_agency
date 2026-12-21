@@ -16,6 +16,7 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
  const dependencies=(ids:readonly string[]|undefined,source:string)=>{for(const id of ids||[])if(!entries.has(id))error('unknown-clue-dependency',source+':'+id)};
  if(c.opening&&!places.some(p=>p.id===c.opening!.place&&p.city===c.startCity))error('opening-location',c.opening.place);
  for(const [id,item] of Object.entries(c.itemSources||{}))if(!w.props.some(p=>p.id===id)||!itemById[item]||itemById[item].permanent)error('invalid-item-source',id);
+ if(c.elimination){const m=c.elimination,innocent=m.candidates.filter(x=>x.alibiClue),remaining=m.candidates.filter(x=>!x.alibiClue);if(!c.opening||m.candidates.length<3||m.candidates.length>4||remaining.length!==1||remaining[0]?.resident!==c.culprit||m.candidates.some(x=>!resident(x.resident))||catalog.filter(e=>e.id===m.conclusion.id).length!==1||m.openingClue===m.conclusion.id)error('invalid-elimination',m.conclusion.id);unique(m.candidates.map(x=>x.resident),'elimination candidates');unique(innocent.map(x=>x.alibiClue!),'elimination alibis');dependencies([m.openingClue,...innocent.map(x=>x.alibiClue!)],'elimination');if(innocent.some(x=>!catalog.some(e=>e.id===x.alibiClue&&e.kind==='time'&&w.residents.some(n=>n.id===e.source)&&e.source!==x.resident&&e.source!==c.culprit)))error('invalid-alibi-witness',m.conclusion.id);}
  dependencies(c.arrestClues,'arrest');for(const h of c.trailHints||[])dependencies([h.entry],'hint');
  for(const [id,r] of Object.entries(c.searches)){
   dependencies(r.requiresClues,id);

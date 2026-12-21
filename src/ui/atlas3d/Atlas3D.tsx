@@ -97,7 +97,7 @@ export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onF
   {!!route.length&&<svg className="atlas3d-route" width={size.width} height={size.height} aria-hidden="true"><path d={line} className="shadow"/><path d={line}/>{m?.visible&&<g transform={'translate('+m.x+' '+m.y+')'}><circle r="10" fill="#203b37" stroke="#ffe3a0" strokeWidth="2"/><circle r="3.5" fill="#fff5cf"/></g>}</svg>}
   {anchors.filter(p=>p.visible&&p.y>40&&p.y<size.height-20&&p.x>12&&p.x<size.width-12).map(p=><button key={p.id} className={'atlas3d-pin'+(city===p.id?' here':'')+(selected===p.id?' chosen':'')+(playable(p)?' live':'')} style={{left:p.x,top:p.y,zIndex:3+p.priority}} aria-label={p.name} aria-pressed={selected===p.id} disabled={!active} onClick={()=>{setExpert(false);setSelected(p.id)}}><span className="atlas3d-dot"/>{showNames&&labels[p.id]&&selected!==p.id&&<span className="atlas3d-label" style={{left:labels[p.id].x-p.x+13,top:labels[p.id].y-p.y+13,width:labels[p.id].w}}>{p.name}</span>}</button>)}
   <div className="atlas3d-view-menu">
-   <button className="atlas3d-settings" disabled={!active} onClick={()=>setExpert(v=>!v)} aria-expanded={expert} aria-label={t('Paramètres de la vue','View settings')}>⚙</button>
+   <button className="atlas3d-settings" disabled={!active} onClick={()=>setExpert(v=>!v)} aria-expanded={expert} aria-label={t('Paramètres de la vue','View settings')}>◈</button>
    {expert&&<div className="atlas3d-controls" aria-label={t('Contrôles avancés 3D','Advanced 3D controls')}>
     <button disabled={!active||camera.zoom>=5.99} onClick={()=>zoom(1.28)} aria-label={t('Zoom avant','Zoom in')}>+</button>
     <button disabled={!active||camera.zoom<=.81} onClick={()=>zoom(1/1.28)} aria-label={t('Zoom arrière','Zoom out')}>−</button>

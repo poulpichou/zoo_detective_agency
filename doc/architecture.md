@@ -65,3 +65,5 @@ Save schema v2 adds trust/socialDone; v1 migrates in memory and preserves previo
 
 ## P2.7 — World map integration
 See [world-map-integration.md](world-map-integration.md): approved panoramic art now active, 30 provisional atlas pins, contained responsive frame and city list, playable destinations unchanged, proposed regional routing separated from engine. Next: validate marker positions on phone and build the remaining pilot city content before multi-city pursuit.
+
+P3.46: optional EliminationMission in CaseDefinition declares a closed candidate set, opening clue, independent alibi clue per excluded candidate and a synthetic conclusion. Progress is derived from collected dossier entries, not extra mutable save state. The reducer accepts deduce only for a single remaining candidate, adds conclusion and uses; Inspector validates references/cardinality and Solver invokes actual action. Notebook renders the card only once opening evidence is known. Journal timestamps are deterministic presentation-only derivations from the saved seed and log, no clock on game logic.

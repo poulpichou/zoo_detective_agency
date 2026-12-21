@@ -18,6 +18,7 @@ export function dossierCatalog(w:World,c:CaseDefinition):DossierEntry[]{
  if(c.opening)out.push({id:c.opening.id,kind:'location',text:c.opening.text,title:c.opening.title,city:c.startCity,place:c.opening.place,source:'zda',turn:0});
  for(const p of w.props){const r=c.searches[p.id],place=w.places.find(x=>x.id===p.place);if(r&&place)out.push({id:searchId(p.id),kind:r.clueSpec?.kind||'proof',text:r.result,city:place.city,place:place.id,source:p.id,turn:null,evidence:r.grants,claim:r.clueSpec?.claim,title:r.clueSpec?.title,visual:r.clueSpec?.visual,artifact:r.clueSpec?.artifact,filter:r.clueSpec?.filter,uses:r.requiresClues});}
  for(const n of w.residents){const p=w.places.find(x=>x.residents.includes(n.id));if(!p)continue;for(const r of c.dialogues[n.id]||[])if(r.clue||r.grants)out.push({id:dialogueId(n.id,r.id),kind:r.clueSpec?.kind||'social',text:r.answer,city:p.city,place:p.id,source:n.id,turn:null,evidence:r.grants,claim:r.clueSpec?.claim,title:r.clueSpec?.title,visual:r.clueSpec?.visual,artifact:r.clueSpec?.artifact,filter:r.clueSpec?.filter,uses:[...(r.requiresClues||[]),...(r.confrontWith||[])]});}
+ if(c.elimination&&c.opening){const m=c.elimination;out.push({id:m.conclusion.id,kind:'identity',title:m.conclusion.title,text:m.conclusion.text,city:c.startCity,place:c.opening.place,source:'zda',turn:null,uses:[m.openingClue,...m.candidates.flatMap(x=>x.alibiClue?[x.alibiClue]:[])]});}
  return out;
 }
 export function contradictions(entries:readonly DossierEntry[]):[string,string][]{

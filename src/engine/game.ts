@@ -1,3 +1,4 @@
+import {eliminationProgress} from '../cases/elimination';
 import {dossierCatalog,dialogueId,searchId,type DossierEntry,type ClueMark} from '../cases/dossier';
 import {genericRules,giftReaction,initialTrust,clampTrust,questions} from '../dialogue/library';
 import {alibiReply,rumourReply,objectionReply} from '../dialogue/replies';
@@ -13,7 +14,7 @@ import type {CaseDefinition,Difficulty,Evidence} from '../cases/model';
 export type {Difficulty, Sauce};
 export type Message={speaker:'npc'|'detective';text:Copy};
 export type State={caseId:string;dossier:DossierEntry[];marks:Record<string,ClueMark>;verified:Evidence[];turn:number;arrived:boolean;city:CityId|null;place:PlaceId|null;npc:NpcId|null;seed:number;lucidity?:number;insight?:Copy|null;trust:Record<NpcId,number>;socialDone:Record<NpcId,string[]>;bag:Bag;dropped:Record<PlaceId,Bag>;collected:ObjectId[];messages:Record<NpcId,Message[]>;asked:Record<NpcId,string[]>;clues:Copy[];searched:ObjectId[];photo:boolean;treasure:boolean;witness:boolean;arrested:boolean;difficulty:Difficulty;feedback:Copy|null;log:{turn:number;text:Copy;journal?:{kind:'travel'|'interview'|'clue'|'milestone';text:Copy}}[]};
-export type Action={type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'help';id:string;items:string[]}|{type:'confront';clue:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence|'confession'}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
+export type Action={type:'deduce';suspect:NpcId}|{type:'mark';id:string;mark:ClueMark}|{type:'analyse';evidence:Evidence;option:number}|{type:'travel';city?:CityId}|{type:'visit';place:PlaceId}|{type:'selectNpc';npc:NpcId}|{type:'talk';id:string}|{type:'help';id:string;items:string[]}|{type:'confront';clue:string}|{type:'search';id:ObjectId}|{type:'accuse';suspect:NpcId;justification:Evidence|'confession'}|{type:'reset';difficulty:Difficulty;seed?:number;caseId?:string}|{type:'dismiss'}|{type:'snack';sauce:Sauce}|{type:'collect';id:ObjectId}|{type:'eat';item:ItemId}|{type:'drop';item:ItemId}|{type:'recover';item:ItemId}|{type:'gift';item:ItemId}|{type:'trade'}|{type:'service'};
 const arrivalNote=(city:World['cities'][number])=>{const extra=city.region==='Mango Jungle'?copy(' Il fait chaud ici !',' It’s warm here!'):city.region==='Coconut Islands'?copy(' Je sens l’air de la mer.',' I can smell the sea air.'):city.region==='Iron Hollow'?copy(' Les montagnes se dressent devant moi.',' The mountains rise before me.'):city.region==='Grand Central'?copy(' Il y a du mouvement partout.',' There is bustle everywhere.'):city.region==='Bearstone'?copy(' Les sculptures de pierre sont impressionnantes.',' The stone sculptures are impressive.'):copy('','');return copy('Me voici à '+city.name.fr+'.'+extra.fr,'Here I am in '+city.name.en+'.'+extra.en)};
 const record=(s:State,text:Copy,cost=1,journal?:State['log'][number]['journal']):State=>({...s,turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),feedback:text,log:[...s.log,{turn:s.turn+(s.caseId===EXPLORATION_ID?0:cost),text,...(journal?{journal}:{})}]});
 export function createEngine(w:World,c:CaseDefinition){
@@ -40,6 +41,11 @@ export function createEngine(w:World,c:CaseDefinition){
   if(s.caseId!==c.id)return s;
   if(a.type==='mark')return s.dossier.some(e=>e.id===a.id)&&['accepted','uncertain','discarded'].includes(a.mark)?{...s,marks:{...s.marks,[a.id]:a.mark}}:s;
   if(won(s))return s;
+  if(a.type==='deduce'){
+   const progress=eliminationProgress(c,s.dossier);if(!progress||progress.complete||progress.remaining.length!==1||progress.remaining[0].resident!==a.suspect)return s;
+   const entry=catalog.find(e=>e.id===progress.mission.conclusion.id)!;
+   return record({...s,dossier:[...s.dossier,{...entry,city:s.place?s.city!:entry.city,place:s.place||entry.place,turn:s.turn}],clues:[...s.clues,entry.text]},entry.text,0,{kind:'clue',text:copy('J’ai recoupé les alibis. '+entry.text.fr,'I checked the alibis. '+entry.text.en)});
+  }
   if(a.type==='analyse'){
    const task=c.analyses?.[a.evidence];if(!task||!s[a.evidence]||!s.place||s.verified.includes(a.evidence)||!Number.isInteger(a.option)||!task.options[a.option])return s;
    if(a.option!==task.correct)return record(s,copy('Pas tout à fait. Observe les détails et réessaie !','Not quite. Look at the details and try again!'),0);
