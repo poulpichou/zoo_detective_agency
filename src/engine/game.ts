@@ -112,9 +112,11 @@ export function createEngine(w:World,c:CaseDefinition){
   const presented=a.type==='confront'?s.dossier.find(e=>e.id===a.clue):undefined;
   if(a.type==='confront'&&(!c.opening||!presented))return s;
   const q=availableChoices(s).find(x=>a.type==='talk'?x.id===a.id&&!x.confrontWith:x.confrontWith?.includes(a.clue));
-  if(a.type==='confront'&&!q){const response=copy('Cet indice ne contredit rien de ce que je vous ai dit.','That clue does not contradict anything I have told you.');return record({...s,messages:append(s,npc,copy('Regardez : '+presented!.text.fr,'Look: '+presented!.text.en),response)},response,0);}
+  const witness=presented&&w.residents.find(n=>n.id===presented.source);
+  const challenge=presented?(witness?copy('J’ai un témoignage de '+witness.name.fr+' : « '+presented.text.fr+' » Qu’en dites-vous ?','I have a statement from '+witness.name.en+': “'+presented.text.en+'” What do you say?'):copy('Regardez cet indice : '+presented.text.fr+' Qu’en dites-vous ?','Look at this clue: '+presented.text.en+' What do you say?')):undefined;
+  if(a.type==='confront'&&!q){const response=copy('Cet indice ne contredit rien de ce que je vous ai dit.','That clue does not contradict anything I have told you.');return record({...s,messages:append(s,npc,challenge!,response)},response,0);}
   if(!q)return s;
-  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:q.gift?adjustBag(s.bag,q.gift,-1):s.bag,messages:append(s,npc,q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1,a.type==='confront'?[...(q.requiresClues||[]),a.clue]:undefined),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
+  return record({...s,trust:trust(q.gift?giftReaction(wNpc,q.gift).delta:q.trustDelta||0),...(q.grants?{[q.grants]:true}:{}),bag:q.gift?adjustBag(s.bag,q.gift,-1):s.bag,messages:append(s,npc,challenge||q.question,q.answer),asked:{...s.asked,[npc]:[...s.asked[npc],q.id]},dossier:addEntry(s,dialogueId(npc,q.id),q.cost??1,a.type==='confront'?[...(q.requiresClues||[]),a.clue]:undefined),clues:q.clue?[...s.clues,q.answer]:s.clues},q.answer,q.cost??1);
  }
  return {initial,reduce,won,budget,medal,hint,availableChoices,dialogueRules,context,usable};
 }

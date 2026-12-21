@@ -3,7 +3,7 @@ import type {CaseDefinition,Evidence} from './model';
 export type ClueKind='geography'|'identity'|'time'|'location'|'proof'|'social';
 export type ClueMark='accepted'|'uncertain'|'discarded';
 export type Visual='trace'|'document'|'photo'|'confession'|'motive'|'object';
-export type RegistryFilter={subject:string;city?:string;species?:string};
+export type RegistryFilter={subject:string;city?:string;species?:string;group?:string};
 export type ClueSpec={kind:ClueKind;title?:Copy;visual?:Visual;filter?:RegistryFilter;claim?:{key:string;value:string}};
 export type Analysis={question:Copy;options:Copy[];correct:number;explanation:Copy};
 export type DossierEntry={id:string;kind:ClueKind;text:Copy;city:string;place:string;source:string;turn:number|null;evidence?:Evidence;claim?:ClueSpec['claim'];title?:Copy;visual?:Visual;filter?:RegistryFilter;uses?:string[]};

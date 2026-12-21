@@ -38,3 +38,9 @@ test('even one installed voice has a faster detective and varied resident pitche
  expect(new Set(residents.map(p=>p.rate)).size).toBeGreaterThanOrEqual(3);
  expect(Math.max(...residents.map(p=>p.pitch))-Math.min(...residents.map(p=>p.pitch))).toBeGreaterThan(0.4);
 });
+test('audition bank offers distinct local profiles and previews selected rate and pitch',async()=>{
+ const queued:SpeechSynthesisUtterance[]=[];
+ const speech=new DeviceSpeech({getVoices:()=>voices,speak:u=>queued.push(u),cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+ const options=speech.options('fr');expect(options).toHaveLength(12);expect(new Set(options.map(o=>o.pitch)).size).toBe(6);
+ const young=options.find(o=>o.style==='young')!;const done=speech.preview(line('detective'),young.id);expect(queued.at(-1)?.pitch).toBe(young.pitch);expect(queued.at(-1)?.voice).toBe(young.voice);speech.stop();await done;
+});

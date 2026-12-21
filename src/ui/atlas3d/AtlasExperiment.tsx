@@ -13,13 +13,13 @@ class ExperimentBoundary extends Component<{children:ReactNode;onFailure:()=>voi
 }
 // Optional wrapper only. Removing this directory and restoring the Scene import restores the original atlas.
 export function AtlasExperiment(props:ComponentProps<typeof WorldMap>){
- const [enabled,setEnabled]=useState(()=>props.exploring&&experimentEnabled()),[failed,setFailed]=useState(false);
- const active=props.exploring&&enabled,lang=props.lang,t=(fr:string,en:string)=>lang==='fr'?fr:en;
+ const [enabled,setEnabled]=useState(()=>experimentEnabled()),[failed,setFailed]=useState(false);
+ const active=enabled,lang=props.lang,t=(fr:string,en:string)=>lang==='fr'?fr:en;
  const fallback=useCallback(()=>{rememberExperiment(false);setEnabled(false);setFailed(true)},[]);
  const toggle=()=>{setFailed(false);rememberExperiment(!active);setEnabled(!active)};
  return <div className="atlas-experiment-shell">
   {active?<ExperimentBoundary onFailure={fallback}><Suspense fallback={<div className="atlas3d-loading" role="status">{t('Chargement de la carte 3D…','Loading 3D map…')}</div>}><ExperimentalAtlas city={props.city} lang={lang} exploring={props.exploring} interactive={props.interactive} onCity={props.onCity} onHQ={props.onHQ} onFailure={fallback}/></Suspense></ExperimentBoundary>:<WorldMap {...props}/>}
-  {props.exploring&&props.interactive&&<button className="atlas3d-switch" onClick={toggle} aria-pressed={active}>{active?t('2D · Monde','2D · World'):t('3D · Monde','3D · World')}</button>}
+  {props.interactive&&<button className="atlas3d-switch" onClick={toggle} aria-pressed={active}>{active?t('2D · Monde','2D · World'):t('3D · Monde','3D · World')}</button>}
   {failed&&props.interactive&&<div className="atlas3d-failure" role="status">{t('3D indisponible. Carte 2D restaurée.','3D unavailable. 2D map restored.')}</div>}
  </div>
 }
