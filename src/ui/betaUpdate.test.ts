@@ -17,3 +17,13 @@ describe('beta launch update policy',()=>{
   expect(UPDATE_ACTIVATE_MS).toBeLessThanOrEqual(15000);
  });
 });
+
+
+import {canDownloadLatest} from './betaUpdate';
+it('download latest only when the reachable server version differs and updater is ready',()=>{
+ expect(canDownloadLatest('P3.52','P3.52',true,false)).toBe(false);
+ expect(canDownloadLatest('P3.52',null,true,false)).toBe(false);
+ expect(canDownloadLatest('P3.52','P3.53',false,false)).toBe(false);
+ expect(canDownloadLatest('P3.52','P3.53',true,true)).toBe(false);
+ expect(canDownloadLatest('P3.52','P3.53',true,false)).toBe(true);
+});

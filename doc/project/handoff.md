@@ -54,3 +54,8 @@ All five final family golden objects (Book, Egg, cylindrical Serum, Archer, Thor
 - Victory: one landscape four-column report with facing sprites, clue checklist, recovered object/culprit, Baxter debrief and two actions; overflow only for exceptional long lists/reports.
 - Baxter: prefer known masculine local US/UK voices (French equivalent), natural 1.03 rate; explicit audition preference keeps its exact prosody. Device voices and loudness remain OS-dependent.
 - The Impossible Solo v2 adds four meaningful discoveries (two suspect accounts, key witness and key search). Version 1 remains resolvable for saved games, but new games select v2.
+
+### P3.52 — compact menus
+- Start menu: Junior/Expert/Free exploration, single Start button, scrollable authored catalogue (newest first), description/object preview. Surprise case and optional codes stay available when the provider flag is enabled. Free exploration disables case selection and resumes its separate save. Current case is only overwritten when an investigation is actually started and confirmed.
+- Settings: Start new first, flags, voice toggle and status/version row; Download latest enabled only when a reachable server reports another release and the updater is ready. Admin holds the 2D fallback and launch update preference. Voice studio source retained but removed from UI.
+- 3D is the default; automatic 2D recovery remains available, without a switch on the world map. Landscape gate and PWA orientation remain enforced; browser fullscreen is requested on first gesture where supported.

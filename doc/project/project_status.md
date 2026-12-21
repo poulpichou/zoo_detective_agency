@@ -190,3 +190,6 @@ All final family treasures approved. Added developer-only context export (npm ru
 
 ### P3.51 — Family playtest refinement
 Explicit notebook briefing, single-page victory dossier, more energetic local Baxter voice, and extended Magic Guitar authored case. Existing Magic Guitar v1 saves use the legacy case definition.
+
+### P3.52 — Menu cleanup
+Two-column landscape case menu, compact General/Admin settings, version-aware update action, default 3D atlas and admin-only 2D override. Authored catalogue now selects the current Magic Guitar edition. Separate exploration and investigation saves retained. RELEASE bumped to P3.52.

@@ -13,7 +13,11 @@ export function useLandscape(){
  useEffect(()=>{
   const media=window.matchMedia('(orientation: portrait)'),change=()=>{setPortrait(media.matches);if(media.matches&&appWindow())void requestLandscape()};
   media.addEventListener('change',change);if(appWindow())void requestLandscape();
-  return()=>media.removeEventListener('change',change);
+  // Browsers require an actual user gesture for fullscreen. Installed PWAs already request landscape.
+  const enter=()=>{if(appWindow())void requestLandscape();else void immersiveLandscape()};
+  document.addEventListener('pointerup',enter,{once:true});
+  return()=>{media.removeEventListener('change',change);document.removeEventListener('pointerup',enter)};
  },[]);
  return portrait;
 }
+
