@@ -50,84 +50,6 @@ Les villes de la vallees sont un peu faiblement connectees. Il faudrait trouver 
 
 
 
-# Notes sur le gameplay.
-Je le vois finalement comme un mix en un cluedo et un jeu de piste.
-Au debut, on a une intrigue.
-Avec ces intrigue, on va avoir un indice, et des conseils du chefs de la ZDA, nous invitant a visiter un type de ville, a croiser un type d'animal etc.
-On aura le registre des animaux de la ZDA, donc on pourra regarder ce qui "screene" les critères. Ces animaux ne seront pas forcement les coupables, mais peut-être des complices.
-A chaque fois, on aura par exempel un indice permetant de compromettre quelqu'un. Exemple, une plume d'oie trouvee dans un sac laisse par le voleur. -> on retrouve l'oie.
-On demandera a l'animal (l'oie dans mon exemple) ce qu'elle a fait cette nuit la. Si elle ment, on la confronte, quand on l'a confronte, le mensonge est confirme, donc on a demasque un complice. Ce complice donnera alors un indice supplementaire, comme j'ai agi pour le compte d'un groupe d'animaux vivant a l'est et qui sculptent des pierres.
-Ceci nous orientera vers quelqu'un d'autre, et nous aurons un temoignage, permettant de confronter un eventuel menteur. Ce fil en aiguille, on va demasquer 2 ou 3 menteurs, et le dernier sera par exemple le coupable.
-Le jeu devra donc accumuler un certains nombres de témoins/indices/etc. Et les gens mentiront tant qu'on n'a pas un indice, une preuve, ou un temoignage contre eux. Il faut donc acumuler des preuves et témoignages pour faire tomber le coupable. C'est lineaire, mais pas forcement totalement car les indices/témoignages peuvent recuperer en parallele (et on peut d'abord parler a une personne qui n'a pas l'air de mentir, puis revenir plus tard avec la preuve et la confronter).
-Certaines personnes demanderont explicitement des recompenses en echange de leur aide. Exemple, j'ai des information mais j'adore les bananes, trouve moi des bananes et je te le dis etc. Les différents lieux presentent des objects différents donc ca sera l'occasion de parcourir pour debloquer les choses.
-Il faudrait lister a l'avance tous les types d'indices et de preuves qu'on peut imaginer, pour pouvoir s'assurer de les varier pendant une meme partie.
-Les amorces du jeu de pistes viendront du chef de ZDA.
-Je rajoute d'anciennes notes ici sur le gameplay (partiellement compatibles):
-- le carnet devrait pouvoir aider le joueur a faire son enquete. On pourrait imaginer une sorte de cluedo conceptuellement, avec des listes de suspects, potentiellement pas toute debloquee au debut (on les voit quand meme mais sans savoir qui ils sont, et quand on les rencontre / quand on est rancarde, ils sont debloque et apparaissent).
-- quand je dis une sorte de Cluedo, c'est parce que les indices vont permettre d'eliminer des joueurs/regions etc. On va storer les indices a gauche par exemple; puis la table sera a droite. Chaque indices permet d'eliminer des possibilite. La difficulte est que certaines personnes peuvent mentir. En revanche les objects ne mentent pas. les informations collectees sont displayees comme des items dans la liste d'info. On peut les activer/desactiver pour voir l'impact sur la liste par exemple.
-- il faudrait qu'on ait une sorte de reflexion logique, de deduction dans le jeu. On peut trouver des caractéristiques qui permettent de trouver des groupes de coupables possibles : exemple, presence de bois, presente de poil gris, presence d'une plume, de sable, de fil, etc. ces indices donne une information et permettent d'eliminer des gens/cibler un groupe.
-- il faut rendre plus visuel les conditions de victoires: temoins, preuves, mobile etc. qu'on debloque au fur et a mesure peut-etre?
-- il faudrait reflechir a comment hinter que le voleur est dans les parages, ou l'a été récemment etc. 
-Les indices peuvent inclure:
-- pourquoi pas des lettres anonymes.
-- pourquoi pas des photos reelles de silhouettes de nos sprites, prises par la securite.
-- toutes sortes d'indices permettant d'aiguiler.
-- ex. photo comprometante d'une silhouette d'oiseau a long bec (personne A ou B ou C).
-- trace de cailloux typique de bearstones retrouve sur le lieu (une personne de bearstone est impliquee)
-- plume trouvee sur le lieu (...)
-- personne X a ete apercue
-- des bananes ont ete laissees. -> emmene au stock de bananes, on apprend par exemple que l'entrepot a ete cambriole, et qu'on a une photo -> debouche sur l'indice 2. Les successions d'indices ne mennent pas forcement toujours a des complices mais parfois a une suite logique.
-- des indices de lieu, e.g. une piece venant d'un atelier etc. -> on va fouiller l'atelier et on trouvera un indices nous emmenant ailleurs.
-- le mobile peut etre utilise comme indice aussi.
-- la geographie: exemple, le coupable avait un manteau a fourure -> vient d'un endroit froid etc.
-En fait, ici, je serais content d'avoir tes idees pour faire quelque chose d'a la fois simple et efficace,s en etant tres varie et rejouable.
-
-#Note sur les menus
-Le menu sac a dos est bien.
-Pour le Carnet -> on coupe en deux, comme un carnet a spirale. A gauche, on resume les indices en cours, une ligne par indice, avec un tick si l'indices a ete utilise ou pas encore (pour trouver autre chose, pour confronter quelqu'un etc.). Quand un indice est utilise, on doit fatalement debloquer autre chose.
-On ecrit avec une jolie police manuscrite, facon gribouillis comme pour prendre des notes. 
-A droite: on resume l'affaire, et ce qu'on a deja trouve, avec par exemple la photos des gens "intermediaires" ou des indices visuels importants. J'aimerais un aspects un peu notes/croquis, depot d'informations si on peut (tout en gardant une logique evidemment).
-
-Les objects dans le sac a dos doivent etre plus petits pour fitter dans l'ecran (c'est bcp trop large en ce moment).
-On ne comprend pas trop pourquoi on a 3 incones juste sous Enqueteur ZDA (bouclier, loupe, livre), c'est un peu bizarre.
-
-
-
-# commentaires apres la premiere partie
-- Oscar et Basile aiment beaucoup!
-- Je n'ai pas eu la 3D disponible sur la map generale.
-- Quand on gagne a la fin, il faudrait un ecran de victoire ou quelque chose comme ca immediat.
-- La voix off est un peu triste, si on peut prendre une voix plus enfantine/gentillette, c'est mieux. Si tu veux, tu peux en preparer pleins, je teste, et on en fixe une. Tu peux generer des gens qui parle plus lentement, différemment, avec des accents différents, plus vieux, plus jeunes etc. Je te fais une selection et on repartira les voix. Je pense qu'on fixera la voix de la narration (celle ci doit etre bien car on l'entend tout le temps), les autres seront un registre que tu attribueras aux personnages je pense.
-- Pour backback et Notebook -> ecris "Backback" ou "Notebook" dans le ruban le plus haut possible pour liberer de la place et avoir un contenant le plus gros possible. Compacte encore un peu les objects. Pour le registre des gens, le registre a 15 pages de base car on ne display que 6 par page, essaie de compacter un peu plus.
-- En fait, il faudrait deux carnets: le "carnet", et le "registre". Le registre est "static data" only, sauf si on debloque des informations au fur et a mesure.
-- Le carnet est plus dynamique, il tracke les pistes collectees etc. (comme actuellement).
-- Quand un "coupable intermediaire" est pris la main dans le sac a mentir - il faudrait qu'on ait une petite justification quand meme de pourquoi il a agit comme ca, du genre "D'accord j'avoue, je ne vous ai pas dit la verite, mais c'est parce qu'on m'a force car X ou Y ou Z", ou alors "D'accord, je reconnais, mais je ne suis pas l'instigateur du complot, j'ai ete pousse par X Y Z", ou alors "D'accord, je reconnais, (concernant un recu de vente) je ne voulais pas avouer car je n'ai pas le droit de faire ce genre de choses d'habitude sans le formulaire adapte etc., j'avais peur de me faire attraper par l'inspection du commerce", etc.
-- quand on cherche a confronter un personnage, on peut entourer d'une couleur plus vive la box qui contient vraiment l'incrimination.
-- les temoignages des bonhommes sont stockes comme preuves, et peuvent etre donnees comme preuve pour incriminer mais la lecture est un peu bizarre, il faudrait dire "j'ai un temoignage de Personne X qui dit: ABC; qu'est ce que ca vous inspire / qu'en dites vous / ceci contredit votre version etc. ?
-- lorsque la conversation devient trop longue et depasse la taille de l'ecran, les boxes se mettent a se compresser ce qui est un inattendu. Il faudrait plutot avec une barre de scrolling vertical qui apparait et toujours est calle sur le bas.
-- quand on parle aux gens, fais en sorte qu'un clic en dehors de partie de l'ecran reservee pour la conversation quitte la conversation, c'est plus pratique que de cliquer sur la croix.
-- enleve le petit bouton avec le haut parleur dans les boxes quand on clic sur des POI. De toutes facons, pour faire repeter, on peut toujours recliquer sur le POI. Mets plutot un toggle general son on/off en haut a droite juste a cote de roue dentee des parametres par exemple, avec un haut-parleur barre/non-barre selon que le son est desactive ou non.
-- on pourrait commencer la partie avec un petit briefing du chef de ZDA, comme une sorte d'animation, mais en fait, ca serait juste une conversation classique, avec le chef de la ZDA dans le bureau de la ZDA. Il brieferait sur le case, les circonstances. Il dirait qu'il nous donne le registre etc. et dirait qu'il compte sur nom, merci d'accepter d'aider a resoudre cette enquete. Il mettrait des pointes d'humour dans le discours.
-
-
-
-
-# commentaires:
-- le son n'est pas assez fort, meme a fond, on n'entend pas grand chose.
-- les reponses aux questions les plus frequentes, comme "what were you doing on December 12" sont toutes repondues par la meme phrase "I didn't notice anything usual" (qui d'ailleurs n'est pas totalement adequate). Il faudrait chercher a varier les reponses pour augmenter le realiste. Je pense que c'est
-- en mode facile, il faudrait entourer les boxes surlesquelles le joueur est incite a cliquer, comme "have you seen the thief?" dans le magasin de chaussures dans "Wrong note". Basile est petit ne sait pas tres bien lire donc ca l'aidera.
-- dans le carnet, ecris la suite de mini enigme de haut en bas, plutot que de mettre la plus recente en premier. C'est plus naturel, et plus logique pour un carnet.
-- pour se debloquer de l'histoire "wrong note", il faut demander a un personnage "Can you help me", ce n'est pas tres evident (il faut vraiment ce cadre pour aider). Ou alors, dire dans ce cas "I have a flying harmonica, where can I join the secret group?", et ensuite, le crocodile repond qu'il a besoin de pinapple juice.
-- quand on termine une conversation, il faudrait pouvoir dire, "thank you good bye".
-- il y a un souci pour finir la partie, quand la personne est accusee, il ne se passe plus rien. De la meme manière, il faudrait entourer la cellule "accusez la personne" quand c'est le moment de l'accuser, il y a 5 boxes et c'est la derniere, c'est dur de comprendre qu'il faut faire ca.
-- Baxter parle beaucoup trop vite, on ne comprend pas grand chose. Il ne faut pas qu'il prenne un accent indien.
-- le feedback principal d'Oscar et Basile est que les gens disent toujours pareil du genre "I didn't notice anything usual" etc. Il faut varier les conversations. Pareil pour le "that clue doesn't contradicts anything I told you". Fais quelques phrases differentes.
-- quand les gens avouent, et qu'on accuse, il faudrait un bouton en plus "aveux" et quand on clique, il ne se passe plus rien, la fin est bizarre.
-- il faut une sorte de fluidite plus naturelle dans les conversation, dire, merci, thank you good bye, avoir un choix par default quand c'est possible pour poursuivre la conversation, y compris pour accuser a la toute fin. On ne devrait pas pouvoir accuser sans avoir de preuve, cette possibilite devrait se debloquer seulement a la fin je pense.
-- dans le notebook, fais en sorte que la zone "my clues" puisse accueillir une 10aines de lignes et qu'on ait pas besoin de tourner la page. Enleve le "Notebook . 7" et "Log", et mets les au dessus dans le ruban du haut a cote de "Notebook", par exemple Notebook (7) | Log.
-- Mets le log sur deux pages (deux colonnes) avec une spirale au milieu. Et spin le off, avec un bouton dedie je pense. Fais en sorte que le log soit une sorte de recit de l'enqueteur, exemple: 27-arrivee a Tropico, il fait chaud ici. 27-Discussion avec X - cette personne semble avoir des information... "citation". En fait, le log est une sorte de carnet de voyage redige par l'enqueteur, c'est plus sympa. Pas la peine de trop insister sur les faits insignifiants je pense. On ecrit de bas en haut, d'abord sur la page gauche, puis la droite. Quand la droite est finie, on commence une nouvelle. L'ecran est toujours sur la derniere double page, mais grace aux fleches, on peut revenir a celles d'avant.
-- Ecris de maniere plus compacte pour fitter plus de texte. L'interet du log serait d'insister sur les messages importants, fais differentes couleurs pour que les informations les plus importantes ressortent.
-- Le bouton "son" en haut a droite est plus large que les autres boutons, donne lui la meme largeur que les autres. Quand le son est active, ne colore pas en marron ce bouton, laisse le tel qu'il est.
 
 # Voices:
 - Australia (en_AU): Lively et Young bien. On oublie: Deep, Calm. Natural acceptable. Je n'abuserais pas trop de cet accent.
@@ -137,4 +59,8 @@ On ne comprend pas trop pourquoi on a 3 incones juste sous Enqueteur ZDA (boucli
 - Royaume-Uni: Lively et Young tres bien. Calm pourrait marcher pour Baxter.
 - Ca serait bien d'avoir beaucoup plus de choix parmi les accents british et US.
 
-
+# comments v2
+- enleve le bouton log dans le notebook, il est inutile puisqu'on a un bouton dedie dans le menu principal. De la meme maniere, enleve le bouton Notebook dans la vue log.
+- quand on resout l'enquete, mets une image amusante du raccoon fier de lui, et avec un petit resume, la photo du coupable et de l'objet, a gauche. Puis a droite, Baxter qui debriefe en expliquant un peu et puis remercie d'avoir resolu l'enquete, avec une pointe d'humour bien sur. On pourrait reprendre aussi en onglet la liste des indices avec les tick comme dans la partie gauche du carnet.
+- pour l'icone en bas a droite de la vue 3D, mets une image qui differe de la roue dentee du haut a droite pour ne pas confondre.
+- dans la vue log, fais en sorte que les fleches < 7/7 > soit superposees au cahier pour ne pas gacher la top ligne du carnet. Utilise une ecriture manuscrite pour ecrire, et mets des date fictive depuis la date du crime, e.g. "10 Dec, 7:43 - J'arrive a la Mine. Il y a une drole d'ambiance ici.". Pour le datetime, fais des petits increment 5-20min (random), pour un deplacement, prend 1h-2h. Si tu arrives 21h, on passe au prochain jour (demarre a 7h). La ligne du log est ecrite a la premiere personne, et la deuxieme partie est une impression sur l'atmosphere ou un commentaire, essaie de preparer un jeu de phrases variees pour ne pas toujours avoir les memes. Ecris bien de haut en bas, d'abord sur la page de gauche, puis lorsque la page de gauche est pleine, sur la page de droite. Le texte doit avoir l'impression d'etre sticky car ecrit a la main. En ce moment, il est justifie en bas on dirait, c'est bizarre.
