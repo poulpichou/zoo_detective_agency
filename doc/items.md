@@ -23,7 +23,10 @@ ItemTask specifies a localized request, required exact distinct IDs and optional
 | Golden Corn | Maïs d'or | Golden cob |
 | Golden Flying Harmonica | Harmonica volant d'or | Musical artifact with whimsical wings |
 | Golden Banana | Banane d'or | Golden banana |
-| Magic Guitar | Guitare magique | Enchanted musical instrument |
+| Magic Guitar | Guitare magique | Retained for authored Impossible Solo and legacy codes; not selected in new ZDA5 cases |
+| Golden Lama | Lama doré | Sculpted llama with a hinged back forming a small storage box |
+| Golden Fishy | Poisson doré | Mechanical fish: turning the crank tail drives the mouth and fins on a central axle |
+| Golden Spaceship | Fusée dorée | Decorative golden rocket, opens into two halves as a container |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
 
 ## P2.2 runtime catalogue (historical legacy behavior)

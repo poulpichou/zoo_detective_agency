@@ -26,7 +26,7 @@ export function createEngine(w:World,c:CaseDefinition){
  const won=(s:State)=>c.id!==EXPLORATION_ID&&s.arrested&&c.requirements[s.difficulty].every(e=>usable(s,e));
  const budget=(s:State)=>c.budgets[s.difficulty];
  const medal=(s:State)=>s.turn<=budget(s)?'gold':s.turn<=budget(s)*2?'silver':'bronze';
- const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...(c.date&&!c.dialogues[id]?.some(q=>q.id==='alibi')?[{id:'case:alibi',question:copy('Que faisiez-vous le '+c.date.fr+' ?','What were you doing on '+c.date.en+'?'),answer:alibiReply(w.residents.find(n=>n.id===id)!),cost:0}]:[]),...(c.date?[{id:'case:treasure',question:copy('Avez-vous entendu parler du '+c.treasure.name+' ?','Have you heard about the '+c.treasure.name+'?'),answer:rumourReply(w.residents.find(n=>n.id===id)!),cost:0}]:[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
+ const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...(c.date&&!c.dialogues[id]?.some(q=>q.id==='alibi')?[{id:'case:alibi',question:copy('Que faisiez-vous le '+c.date.fr+' ?','What were you doing on '+c.date.en+'?'),answer:alibiReply(w.residents.find(n=>n.id===id)!,c.id),cost:0}]:[]),...(c.date?[{id:'case:treasure',question:copy('Avez-vous entendu parler du '+c.treasure.name+' ?','Have you heard about the '+c.treasure.name+'?'),answer:rumourReply(w.residents.find(n=>n.id===id)!,c.id),cost:0}]:[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
  const availableChoices=(s:State)=>s.npc?dialogueRules(s.npc).filter(q=>!s.asked[s.npc!]?.includes(q.id)&&(!q.gift||quantity(s.bag,q.gift)>0)&&(!q.requiresItem||quantity(s.bag,q.requiresItem)>0)&&(!q.requires||s[q.requires])&&hasClues(s,q.requiresClues)&&(q.minTrust===undefined||(s.trust[s.npc!]??0)>=q.minTrust)):[];
  const context=(s:State,language:'fr'|'en'):DialogueContext|null=>{
   const n=w.residents.find(n=>n.id===s.npc);if(!n)return null;
@@ -93,7 +93,7 @@ export function createEngine(w:World,c:CaseDefinition){
   const trust=(delta:number)=>({...s.trust,[npc]:clampTrust((s.trust[npc]||0)+delta)});
   if(a.type==='gift'){
    const item=itemById[a.item];if(!Object.hasOwn(itemById,a.item)||item.permanent||!quantity(s.bag,a.item)||!canGift(w,c,a.item))return s;
-   const reaction=giftReaction(wNpc,a.item),question=copy('Je vous offre : '+item.name.fr+'.','Here is a gift: '+item.name.en+'.');
+   const reaction=giftReaction(wNpc,a.item,(s.messages[npc]||[]).filter(m=>m.speaker==='detective'&&m.text.en.startsWith('Here is a gift:')).length),question=copy('Je vous offre : '+item.name.fr+'.','Here is a gift: '+item.name.en+'.');
    return record({...s,bag:adjustBag(s.bag,a.item,-1),trust:trust(reaction.delta),messages:append(s,npc,question,reaction.text)},reaction.text);
   }
   if(a.type==='trade'){

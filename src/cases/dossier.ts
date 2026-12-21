@@ -6,7 +6,7 @@ export type Visual='trace'|'document'|'photo'|'confession'|'motive'|'object';
 export type RegistryFilter={subject:string;city?:string;species?:string;group?:string;trait?:'long-beak'};
 export type ClueArtifact=
  |{type:'document';title:Copy;lines:{label?:Copy;text:Copy}[];stamp?:Copy}
- |{type:'photo';place:string;resident:string;silhouette?:boolean;date:Copy;caption:Copy;object?:'pickle'}
+ |{type:'photo';place:string;resident:string;silhouette?:boolean;date:Copy;caption:Copy;object?:'pickle';treasure?:{name:string;image:string}}
  |{type:'trace';material:'feather'|'stone';caption:Copy};
 export type ClueSpec={kind:ClueKind;title?:Copy;visual?:Visual;artifact?:ClueArtifact;filter?:RegistryFilter;claim?:{key:string;value:string}};
 export type Analysis={question:Copy;options:Copy[];correct:number;explanation:Copy};
