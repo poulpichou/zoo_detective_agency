@@ -195,4 +195,7 @@ Explicit notebook briefing, single-page victory dossier, more energetic local Ba
 Two-column landscape case menu, compact General/Admin settings, version-aware update action, default 3D atlas and admin-only 2D override. Authored catalogue now selects the current Magic Guitar edition. Separate exploration and investigation saves retained. RELEASE bumped to P3.52.
 
 ### P3.53 — foreground artwork separation
-Proposed 11 transparent treasure WebPs based on approved originals, retaining Golden Pickle and Magic Guitar unchanged; independent parchment backing available for optional UI composition. No gameplay/catalogue change. Verified alpha of all 88 currently referenced character/detective/victory sprites and checked four navigation icons. Visual review by the family is pending.
+Proposed 11 transparent treasure WebPs based on approved originals, retaining Golden Pickle and Magic Guitar unchanged; independent parchment backing available for optional UI composition. No gameplay/catalogue change. Verified alpha of all 88 currently referenced character/detective/victory sprites and checked four navigation icons. The family approved all 13 treasure sprites after P3.53.
+
+### P3.54 — Five longer investigations
+Added five bilingual authored cases, 11–13 discoveries apiece excluding briefing/arrest; explicit mixed mission graphs, two independent branch joins, one alibi-elimination case, scene search, gifts, repairs, recipes, photo analysis, document trails and contextual confessions. Golden Hat joins the authored treasure catalogue; seeded providers unchanged. 11 selectable authored cases and 14 treasure sprites including Magic Guitar. See [batch design and validation](../gameplay/authored_cases_p354.md). Family device testing pending.

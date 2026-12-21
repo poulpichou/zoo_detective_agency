@@ -25,3 +25,6 @@ Run `npm run case:context` from the repository root (or `npm run case:context --
 
 ### Case pacing and editions
 For new authored cases, target roughly 10–15 substantive discoveries when the story warrants it, with varied methods and clear next leads rather than filler travel or repetitive questioning. Short tutorial cases are still valid. Independent suspect interviews may unlock separate corroborating witnesses; recovery may have a final mini-mission after confession. Preserve a legacy case ID when changing prerequisites of an existing playable case; list the new edition in the new-game catalogue and resolve the old one for saved games.
+
+### P3.54 — fixed authored trail adapter
+The new authoring.ts adapter normalizes explicit step IDs, dependencies, search/dialogue rules and localized hints into the existing CaseDefinition contract. It is not a runtime generator. No step type or topology is inferred; the author supplies the graph and all factual dialogue. Existing procedural versions remain frozen. The context export now includes the expanding authored treasure catalogue, separately from frozen ZDA5/ZDA6 pools. See authored_cases_p354.md for the initial five-case batch.

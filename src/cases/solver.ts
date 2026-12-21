@@ -64,7 +64,7 @@ function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,m
    if(s.asked[npc].includes(q.id)||(!q.clue&&!q.grants)||q.minTrust!==undefined||!has(q.requiresClues)||q.requires&&!s[q.requires])continue;
    const clue=q.confrontWith?.find(done);if(q.confrontWith&&!clue)continue;
    if(q.requiresItem&&!s.bag[q.requiresItem])continue;
-   if(q.gift&&(!c.safeInventory||!Object.values(c.dialogues).flat().some(r=>r.requiresClues?.includes('talk:'+npc+':'+q.id))&&!q.grants||!obtain(q.gift)))continue;
+   if(q.gift&&(!c.safeInventory||![...Object.values(c.dialogues).flat(),...Object.values(c.searches)].some(r=>r.requiresClues?.includes('talk:'+npc+':'+q.id))&&!q.grants||!obtain(q.gift)))continue;
    if(q.task&&!q.task.items.every(obtain))continue;
    go(w.places.find(p=>p.residents.includes(npc))!.id,npc);act(q.task?{type:'help',id:q.id,items:q.task.items}:clue?{type:'confront',clue}:{type:'talk',id:q.id})
   }

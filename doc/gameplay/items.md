@@ -1,4 +1,4 @@
-# Items and treasures — current catalog and policy (P3.48)
+# Items and treasures — current catalog and policy (P3.54)
 Current runtime defines 109 item records including ordinary items, variants, crafted additions and protected permanent kit. The original 100 ordinary-item catalogue below remains a creative baseline, not proof all have custom illustrations or collectible sources. See [gameplay.md](gameplay.md) for authoritative inventory rules.
 ## Safe inventory (authored trails and free exploration)
 Ten reproducibly sampled starting units + permanent ZDA kit; essential tasks may never rely on lucky initial supplies. Evidence and recovered treasure separate. Edible items and renewable nature/craft materials counted up to 3; unique durable tools/non-counted items up to 1. Only renewable counted eligible items are given/traded/consumed by contextual missions; repeatable prop sources including case-specific itemSources. Eating consumes edible items and every three grants a lucidity hint (fictional meter); no mandatory finite food. Dropping disabled in safe mode; previous dropped items recoverable. Existing original/legacy generated rules retain uncapped bag and drop/recover for compatibility; do not silently normalize or delete saved inventory.
@@ -32,6 +32,7 @@ ItemTask specifies a localized request, required exact distinct IDs and optional
 | Golden Egg | Œuf doré | Dragon egg, a favorite of Félix; smooth gold with circular dots of varying sizes based on the actual family reference |
 | Golden Dinosaur Transformer | Dinosaure Transformer doré | Thor, Basile's favorite, based on family STL |
 | Golden Knight Bear | Ours chevalier doré | Archer, Oscar's favorite, based on family STL |
+| Golden Hat | Casquette dorée | All-gold baseball cap with two rounded animal ears |
 Treasures have no fixed quota per city. Powers and ownership are authored consistently per case. No mandatory magical mechanic or permanent loss. Other treasures may be proposed to the family.
 
 ## P2.2 runtime catalogue (historical legacy behavior)
