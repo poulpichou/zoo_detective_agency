@@ -11,7 +11,8 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
  unique(w.cities.map(x=>x.id),'city');unique(w.places.map(x=>x.id),'place');unique(w.residents.map(x=>x.id),'resident');unique(w.props.map(x=>x.id),'prop');
  if(!playable.some(x=>x.id===c.startCity))error('start-city',c.startCity);
  if(!resident(c.culprit))error('culprit-unreachable',c.culprit);
- const sources=new Set<Evidence>(),entries=new Set(dossierCatalog(w,c).map(e=>e.id));
+ const catalog=dossierCatalog(w,c),sources=new Set<Evidence>(),entries=new Set(catalog.map(e=>e.id));
+ for(const e of catalog){const a=e.artifact;if(a?.type==='photo'&&(!places.some(p=>p.id===a.place)||!resident(a.resident)))error('invalid-photo-artifact',e.id);if(a?.type==='document'&&(!a.lines.length||!a.title.fr||!a.title.en||a.lines.some(l=>!l.text.fr||!l.text.en)))error('invalid-document-artifact',e.id);}
  const dependencies=(ids:readonly string[]|undefined,source:string)=>{for(const id of ids||[])if(!entries.has(id))error('unknown-clue-dependency',source+':'+id)};
  if(c.opening&&!places.some(p=>p.id===c.opening!.place&&p.city===c.startCity))error('opening-location',c.opening.place);
  for(const [id,item] of Object.entries(c.itemSources||{}))if(!w.props.some(p=>p.id===id)||!itemById[item]||itemById[item].permanent)error('invalid-item-source',id);

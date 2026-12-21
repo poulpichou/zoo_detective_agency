@@ -55,7 +55,7 @@ function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,m
  const actions:Action[]=[];const done=(id:string)=>s.dossier.some(x=>x.id===id),has=(ids:string[]=[])=>ids.every(done);
  const act=(a:Action)=>{const n=e.reduce(s,a);if(n===s)return false;s=n;actions.push(a);return true};
  const go=(place:string,npc?:string)=>{const p=w.places.find(x=>x.id===place)!;if(s.city!==p.city)act({type:'travel',city:p.city});if(s.place!==place)act({type:'visit',place});if(npc&&s.npc!==npc)act({type:'selectNpc',npc})};
- const obtain=(id:string)=>{if(s.bag[id])return true;const prop=w.props.find(p=>collection(w,c,p)?.itemId===id&&(!c.searches[p.id]||has(c.searches[p.id].requiresClues)));if(!prop)return false;go(prop.place);act({type:'search',id:prop.id});act({type:'collect',id:prop.id});return !!s.bag[id]};
+ const obtain=(id:string)=>{if(s.bag[id])return true;const eligible=w.props.filter(p=>collection(w,c,p)?.itemId===id&&(!c.searches[p.id]||has(c.searches[p.id].requiresClues)));const prop=eligible.find(p=>c.itemSources?.[p.id]===id)||eligible[0];if(!prop)return false;go(prop.place);act({type:'search',id:prop.id});act({type:'collect',id:prop.id});return !!s.bag[id]};
  for(let pass=0;pass<maxStates;pass++){
   const previous=s.dossier.length+s.verified.length;
   for(const [id,r] of Object.entries(c.searches))if(!s.searched.includes(id)&&has(r.requiresClues)){go(w.props.find(x=>x.id===id)!.place);act({type:'search',id})}
