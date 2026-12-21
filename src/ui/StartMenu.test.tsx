@@ -5,7 +5,7 @@ import {StartMenu} from './StartMenu';
 import {SettingsMenu} from './SettingsMenu';
 import type {BetaState} from './useBeta';
 const noop=()=>{};
-const beta:BetaState={status:'ready',installed:true,canInstall:false,update:false,install:async()=>{},applyUpdate:noop,phase:null,checkResult:null,autoUpdate:true,changeAutoUpdate:noop,checkUpdate:noop};
+const beta:BetaState={status:'ready',installed:true,canInstall:false,update:false,install:async()=>{},applyUpdate:noop,phase:null,checkResult:null,autoUpdate:true,changeAutoUpdate:noop,checkUpdate:noop,forceDownload:async()=>{},canForceDownload:true};
 const cases=[...authoredCases].reverse(),latest=cases[0];
 const props={lang:'en' as const,beta,cases,allowSurprise:true,selected:latest.id,definition:latest,code:'',invalidCode:false,caseError:false,saveError:false,onMode:noop,onSelect:noop,onCode:noop,onStart:noop,onRetry:noop};
 test('chooser uses the authored catalogue, not an old hard-coded Magic Guitar edition',()=>{

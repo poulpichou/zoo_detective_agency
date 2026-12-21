@@ -1,6 +1,6 @@
-# Zoo Detective Agency — project status (P3.49, 2026-12-21)
+# Zoo Detective Agency — project status (P3.56, 2026-12-21)
 ## Start here
-Baseline Git main confirmed: 9455989 (P3.48 and corrected egg photos). P3.49 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Baseline Git main P3.55 confirmed. P3.56 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Current creative direction
 Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor is approved. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; new general case generation inside the game is not planned; existing Surprise mode is retained as an optional legacy provider. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
@@ -201,3 +201,6 @@ Proposed 11 transparent treasure WebPs based on approved originals, retaining Go
 Added five bilingual authored cases, 11–13 discoveries apiece excluding briefing/arrest; explicit mixed mission graphs, two independent branch joins, one alibi-elimination case, scene search, gifts, repairs, recipes, photo analysis, document trails and contextual confessions. Golden Hat joins the authored treasure catalogue; seeded providers unchanged. 11 selectable authored cases and 14 treasure sprites including Magic Guitar. See [batch design and validation](../gameplay/authored_cases_p354.md). Family device testing pending.
 
 ### P3.55 — Golden Hat artwork and catalogue wording refined from family reference photos; flat snapback visor, long outward-pointing ears, transparent WebP. No change to the five new investigations, saved games or legacy generator.
+
+### P3.56 — Mobile delivery
+Windows restart launcher uses detached CIM process; Admin Force download re-fetches the app even at the same release, without clearing saves; repository-subpath icon paths fixed. Partial checkout: 41 tests and build passed, Chromium subpath same-release reinstall checked: deliberately stale WebP replaced, unrelated cache and localStorage preserved, offline reload successful. Full world verifier and physical Windows/mobile test pending. GitHub Pages publication remains manual and not enabled at patch time.

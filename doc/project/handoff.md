@@ -1,4 +1,4 @@
-# Zoo Detective Agency — continuation guide (P3.49, 2026-12-21)
+# Zoo Detective Agency — continuation guide (P3.56, 2026-12-21)
 Read this first in a new conversation. The family (Oscar, Basile, parents) owns the game's creative direction; implement and organize their choices, do not silently redefine them. Current documents override historical release notes. User works in French, repo code/docs/commits in English.
 ## Read in this order
 1. This file, [project_status.md](project_status.md), [gameplay.md](../gameplay/gameplay.md), [roadmap.md](roadmap.md). These are the current state, gameplay rules and prioritized next steps.
@@ -6,7 +6,7 @@ Read this first in a new conversation. The family (Oscar, Basile, parents) owns 
 3. For art/world work only: [landscape-art.md](../design/landscape-art.md), [style.md](../design/style.md), [assets.md](../design/assets.md), [world.md](../design/world.md), [world-consolidation.md](../design/world-consolidation.md), [atlas-3d-world.md](../frontend/atlas-3d-world.md), city-specific approved documents. Check actual asset files before edits.
 4. [ai_interactions.md](ai_interactions.md) for mandatory guarded ZIP delivery. Fetch/inspect current GitHub HEAD before making changes; verify the previous ZIP was committed. Ask for snapshot only if repo cannot be accessed.
 ## Latest checkpoint
-Baseline main 9455989 includes P3.48 and the corrected family egg photos. P3.49 refines four treasure icons and reorganizes the documentation/source archive. ZDA6 remains the procedural two-lead pilot. Existing authored cases, legacy ZDA1–5 codes and free exploration remain. World artwork/3D unchanged. Real-device retest remains pending.
+Baseline main P3.55 verified; P3.56 is a guarded ZIP, not pushed. There are 11 authored investigations, a separate free-exploration save and an optional legacy seeded provider. Approved treasure artwork has transparent foregrounds. P3.56 improves the Windows restart and adds force-download recovery plus subpath-safe icons. World artwork/3D and gameplay unchanged. Real-device retest remains pending.
 ## Next gameplay work
 Confirmed direction: the family and development-time LLM create complete, reviewed investigations in advance. Read [case authoring guide](../gameplay/case_authoring.md), [mission types](../gameplay/mission_types.md) and [gameplay](../gameplay/gameplay.md); inspect actual world/catalogue IDs and existing cases. Offer a small batch of distinct story proposals, then integrate the approved one(s) into existing case data, validate Inspector/Solver in Junior/Expert and family-test. Prioritize varied conversations, humor, real deduction, and accessible clues. Extend generic mission execution only where an authored story needs it; no in-game procedural composer or runtime LLM. ZDA1–ZDA6 remain compatible. Continue acoustic/UI retest and preserve no-loss guarantee, offline operation and no account.
 ## World corrections and creative scope
@@ -67,3 +67,6 @@ Audit: 13 treasure illustrations, 11 formerly opaque and 2 already transparent; 
 Five fixed bilingual cases added alongside the six existing selectable investigations: Frozen Ears (Golden Hat), Talking Fish (Golden Fishy), Roar Contest (Thor), Tick-Tock Book (Golden Book), Flying Egg (Golden Egg). See [authored case batch](../gameplay/authored_cases_p354.md) for story dependencies and testing. Existing ZDA5/6 pools and save IDs remain frozen. Golden Hat has real alpha. No new world assets or gameplay engine redesign. Family playtest and Hat artwork review pending.
 
 ### P3.55 — Golden Hat artwork revised to follow the family snapback shape from ref/golden_hat/: flat visor and long pointed ears. Stable treasure path, case IDs and gameplay unchanged; visual approval pending.
+
+### P3.56 — Windows background build, Admin force download, sharing
+See [mobile beta](../frontend/mobile-beta.md#p356--detached-build-forced-offline-refresh-and-sharing). Detached CIM worker, explicit full scoped offline cache refresh (saves retained), subpath-safe icons. GitHub Pages workflow already exists, not yet activated; publish manually only after family approves public assets. Actual Windows/S23 validation pending.

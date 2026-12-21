@@ -36,9 +36,24 @@ if (!$Foreground) {
         $escaped = $env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS.Replace("'", "''")
         $command = "$command -AllowedHost '$escaped'"
     }
+    # CIM creates the worker outside the calling terminal's process tree. No inherited console/pipe handles.
+    $pathEsc = $env:Path.Replace("'", "''")
+    $outEsc = $buildLog.Replace("'", "''")
+    $errEsc = $buildErr.Replace("'", "''")
+    $command = "& { `$env:Path = '$pathEsc'; $command } 1>> '$outEsc' 2>> '$errEsc' 3>&1 4>&1 5>&1 6>&1"
+    [IO.File]::WriteAllText($buildLog, '')
+    [IO.File]::WriteAllText($buildErr, '')
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-    $worker = Start-Process -FilePath $shell -ArgumentList @('-NoLogo','-NoProfile','-NonInteractive','-WindowStyle','Hidden','-EncodedCommand',$encoded) -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $buildLog -RedirectStandardError $buildErr -PassThru
-    Write-Host "ZDA build/restart launched in background (PID $($worker.Id))."
+    try {
+        $startup = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0; CreateFlags=[uint32]8}
+        $line = '"{0}" -NoLogo -NoProfile -NonInteractive -EncodedCommand {1}' -f $shell, $encoded
+        $worker = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$line; CurrentDirectory=$root; ProcessStartupInformation=$startup} -OperationTimeoutSec 10
+        if ($worker.ReturnValue -ne 0 -or !$worker.ProcessId) { throw "Detached launch failed (Win32 code $($worker.ReturnValue))." }
+    } catch {
+        Set-Content -LiteralPath $statePath -Value "$([DateTime]::Now.ToString('s')) FAILED: $($_.Exception.Message)" -Encoding UTF8
+        throw
+    }
+    Write-Host "ZDA build/restart launched in background (PID $($worker.ProcessId))."
     Write-Host "Status: .\scripts\build_and_restart.ps1 -Status"
     Write-Host "Logs: $buildLog / $buildErr"
     return
