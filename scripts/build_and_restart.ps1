@@ -1,74 +1,15 @@
-param([string]$AllowedHost, [switch]$Foreground, [switch]$Status, [ValidatePattern('^[0-9]{17}-[a-f0-9]{32}$')][string]$RunId)
+param([string]$AllowedHost, [switch]$Foreground, [switch]$Status)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $port = 4173
 $vite = Join-Path $root 'node_modules\vite\bin\vite.js'
 $logs = Join-Path $root 'node_modules\.zda-preview'
 $runs = Join-Path $logs 'runs'
+$statePath = Join-Path $logs 'status-v2.txt'
 $stage = Join-Path $logs 'dist-stage'
 $backup = Join-Path $logs 'dist-backup'
 $dist = Join-Path $root 'dist'
-New-Item -ItemType Directory -Path $logs, $runs -Force | Out-Null
-if ($Status) {
-    # Older detached processes may retain log handles. Each new build has its own log directory.
-    $latest = Get-ChildItem -LiteralPath $runs -Directory | Sort-Object Name -Descending | Select-Object -First 1
-    $current = if ($latest) { $latest.FullName } else { $logs }
-    $state = Join-Path $current 'status.txt'
-    if (Test-Path -LiteralPath $state) { Get-Content -LiteralPath $state -ErrorAction Continue } else { Write-Host "No background build status available yet." }
-    foreach ($file in @('build.log','build.err.log')) {
-        $path = Join-Path $current $file
-        if (Test-Path -LiteralPath $path) {
-            try { Get-Content -LiteralPath $path -Tail 15 -ErrorAction Stop } catch { Write-Warning "Log temporarily in use: $path" }
-        }
-    }
-    Write-Host "Logs: $current"
-    return
-}
-if (!$RunId) { $RunId = [DateTime]::UtcNow.ToString('yyyyMMddHHmmssfff') + '-' + [Guid]::NewGuid().ToString('N') }
-$runLogs = Join-Path $runs $RunId
-$stdout = Join-Path $runLogs 'preview.log'
-$stderr = Join-Path $runLogs 'preview.err.log'
-$buildLog = Join-Path $runLogs 'build.log'
-$buildErr = Join-Path $runLogs 'build.err.log'
-$statePath = Join-Path $runLogs 'status.txt'
-if ($AllowedHost -and $AllowedHost -notmatch '^[A-Za-z0-9]+(?:[A-Za-z0-9.-]*[A-Za-z0-9])?$') { throw 'AllowedHost must be a hostname without scheme, port or path.' }
-if (!$Foreground) {
-    # A separate hidden PowerShell process performs the *whole* build and restart.
-    # No waiting on npm, Vite or server polling in the interactive terminal.
-    $probe = $null
-    try { $probe = [IO.File]::Open((Join-Path $logs 'restart.lock'), [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
-    catch { Write-Host 'A ZDA build/restart is already running. Use -Status.'; return }
-    finally { if ($probe) { $probe.Dispose() } }
-    New-Item -ItemType Directory -Path $runLogs -Force | Out-Null
-    Set-Content -LiteralPath $statePath -Value "$([DateTime]::Now.ToString('s')) QUEUED" -Encoding UTF8
-    $shell = (Get-Process -Id $PID).Path
-    $script = $PSCommandPath.Replace("'", "''")
-    $command = "& '$script' -Foreground -RunId '$RunId'"
-    if ($AllowedHost) { $command += " -AllowedHost '$AllowedHost'" }
-    elseif ($env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS) {
-        $escaped = $env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS.Replace("'", "''")
-        $command = "$command -AllowedHost '$escaped'"
-    }
-    # CIM creates the worker outside the calling terminal's process tree. No inherited console/pipe handles.
-    $pathEsc = $env:Path.Replace("'", "''")
-    $outEsc = $buildLog.Replace("'", "''")
-    $errEsc = $buildErr.Replace("'", "''")
-    $command = "& { `$env:Path = '$pathEsc'; $command } 1>> '$outEsc' 2>> '$errEsc' 3>&1 4>&1 5>&1 6>&1"
-    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-    try {
-        $startup = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{ShowWindow=[uint16]0; CreateFlags=[uint32]8}
-        $line = '"{0}" -NoLogo -NoProfile -NonInteractive -EncodedCommand {1}' -f $shell, $encoded
-        $worker = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine=$line; CurrentDirectory=$root; ProcessStartupInformation=$startup} -OperationTimeoutSec 10
-        if ($worker.ReturnValue -ne 0 -or !$worker.ProcessId) { throw "Detached launch failed (Win32 code $($worker.ReturnValue))." }
-    } catch {
-        Set-Content -LiteralPath $statePath -Value "$([DateTime]::Now.ToString('s')) FAILED: $($_.Exception.Message)" -Encoding UTF8
-        throw
-    }
-    Write-Host "ZDA build/restart launched in background (PID $($worker.ProcessId))."
-    Write-Host "Status: .\scripts\build_and_restart.ps1 -Status"
-    Write-Host "Logs: $buildLog / $buildErr"
-    return
-}
+New-Item -ItemType Directory -Path $logs -Force | Out-Null
 $lock = $null
 function Write-State([string]$Value) { Set-Content -LiteralPath $statePath -Value "$([DateTime]::Now.ToString('s')) $Value" -Encoding UTF8 }
 
@@ -83,19 +24,42 @@ function Assert-RepoPreview([int]$ProcessId) {
         throw "Port $port is occupied by PID $ProcessId, which is not a verified ZDA preview. Stop it manually or free the port; nothing was killed."
     }
 }
+if ($Status) {
+    $probe = $null
+    $busy = $false
+    try { $probe = [IO.File]::Open((Join-Path $logs 'restart.lock'), [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
+    catch { $busy = $true; Write-Host 'A build/restart holds the lock.' }
+    finally { if ($probe) { $probe.Dispose() } }
+    if (Test-Path -LiteralPath $statePath) {
+        try {
+            $last = Get-Content -LiteralPath $statePath -Raw -ErrorAction Stop
+            if (!$busy -and $last -match ' (BUILDING|PUBLISHING)( |\r|\n|$)') { Write-Warning ('Previous build interrupted: ' + $last.Trim()) } else { Write-Host $last.Trim() }
+        } catch { Write-Warning 'Status file temporarily busy.' }
+    } else { Write-Host 'No restart recorded by the new script. Old QUEUED markers are ignored.' }
+    try {
+        $owners = @(Get-PreviewOwners)
+        foreach ($owner in $owners) { Assert-RepoPreview $owner }
+        if (!$owners.Count) { Write-Host "No ZDA preview is listening on port $port."; return }
+        $response = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/build-info.json" -TimeoutSec 2
+        $version = ($response.Content | ConvertFrom-Json).version
+        Write-Host "LIVE $version on port $port (PID $($owners -join ', '))"
+    } catch { Write-Warning "Preview not verified: $($_.Exception.Message)" }
+    return
+}
+if ($AllowedHost -and $AllowedHost -notmatch '^[A-Za-z0-9]+(?:[A-Za-z0-9.-]*[A-Za-z0-9])?$') { throw 'AllowedHost must be a hostname without scheme, port or path.' }
 function Find-TailnetHost {
     $tool = Get-Command tailscale.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     $exe = if ($tool) { $tool.Source } else { Join-Path $env:ProgramFiles 'Tailscale\tailscale.exe' }
     if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { return $null }
-    $out = Join-Path $runLogs 'tailscale-status.json'
-    $err = Join-Path $runLogs 'tailscale-status.err'
+    $out = Join-Path $logs ('tailscale-' + [Guid]::NewGuid().ToString('N') + '.json')
+    $err = $out + '.err'
     try {
         $query = Start-Process -FilePath $exe -ArgumentList @('status','--json') -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
         if (!$query.WaitForExit(5000)) { Stop-Process -Id $query.Id -ErrorAction SilentlyContinue; return $null }
         if ($query.ExitCode -eq 0) { return ([string](Get-Content -LiteralPath $out -Raw | ConvertFrom-Json).Self.DNSName).TrimEnd('.') }
     } catch { return $null }
+    finally { Remove-Item -LiteralPath $out,$err -Force -ErrorAction SilentlyContinue }
 }
-New-Item -ItemType Directory -Path $runLogs -Force | Out-Null
 Push-Location $root
 try {
     try { $lock = [IO.File]::Open((Join-Path $logs 'restart.lock'), [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
@@ -121,8 +85,18 @@ try {
     $owners = @(Get-PreviewOwners)
     foreach ($owner in $owners) { Assert-RepoPreview $owner }
     foreach ($owner in $owners) { Stop-Process -Id $owner -ErrorAction Stop }
+    Start-Sleep -Milliseconds 500
     for ($i = 0; $i -lt 30 -and @(Get-PreviewOwners).Count -gt 0; $i++) { Start-Sleep -Milliseconds 200 }
     if (@(Get-PreviewOwners).Count -gt 0) { throw "Port $port is still occupied." }
+    # Old run logs are now obsolete. Do not fail a build because an earlier process still holds a file.
+    if (Test-Path -LiteralPath $runs) {
+        Get-ChildItem -LiteralPath $runs -Directory | Where-Object { $_.Name -match '^[0-9]{17}-[a-f0-9]{32}$' -and !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) } | ForEach-Object {
+            try { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction Stop } catch { Write-Warning "Old log still in use: $($_.FullName)" }
+        }
+    }
+    foreach ($old in @('build.log','build.err.log','preview.log','preview.err.log','status.txt','tailscale-status.json','tailscale-status.err')) {
+        Remove-Item -LiteralPath (Join-Path $logs $old) -Force -ErrorAction SilentlyContinue
+    }
     # Swap only after a verified build and after the old server has stopped serving files.
     if (Test-Path -LiteralPath $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
     if (Test-Path -LiteralPath $dist) { Move-Item -LiteralPath $dist -Destination $backup }
@@ -132,10 +106,12 @@ try {
         throw
     }
     $arguments = @(('"{0}"' -f $vite), 'preview', '--host', '127.0.0.1', '--port', "$port", '--strictPort')
-    $child = Start-Process -FilePath $node -ArgumentList $arguments -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+    # Only Vite is detached. No worker shell, no shared output files, no -Wait.
+    $style = if ($Foreground) { 'Normal' } else { 'Hidden' }
+    $child = Start-Process -FilePath $node -ArgumentList $arguments -WorkingDirectory $root -WindowStyle $style -PassThru
     for ($i = 0; $i -lt 40; $i++) {
         $child.Refresh()
-        if ($child.HasExited) { throw "Preview exited. See $stderr and $stdout" }
+        if ($child.HasExited) { throw "Preview exited. Retry with -Foreground to see the server console." }
         $ready = $false
         try {
             $response = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/build-info.json" -TimeoutSec 2
@@ -154,14 +130,14 @@ try {
             Write-State "READY $release"
             Write-Host "ZDA $release ready: http://127.0.0.1:$port/"
             if ($AllowedHost) { Write-Host "Phone (existing Tailscale Serve): https://$AllowedHost/" }
-            Write-Host "Preview PID: $($child.Id); logs: $stdout"
+            Write-Host "Preview PID: $($child.Id)"
             return
         }
         Start-Sleep -Milliseconds 250
     }
-    throw "Preview did not become ready. See $stderr and $stdout"
+    throw "Preview did not become ready. Retry with -Foreground to see the server console."
 } catch {
-    Write-State "FAILED: $($_.Exception.Message)"
+    if ($lock) { Write-State "FAILED: $($_.Exception.Message)" }
     throw
 } finally {
     if ($lock) { $lock.Dispose() }

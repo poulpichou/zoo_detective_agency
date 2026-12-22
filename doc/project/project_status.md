@@ -1,6 +1,6 @@
-# Zoo Detective Agency — project status (P3.57, 2026-12-21)
+# Zoo Detective Agency — project status (P3.58, 2026-12-21)
 ## Start here
-Baseline Git main P3.56 confirmed. P3.57 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Baseline Git main P3.57 confirmed. P3.58 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Current creative direction
 Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor is approved. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; new general case generation inside the game is not planned; existing Surprise mode is retained as an optional legacy provider. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
@@ -207,3 +207,6 @@ Windows restart launcher uses detached CIM process; Admin Force download re-fetc
 
 ### P3.57 — Delivery hotfix
 Windows build/preview logs now isolated per run; first Pages workflow failures resolved without skipping tests. All 205 tests across 44 files pass from full source; build passes with partial local binary assets. New manual workflow run and Windows detached execution pending.
+
+### P3.58 — Public beta and audio diagnosis
+P3.57 GitHub Pages deployment and installation on second Android phone confirmed by family. Map works; narration silent on second device. Added Audio diagnostic and opt-in system voice (potentially online); local voices remain default. Windows launcher simplified: visible build then detached preview, truthful live status and cleanup of old generated logs. 208 tests and source build pass; phone audio and Windows retest pending.

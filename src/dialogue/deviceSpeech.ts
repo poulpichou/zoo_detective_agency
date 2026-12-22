@@ -39,35 +39,65 @@ type VoicePreferences={narrator?:string;chief?:string;characters?:string[]};
 const voiceKey=(lang:Language)=>'zda.voice.profiles.'+lang;
 export function readVoicePreferences(lang:Language):VoicePreferences{try{const p=JSON.parse(localStorage.getItem(voiceKey(lang))||'{}');return {chief:typeof p.chief==='string'?p.chief:undefined,narrator:typeof p.narrator==='string'?p.narrator:undefined,characters:Array.isArray(p.characters)?p.characters.filter((v:unknown)=>typeof v==='string'):undefined}}catch{return {}}}
 export function writeVoicePreferences(lang:Language,p:VoicePreferences){try{localStorage.setItem(voiceKey(lang),JSON.stringify(p))}catch{}}
-type SpeechPort=Pick<SpeechSynthesis,'getVoices'|'speak'|'cancel'|'addEventListener'|'removeEventListener'>;
+export const SYSTEM_VOICE_KEY='zda.speech.system';
+export type SpeechStatus={phase:'idle'|'queued'|'speaking'|'completed'|'error'|'timeout'|'unavailable'|'cancelled';voice?:string;error?:string};
+type SpeechPort=Pick<SpeechSynthesis,'getVoices'|'speak'|'cancel'|'addEventListener'|'removeEventListener'>&Partial<Pick<SpeechSynthesis,'resume'>>;
+const systemPreference=()=>{try{return localStorage.getItem(SYSTEM_VOICE_KEY)==='true'}catch{return false}};
+
 export class DeviceSpeech implements SpeechOutput{
  private pending=new Set<()=>void>();
+ private listeners=new Set<()=>void>();
+ private system=systemPreference();
+ private status:SpeechStatus={phase:'idle'};
  constructor(private readonly synth:SpeechPort|null,private readonly makeUtterance:((text:string)=>SpeechSynthesisUtterance)|null){}
  private voices(){try{return this.synth?.getVoices()||[]}catch{return []}}
+ private notify(){for(const callback of this.listeners)callback()}
+ private report(status:SpeechStatus){this.status=status;this.notify()}
  options(language:Language){return auditions(this.voices(),language)}
- preview(line:SpeechLine,id:string){this.stop();return this.speak(line,id)}
+ preview(line:SpeechLine,id:string){this.stop();return this.speak(line,id,false)}
  voiceCount(language:Language):number{return this.makeUtterance?localVoices(this.voices(),language).length:0}
- available(language:Language):boolean{return this.voiceCount(language)>0}
+ available(language:Language):boolean{return this.supported()&&(this.system||this.voiceCount(language)>0)}
+ supported():boolean{return !!(this.synth&&this.makeUtterance)}
+ diagnostics(language:Language){const voices=this.voices();return {supported:this.supported(),total:voices.length,matching:voices.filter(v=>languageOf(v.lang)===language).length,local:this.voiceCount(language),system:this.system,status:this.status}}
+ useSystemVoice(enabled:boolean){if(this.system===enabled)return;this.stop();this.system=enabled;try{localStorage.setItem(SYSTEM_VOICE_KEY,String(enabled))}catch{}this.notify()}
  subscribe(callback:()=>void):()=>void{
-  this.synth?.addEventListener('voiceschanged',callback);return ()=>this.synth?.removeEventListener('voiceschanged',callback);
+  this.listeners.add(callback);this.synth?.addEventListener('voiceschanged',callback);
+  return ()=>{this.listeners.delete(callback);this.synth?.removeEventListener('voiceschanged',callback)};
  }
- speak(line:SpeechLine,previewId?:string):Promise<void>{
+ testVoice(language:Language,system:boolean){this.stop();return this.speak({id:'speech-test',speakerId:'detective',language,text:language==='fr'?'Bonjour détective ! Est-ce que tu m’entends ?':'Hello detective! Can you hear me?'},undefined,system,true)}
+ speak(line:SpeechLine,previewId?:string,system=this.system,test=false):Promise<void>{
   const options=this.options(line.language),prefs=readVoicePreferences(line.language),pool=options.filter(o=>prefs.characters?.includes(o.id));
   const preferred=pool.filter(o=>line.language!=='en'||mainEnglish(o.voice)),other=pool.filter(o=>!preferred.includes(o)),n=hash(line.speakerId),residentPool=preferred.length?(other.length&&n%10===0?other:preferred):pool;
   const selected=previewId?options.find(o=>o.id===previewId):line.speakerId==='chief-baxter'?options.find(o=>o.id===prefs.chief&& (line.language!=='en'||mainEnglish(o.voice))):line.speakerId==='detective'?options.find(o=>o.id===prefs.narrator):residentPool.length?residentPool[n%residentPool.length]:undefined;
   const profile=selected||voiceProfile(this.voices(),line.speakerId,line.language);
-  if(!this.synth||!this.makeUtterance||!profile||!line.text.trim())return Promise.resolve();
+  if(!line.text.trim())return Promise.resolve();
+  if(!this.synth||!this.makeUtterance||(!system&&!profile)){this.report({phase:'unavailable',error:this.supported()?'no-local-voice':'unsupported'});return Promise.resolve()}
+  const voice=system?'system-default':profile!.voice.name;
   return new Promise(resolve=>{
-   const finish=()=>{this.pending.delete(finish);resolve()};this.pending.add(finish);
+   let u:SpeechSynthesisUtterance|undefined,timer:ReturnType<typeof setTimeout>|undefined;
+   let finished=false;
+   const finish=(status?:SpeechStatus)=>{
+    if(finished)return;finished=true;this.pending.delete(cancel);if(timer!==undefined)clearTimeout(timer);
+    if(u){u.onstart=null;u.onend=null;u.onerror=null}
+    if(status)this.report(status);resolve();
+   };
+   const cancel=()=>finish();this.pending.add(cancel);
    try{
-    const u=this.makeUtterance!(line.text);u.voice=profile.voice;u.lang=profile.voice.lang;u.pitch=profile.pitch;u.rate=profile.rate;u.volume=1;
-    u.onend=finish;u.onerror=finish;this.synth!.speak(u);
-   }catch{finish()}
+    u=this.makeUtterance!(line.text);
+    if(system){u.lang=line.language==='fr'?'fr-FR':'en-GB';u.pitch=1;u.rate=1}
+    else{u.voice=profile!.voice;u.lang=profile!.voice.lang;u.pitch=profile!.pitch;u.rate=profile!.rate}
+    u.volume=1;
+    u.onstart=()=>{this.report({phase:'speaking',voice})};
+    u.onend=()=>finish({phase:'completed',voice});
+    u.onerror=e=>finish({phase:'error',voice,error:e.error||'unknown'});
+    if(test)timer=setTimeout(()=>{finish({phase:'timeout',voice,error:'no-completion'});try{this.synth?.cancel()}catch{}},12000);
+    this.report({phase:'queued',voice});this.synth!.speak(u);this.synth!.resume?.();
+   }catch(e){finish({phase:'error',voice,error:e instanceof Error?e.message:'unknown'})}
   });
  }
  // Queue all lines synchronously during the user's gesture; the device plays them in order.
  play(lines:readonly SpeechLine[]):void{this.stop();for(const line of lines)void this.speak(line)}
- stop():void{try{this.synth?.cancel()}catch{/* Silent fallback. */}for(const finish of this.pending)finish();this.pending.clear()}
+ stop():void{const hadPending=this.pending.size>0;for(const finish of this.pending)finish();this.pending.clear();try{this.synth?.cancel()}catch{/* Silent fallback. */}if(hadPending)this.report({phase:'cancelled'})}
 }
 export function createDeviceSpeech():DeviceSpeech{
  try{return new DeviceSpeech(window.speechSynthesis??null,typeof SpeechSynthesisUtterance==='function'?text=>new SpeechSynthesisUtterance(text):null)}catch{return new DeviceSpeech(null,null)}

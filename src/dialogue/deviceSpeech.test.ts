@@ -1,4 +1,4 @@
-import {expect,test} from 'vitest';
+import {expect,test,vi} from 'vitest';
 import {DeviceSpeech,localVoices,voiceProfile,readSpeechEnabled,writeSpeechEnabled} from './deviceSpeech';
 import type {SpeechLine} from './contracts';
 const voice=(name:string,lang:string,localService=true):SpeechSynthesisVoice=>({name,voiceURI:name,lang,localService,default:false});
@@ -57,3 +57,29 @@ test('Baxter prioritizes British/US accents and natural speech; English audition
 
 
 test('Baxter chooses a known masculine US voice rather than a British female voice',()=>{const en=[voice('Google UK English Female','en-GB'),voice('Microsoft David','en-US'),voice('Indian Male','en-IN')];expect(voiceProfile(en,'chief-baxter','en')?.voice.name).toBe('Microsoft David');expect(voiceProfile([voice('Thomas','fr-FR'),voice('Audrey','fr-FR')],'chief-baxter','fr')?.voice.name).toBe('Thomas');});
+
+test('Android-style empty or remote-only voice lists can use an explicit system voice without changing local-only default',async()=>{
+ const queued:SpeechSynthesisUtterance[]=[],events:string[]=[];
+ const speech=new DeviceSpeech({getVoices:()=>[voices[2]],speak:u=>queued.push(u),cancel:()=>{},resume:()=>events.push('resume'),addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+ expect(speech.diagnostics('fr')).toMatchObject({supported:true,total:1,matching:1,local:0,system:false});
+ await speech.speak(line());expect(queued).toHaveLength(0);expect(speech.diagnostics('fr').status.error).toBe('no-local-voice');
+ const sample=speech.testVoice('fr',true);expect(queued[0].voice).toBeUndefined();expect(queued[0].lang).toBe('fr-FR');expect(events).toEqual(['resume']);
+ queued[0].onstart?.({} as SpeechSynthesisEvent);expect(speech.diagnostics('fr').status.phase).toBe('speaking');
+ queued[0].onend?.({} as SpeechSynthesisEvent);await sample;expect(speech.diagnostics('fr').status.phase).toBe('completed');
+ expect(speech.available('fr')).toBe(false);speech.useSystemVoice(true);expect(speech.available('fr')).toBe(true);
+ const done=speech.speak(line());expect(queued[1].voice).toBeUndefined();queued[1].onerror?.({error:'synthesis-failed'} as SpeechSynthesisErrorEvent);await done;
+ expect(speech.diagnostics('fr').status).toEqual({phase:'error',voice:'system-default',error:'synthesis-failed'});
+ speech.useSystemVoice(false);expect(speech.available('fr')).toBe(false);
+});
+test('diagnostic detects stalled audio and cancels without hanging',async()=>{
+ vi.useFakeTimers();
+ try{
+  const cancel=vi.fn(),speech=new DeviceSpeech({getVoices:()=>[],speak:()=>{},cancel,addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+  const done=speech.testVoice('en',true);expect(speech.diagnostics('en').status.phase).toBe('queued');
+  await vi.advanceTimersByTimeAsync(12000);await done;expect(speech.diagnostics('en').status.phase).toBe('timeout');expect(cancel).toHaveBeenCalledTimes(2);
+ }finally{vi.useRealTimers()}
+});
+test('system preference never forces the local diagnostic onto a remote voice',async()=>{
+ const queued:SpeechSynthesisUtterance[]=[],speech=new DeviceSpeech({getVoices:()=>voices,speak:u=>queued.push(u),cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{}},text=>({text} as SpeechSynthesisUtterance));
+ speech.useSystemVoice(true);const sample=speech.testVoice('fr',false);expect(queued[0].voice?.localService).toBe(true);speech.stop();await sample;expect(speech.diagnostics('fr').status.phase).toBe('cancelled');
+});

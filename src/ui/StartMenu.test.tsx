@@ -3,6 +3,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {authoredCases} from '../cases/index';
 import {StartMenu} from './StartMenu';
 import {SettingsMenu} from './SettingsMenu';
+import {DeviceSpeech} from '../dialogue/deviceSpeech';
 import type {BetaState} from './useBeta';
 const noop=()=>{};
 const beta:BetaState={status:'ready',installed:true,canInstall:false,update:false,install:async()=>{},applyUpdate:noop,phase:null,checkResult:null,autoUpdate:true,changeAutoUpdate:noop,checkUpdate:noop,forceDownload:async()=>{},canForceDownload:true};
@@ -22,6 +23,6 @@ test('free exploration disables every case button without disabling Start',()=>{
  expect(html.match(/<button[^>]*class="primary start-action"[^>]*>/)?.[0]).not.toContain('disabled');
 });
 test('settings General has one Start new, compact language choices, and no testing studio',()=>{
- const html=renderToStaticMarkup(<SettingsMenu lang="en" beta={beta} speechEnabled speechAvailable map3D onNew={noop} onLanguage={noop} onSpeech={noop} onMap3D={noop}/>);
- expect(html.match(/Start new/g)?.length).toBe(1);expect(html).toContain('Download latest');expect(html).toContain('aria-label="English"');expect(html).not.toContain('Voice studio');expect(html).not.toContain('Return to cases');expect(html).not.toContain('2D map (fallback)');
+ const html=renderToStaticMarkup(<SettingsMenu lang="en" beta={beta} speech={new DeviceSpeech(null,null)} speechEnabled speechAvailable map3D onNew={noop} onLanguage={noop} onSpeech={noop} onMap3D={noop}/>);
+ expect(html.match(/Start new/g)?.length).toBe(1);expect(html).toContain('Download latest');expect(html).toContain('>Audio</button>');expect(html).toContain('aria-label="English"');expect(html).not.toContain('Voice studio');expect(html).not.toContain('Return to cases');expect(html).not.toContain('2D map (fallback)');
 });

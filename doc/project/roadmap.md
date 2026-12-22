@@ -1,5 +1,5 @@
-# Roadmap — consolidated through P3.57 (2026-12-21)
-Current code release: P3.57. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
+# Roadmap — consolidated through P3.58 (2026-12-21)
+Current code release: P3.58. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
 ## Completed foundation
 - P1–P2: Snowflake pilot, data-driven world and case model, bilingual deterministic engine, inventory, NPC profiles/trust, save/resume, legacy seeded generator and Inspector/Solver.
 - P3.1–P3.15: 19 playable cities, 101 locations, 86 residents and 290 props in current runtime, free exploration, map interaction, local links, personal screens and local narration, mobile PWA/private preview.
@@ -34,3 +34,5 @@ P3.54: five longer fixed FR/EN cases are now ready for family testing. Priority:
 P3.56 delivery checkpoint: test detached restart on Windows, normal and forced update on installed phone (including same release/stale sprites); then optionally activate the existing GitHub Pages manual workflow for public family beta. No change to authored case content.
 
 P3.57 delivery hotfix: per-run Windows logs and first public workflow test corrections. All 205 tests pass locally; verify actual Windows restart and a new manual Pages workflow on main before sharing.
+
+P3.58: public Pages deployment and second phone install confirmed by family. Resolve Android audio using built-in diagnostics and OS voice data; validate simplified Windows restart. Then resume authored cases/world work.
