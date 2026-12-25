@@ -5,6 +5,8 @@ import {useMapTilt} from './useMapTilt';
 import {projectTilt,tiltTransform,unprojectTilt,loadReliefIntensity,saveReliefIntensity,renderedTilt,type ReliefIntensity} from './mapTilt';
 import {useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
 import {atlasCities,atlasImage} from '../world/atlas';
+import {isSecretCity} from '../world/neighbors';
+const publicCities=atlasCities.filter(c=>!isSecretCity(c.id));
 import {atlasRoute} from '../world/atlasRoutes';
 import {destinationPopup,previewCost,routePath,travelProgress} from './travelPreview';
 import {world,type Language,type CityId} from '../world/content';
@@ -70,7 +72,7 @@ export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:Cit
  const popup=frame&&viewport&&current?destinationPopup(projectTilt({x:frame.left+current.x/100*frame.width,y:frame.top+current.y/100*frame.height},viewport,tilt,intensity),viewport):null;
  useLayoutEffect(()=>{if(live?.background)void warmScene(live.background)},[live?.background]);
  const cost=live?previewCost(city,live.id,live.travelCost,exploring):0;
- const labels=useMemo(()=>viewport&&camera?placeLabels(atlasCities.map(c=>({...c,x:c.x/100,y:c.y/100,priority:c.id===selected?3:c.id===city?2:liveIds.has(c.id)?1:0})),camera,viewport,intensity):{},[viewport,camera,selected,city,intensity]);
+ const labels=useMemo(()=>viewport&&camera?placeLabels(publicCities.map(c=>({...c,x:c.x/100,y:c.y/100,priority:c.id===selected?3:c.id===city?2:liveIds.has(c.id)?1:0})),camera,viewport,intensity):{},[viewport,camera,selected,city,intensity]);
  // Preserve the current zoom and position throughout confirmed travel.
  const confirm=()=>{
   if(!live||travelRef.current||!interactive)return;
@@ -102,7 +104,7 @@ export function WorldMap({city,lang,exploring,interactive,onCity,onHQ}:{city:Cit
     <img src={assetUrl(atlasImage)} alt={t('Carte illustrée du monde de ZDA','Illustrated ZDA world map')} draggable={false}/>
     {motion.active&&<AtlasWater paused={!interactive||!!selected}/>}
     {route&&<svg className="atlas-route" viewBox={'0 0 '+frame.width+' '+frame.height} aria-hidden="true"><path d={route} className="route-shadow"/><path ref={pathRef} d={route} className="route-line"/></svg>}
-    {atlasCities.map(c=><button key={c.id} data-city={c.id} disabled={traveling||!interactive} className={'atlas-pin'+(liveIds.has(c.id)?' atlas-live':'')+(city===c.id?' atlas-current':'')+(selected===c.id?' atlas-selected':'')} style={{left:c.x+'%',top:c.y+'%'}} aria-label={c.name} aria-pressed={current?.id===c.id} onFocus={e=>{if(viewport&&camera&&frame&&e.currentTarget.matches(':focus-visible')){const {x,y}=projectTilt({x:frame.left+c.x/100*frame.width,y:frame.top+c.y/100*frame.height},viewport,tilt,intensity);if(x<18||x>viewport.width-18||y<45||y>viewport.height-18)setCamera(clampCamera({...camera,...cityPoint(c.id)},viewport,intensity))}}} onClick={()=>{setMotionPanel(false);setSelected(c.id)}}><span className="atlas-dot"/>{labels[c.id]&&!(popup&&c.id===current?.id)&&<span className={'atlas-label '+labels[c.id].side} style={{width:labels[c.id].width}}>{c.name}</span>}</button>)}
+    {publicCities.map(c=><button key={c.id} data-city={c.id} disabled={traveling||!interactive} className={'atlas-pin'+(liveIds.has(c.id)?' atlas-live':'')+(city===c.id?' atlas-current':'')+(selected===c.id?' atlas-selected':'')} style={{left:c.x+'%',top:c.y+'%'}} aria-label={c.name} aria-pressed={current?.id===c.id} onFocus={e=>{if(viewport&&camera&&frame&&e.currentTarget.matches(':focus-visible')){const {x,y}=projectTilt({x:frame.left+c.x/100*frame.width,y:frame.top+c.y/100*frame.height},viewport,tilt,intensity);if(x<18||x>viewport.width-18||y<45||y>viewport.height-18)setCamera(clampCamera({...camera,...cityPoint(c.id)},viewport,intensity))}}} onClick={()=>{setMotionPanel(false);setSelected(c.id)}}><span className="atlas-dot"/>{labels[c.id]&&!(popup&&c.id===current?.id)&&<span className={'atlas-label '+labels[c.id].side} style={{width:labels[c.id].width}}>{c.name}</span>}</button>)}
     {moving&&<svg className="atlas-route travel-marker-layer" viewBox={'0 0 '+frame.width+' '+frame.height} aria-hidden="true"><g ref={markerRef} visibility="hidden"><circle r="11" fill="#213b37" stroke="#ffe4a0" strokeWidth="2"/><circle r="4" fill="#fff5cf"/><polygon points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2" fill="#ffe4a0"/></g></svg>}
    </div>}</div>
    {frame&&viewport&&motion.active&&<AtlasClouds frame={frame} viewport={viewport} tilt={tilt} intensity={intensity} paused={!interactive||!!selected||pointers.current.size>0}/>}

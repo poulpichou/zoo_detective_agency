@@ -36,7 +36,7 @@ test('preview cost matches actual legacy case and exploration turn deltas',()=>{
   const start=exploring?reduce(initial(),{type:'reset',difficulty:'junior',caseId:EXPLORATION_ID}):initial();
   for(const city of playable){
    const s=reduce(start,{type:'travel',city:city.id});
-   expect(s.turn-start.turn).toBe(previewCost(null,city.id,city.travelCost,exploring));
+   expect(s.turn-start.turn).toBe(previewCost(start.city,city.id,city.travelCost,exploring));
    for(const target of playable){
     const next=reduce(s,{type:'travel',city:target.id});expect(next.turn-s.turn).toBe(previewCost(s.city,target.id,target.travelCost,exploring));
    }

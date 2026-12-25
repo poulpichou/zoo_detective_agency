@@ -116,3 +116,6 @@ Seed sweep 0–99: 35 parallel, 31 witness-first, 34 proof-first. All 12 treasur
 
 ## Current authoring decision (supersedes older generator proposals)
 The creative composer is the family working with a capable development-time LLM, following [case_authoring.md](case_authoring.md). The graph is an authoring model and, where useful, a data/runtime contract; generation of novel cases inside the application is not a goal. ZDA6 is a frozen pilot, not a content strategy or limit on authored missions.
+
+## Acquisition versus mission resolution
+Every mission has independent acquisition availability and resolution prerequisites. Pre-existing paperwork, physical traces, witness statements and alibis can be acquired early (potential notebook note); the logic combines them when context arrives. A closed-set elimination can resolve automatically when every exclusion and roster are known. Locked compartments/hidden treasure, trust requests, meaningful confrontations and actual repair actions remain gated. Avoid invisible state changes on previously searchable POIs; reveal a new marker and communicate the destination. Optional notes can be collected without affecting the solution.

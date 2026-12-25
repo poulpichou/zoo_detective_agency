@@ -6,7 +6,8 @@ export type CityExit={destination:CityId;point:Point;direction:Direction};
 const endpoint=(city:CityId,x:number,y:number,direction:Direction):Endpoint=>({city,point:{x,y},direction});
 const link=(a:Endpoint,b:Endpoint,explorationOnly=false):Link=>({a,b,explorationOnly});
 // Intentional city-level adjacency. Each endpoint is individually positioned on its approved overview.
-// The restricted submarine connections are a beta exploration convenience, not a secret-route unlock.
+// Secret destinations are reached through adjacent city overviews, never atlas pins.
+export const isSecretCity=(id:CityId)=>id==='secret-dock'||id==='spy-turtle-lab';
 export const neighborLinks:readonly Link[]=[
  link(endpoint('zootown',14,84,'left'),endpoint('main-street',14,54,'left')),
  link(endpoint('zootown',87,37,'right'),endpoint('squirrel-park',13,55,'left')),
@@ -17,8 +18,8 @@ export const neighborLinks:readonly Link[]=[
  link(endpoint('bearstone-gate',14,48,'left'),endpoint('stoneworks',86,33,'right')),
  link(endpoint('bearstone-gate',87,82,'right'),endpoint('pilgrim-village',14,50,'left')),
  link(endpoint('pirate-village',82,18,'right'),endpoint('pirate-ship',14,66,'left')),
- link(endpoint('turtle-bay',86,66,'down'),endpoint('secret-dock',13,43,'up'),true),
- link(endpoint('secret-dock',72,37,'right'),endpoint('spy-turtle-lab',14,55,'left'),true)
+ link(endpoint('turtle-bay',86,66,'right'),endpoint('secret-dock',13,43,'up')),
+ link(endpoint('secret-dock',72,37,'right'),endpoint('spy-turtle-lab',14,55,'left'))
 ];
 export function cityExits(city:CityId|null,exploring:boolean):CityExit[]{
  if(!city)return [];

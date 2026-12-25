@@ -1,6 +1,7 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent as ReactPointerEvent} from 'react';
 import {world,type CityId,type Language} from '../../world/content';
 import {atlasCities} from '../../world/atlas';
+import {isSecretCity} from '../../world/neighbors';
 import {labelDetail,stableAtlasLabels,type LabelSlots} from './labelLayout';
 import {destinationPopup,previewCost,travelProgress} from '../travelPreview';
 import {warmScene} from '../sceneTransition';
@@ -10,7 +11,7 @@ import {WORLD_IDS,worldLabels,worldRoute,pointOnRoute} from './model';
 import {createAtlasRenderer,overviewLOD,type TextureState} from './renderer';
 type Props={city:CityId|null;lang:Language;exploring:boolean;interactive:boolean;onCity:(id:CityId)=>void;onHQ:()=>void;onFailure:()=>void};
 type Pointer={x:number;y:number};
-const towns=atlasCities.map(c=>({...c,city:world.cities.find(t=>t.id===c.id)}));
+const towns=atlasCities.filter(c=>!isSecretCity(c.id)).map(c=>({...c,city:world.cities.find(t=>t.id===c.id)}));
 const playable=(town:typeof towns[number])=>!!(town.city?.background||town.city?.headquarters);
 const distance=(a:Pointer,b:Pointer)=>Math.hypot(a.x-b.x,a.y-b.y);
 export default function Atlas3D({city,lang,exploring,interactive,onCity,onHQ,onFailure}:Props){

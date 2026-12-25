@@ -20,7 +20,7 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
  if(c.parallelLeads){const m=c.parallelLeads;dependencies([m.openingClue,...m.leads.map(l=>l.entry)],'parallel');unique(m.leads.map(l=>l.entry),'parallel leads');if(m.leads.length<2||m.leads.some(l=>l.entry===m.openingClue))error('invalid-parallel-leads',m.openingClue);}
  dependencies(c.arrestClues,'arrest');for(const h of c.trailHints||[])dependencies([h.entry],'hint');
  for(const [id,r] of Object.entries(c.searches)){
-  dependencies(r.requiresClues,id);
+  dependencies(r.requiresClues,id);dependencies(r.potentialUntil,id);if(r.requiresEvidence&&!evidence.includes(r.requiresEvidence))error('unknown-dependency',id);
   if(!w.props.some(p=>p.id===id&&places.some(l=>l.id===p.place)))error('search-unreachable',id);
   if(r.grants){if(!evidence.includes(r.grants))error('unknown-evidence',id);else sources.add(r.grants);}else if(!r.clueSpec)error('missing-clue',id);
  }
@@ -28,7 +28,7 @@ export function inspectCase(w:World,c:CaseDefinition):Issue[]{
   if(!resident(id))error('resident-unreachable',id);
   unique(rules.map(r=>r.id),'dialogue:'+id);
   for(const r of rules){
-   dependencies(r.requiresClues,id+':'+r.id);dependencies(r.confrontWith,id+':'+r.id);
+   dependencies(r.requiresClues,id+':'+r.id);dependencies(r.potentialUntil,id+':'+r.id);dependencies(r.confrontWith,id+':'+r.id);
    if(r.confrontWith&&!r.confrontWith.length)error('empty-confrontation',id+':'+r.id);
    if(r.id.startsWith('generic:'))error('reserved-dialogue-id',id+':'+r.id);
    if(r.grants){if(!evidence.includes(r.grants))error('unknown-evidence',id+':'+r.id);else sources.add(r.grants);}

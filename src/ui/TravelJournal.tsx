@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useLayoutEffect,useRef,useState} from 'react';
 import type {State} from '../engine/game';
 import {resolveCase} from '../cases/index';
 import {world} from '../world/content';
@@ -34,12 +34,17 @@ export function travelJournal(state:State):Entry[]{
   return {...e,timestamp,text:copy((isAdmission?'Je note les derniers mots : « '+fr+' »':fr)+' '+remark.fr,(isAdmission?'I note the final words: “'+en+'”':en)+' '+remark.en)};
  });
 }
-export function journalPages(entries:Entry[],lang:Language,capacity=600):Entry[][]{
+export function journalPages(entries:Entry[],lang:Language,capacity=1100):Entry[][]{
  const pages:Entry[][]=[[]];let size=0;
  for(const entry of entries){const weight=entry.text[lang].length+45;if(size+weight>capacity&&pages.at(-1)!.length){pages.push([]);size=0}pages.at(-1)!.push(entry);size+=weight}
  return pages;
 }
 export function TravelJournal({state,lang}:{state:State;lang:Language}){
- const [requested,setRequested]=useState<number|null>(null),entries=travelJournal(state),pages=journalPages(entries,lang),spreads=Math.max(1,Math.ceil(pages.length/2)),spread=Math.min(requested??spreads-1,spreads-1);
- return <div className="notebook-body journal-body"><div className="journal-spread">{[0,1].map(side=><section key={side} className="journal-page"><div className="journal-lines">{(pages[spread*2+side]||[]).map((e,i)=><p key={i} className={'journal-entry '+e.kind}><time dateTime={new Date(e.timestamp).toISOString()}>{journalDate(e.timestamp,lang)} – </time>{e.text[lang]}</p>)}{!entries.length&&side===0&&<p>{lang==='fr'?'Mon aventure commence…':'My adventure begins…'}</p>}</div></section>)}<div className="journal-toolbar"><PageControls page={spread} pages={spreads} lang={lang} onChange={p=>setRequested(p===spreads-1?null:p)}/></div></div></div>
+ const [requested,setRequested]=useState<number|null>(null),entries=travelJournal(state),measure=useRef<HTMLDivElement>(null),[heights,setHeights]=useState<{height:number;weights:number[];key:string}|null>(null);
+ const key=lang+':'+entries.length;
+ useLayoutEffect(()=>{const node=measure.current;if(!node)return;const update=()=>{const height=node.clientHeight-parseFloat(getComputedStyle(node).paddingTop)-parseFloat(getComputedStyle(node).paddingBottom),weights=Array.from(node.querySelectorAll('p')).map(p=>p.getBoundingClientRect().height+4);if(height>0)setHeights(old=>old?.key===key&&old.height===height&&old.weights.every((v,i)=>v===weights[i])&&old.weights.length===weights.length?old:{height,weights,key})};const observer=new ResizeObserver(update);observer.observe(node);update();document.fonts?.ready.then(update);return ()=>observer.disconnect()},[key]);
+ let pages=journalPages(entries,lang);if(heights?.key===key){pages=[[]];let used=0;for(const [i,e] of entries.entries()){const h=heights.weights[i]||0;if(used+h>heights.height&&pages.at(-1)!.length){pages.push([]);used=0}pages.at(-1)!.push(e);used+=h}}
+ const spreads=Math.max(1,Math.ceil(pages.length/2)),spread=Math.min(requested??spreads-1,spreads-1);
+ const entry=(e:Entry,i:number)=><p key={i} className={'journal-entry '+e.kind}><time dateTime={new Date(e.timestamp).toISOString()}>{journalDate(e.timestamp,lang)} – </time>{e.text[lang]}</p>;
+ return <div className="notebook-body journal-body"><div className="journal-spread">{[0,1].map(side=><section key={side} className="journal-page"><div className="journal-lines">{(pages[spread*2+side]||[]).map(entry)}{!entries.length&&side===0&&<p>{lang==='fr'?'Mon aventure commence…':'My adventure begins…'}</p>}</div></section>)}<div className="journal-page journal-measure" aria-hidden="true" ref={measure}><div className="journal-lines">{entries.map(entry)}</div></div><div className="journal-toolbar"><PageControls page={spread} pages={spreads} lang={lang} onChange={p=>setRequested(p===spreads-1?null:p)}/></div></div></div>
 }

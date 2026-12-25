@@ -30,12 +30,12 @@ test('nearby but unlinked destinations and cross-region travel retain legacy cos
   expect(isLocalConnection(a,b)).toBe(false);const s=reduce(initial(),{type:'travel',city:a}),next=reduce(s,{type:'travel',city:b});
   expect(next.turn-s.turn).toBe(cities.get(b)!.travelCost);
  }
- const s=reduce(initial(),{type:'travel',city:'main-street'});expect(s.turn).toBe(cities.get('main-street')!.travelCost);
+ const s=reduce(initial(),{type:'travel',city:'main-street'});expect(s.city).toBe('main-street');expect(s.turn).toBe(0);
 });
-test('secret underwater exits are exploration-only, never joined to pirate destinations',()=>{
+test('secret underwater exits are adjacent in both modes, never joined to pirate destinations',()=>{
  for(const [a,b] of [['turtle-bay','secret-dock'],['secret-dock','spy-turtle-lab']]){
-  expect(isLocalConnection(a,b)).toBe(false);expect(isLocalConnection(a,b,true)).toBe(true);expect(isLocalConnection(b,a,true)).toBe(true);
-  const s=reduce(initial(),{type:'travel',city:a});expect(reduce(s,{type:'travel',city:b}).turn-s.turn).toBe(cities.get(b)!.travelCost);
+  expect(isLocalConnection(a,b)).toBe(true);expect(isLocalConnection(a,b,true)).toBe(true);expect(isLocalConnection(b,a,true)).toBe(true);
+  const s=reduce(initial(),{type:'travel',city:a});expect(reduce(s,{type:'travel',city:b}).turn-s.turn).toBe(0);
   const free=reduce(initial(),{type:'reset',caseId:EXPLORATION_ID,difficulty:'junior'});const start=reduce(free,{type:'travel',city:a});expect(reduce(start,{type:'travel',city:b}).turn).toBe(0);
  }
  expect(cityExits('pirate-village',true).map(e=>e.destination)).toEqual(['pirate-ship']);expect(cityExits('pirate-ship',true).map(e=>e.destination)).toEqual(['pirate-village']);
