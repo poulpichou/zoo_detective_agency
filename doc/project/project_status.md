@@ -1,6 +1,6 @@
-# Zoo Detective Agency — project status (P3.59, 2026-12-25)
+# Zoo Detective Agency — project status (P3.60, 2026-12-25)
 ## Start here
-Baseline Git main P3.58 confirmed. P3.59 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Baseline Git main P3.59 confirmed. P3.60 is supplied as a guarded ZIP, not pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Current creative direction
 Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor is approved. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; new general case generation inside the game is not planned; existing Surprise mode is retained as an optional legacy provider. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
@@ -213,3 +213,6 @@ P3.57 GitHub Pages deployment and installation on second Android phone confirmed
 
 ## P3.59 — Investigation flow
 Family playtest update: availability decoupled from narrative dependencies; early collectible notes, potential status, optional harmless details, gated POIs, item directions, and automatic closed-set deduction where configured. Five recent family cases and expanded guitar updated, Pickle cache guarded by photograph. Mobile ergonomics, District origin, briefing, supply sources, hidden secret map pins and adaptive log pagination. Remaining: review older authored trails one by one for contextual coherence, test real phones, expand reusable visual artifact catalogue and food sources.
+
+## P3.60 — Independent older trails and evidence forms
+Reviewed four existing fixed investigations (Pickle trail, Five Guardians, Golden Banana, Wrong Notes), retaining their IDs and old clues while making unnecessary route discoveries optional. Original short Pickle receives a reconstructed photo. Context-sensitive missing-item guidance and dialogue, safe hint supersession, six reusable document treatments. Alternate routes tested in both difficulties. No changes to legacy procedural providers. Retest on real phones and review further narrative polish before adding new cases.

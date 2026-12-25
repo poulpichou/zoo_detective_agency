@@ -17,12 +17,12 @@ test('both difficulties have a complete resource-independent route, including th
   expect(s.dossier.filter(x=>x.visual==='confession')).toHaveLength(2);expect(s.dossier.some(x=>x.visual==='motive')).toBe(true);
  }
 });
-test('a lie or irrelevant clue cannot bypass the chain, blocked search may be retried, and early evidence remains available',()=>{
+test('a real early photo supports a confession, but arrest still needs the witness; irrelevant evidence fails',()=>{
  let s=e.initial();const act=(...actions:Action[])=>{for(const a of actions)s=e.reduce(s,a)};
  act({type:'travel',city:'tropico'},{type:'visit',place:'tropico-workshop'},{type:'search',id:'tropico-workshop-banana-machine'});
  expect(s.treasure).toBe(false);expect(s.searched).not.toContain('tropico-workshop-banana-machine');
  act({type:'search',id:'tropico-workshop-plans'},{type:'talk',id:'alibi'},{type:'confront',clue:'search:tropico-workshop-plans'});
- expect(s.photo).toBe(true);expect(s.dossier.some(x=>x.id==='talk:monkey-bolt:admit')).toBe(false);
+ expect(s.photo).toBe(true);expect(s.dossier.some(x=>x.id==='talk:monkey-bolt:admit')).toBe(true);expect(s.witness).toBe(false);
  act({type:'accuse',suspect:'monkey-bolt',justification:'photo'});expect(s.arrested).toBe(false);
  act({type:'travel',city:'snowflake'},{type:'visit',place:'arena'},{type:'search',id:'bench'},{type:'travel',city:'music-town'},{type:'visit',place:'music-workshop'},{type:'talk',id:'alibi'},{type:'search',id:'music-wings'});
  act({type:'talk',id:'admit'});expect(s.dossier.some(x=>x.id==='talk:maggie-wings:admit')).toBe(false);

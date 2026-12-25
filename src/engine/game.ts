@@ -1,7 +1,7 @@
 import {eliminationProgress} from '../cases/elimination';
 import {dossierCatalog,dialogueId,searchId,type DossierEntry,type ClueMark} from '../cases/dossier';
 import {genericRules,giftReaction,initialTrust,clampTrust,questions} from '../dialogue/library';
-import {alibiReply,rumourReply,objectionReply} from '../dialogue/replies';
+import {alibiReply,rumourReply,objectionReply,directionReply,caseInterviewReply} from '../dialogue/replies';
 import type {DialogueContext} from '../dialogue/contracts';
 import {adjustBag,quantity,startingBag,itemById,type Bag,type ItemId} from '../world/items';
 import {world} from '../world/content';
@@ -28,14 +28,19 @@ export function createEngine(w:World,c:CaseDefinition){
  const budget=(s:State)=>c.budgets[s.difficulty];
  const medal=(s:State)=>s.turn<=budget(s)?'gold':s.turn<=budget(s)*2?'silver':'bronze';
  const dialogueRules=(id:NpcId)=>[...(c.dialogues[id]||[]),...(c.date&&!c.dialogues[id]?.some(q=>q.id==='alibi')?[{id:'case:alibi',question:copy('Que faisiez-vous le '+c.date.fr+' ?','What were you doing on '+c.date.en+'?'),answer:alibiReply(w.residents.find(n=>n.id===id)!,c.id),cost:0}]:[]),...(c.date?[{id:'case:treasure',question:copy('Avez-vous entendu parler du '+c.treasure.name+' ?','Have you heard about the '+c.treasure.name+'?'),answer:rumourReply(w.residents.find(n=>n.id===id)!,c.id),cost:0}]:[]),...w.residents.filter(n=>n.id===id).flatMap(genericRules)];
- const availableChoices=(s:State)=>s.npc?dialogueRules(s.npc).filter(q=>!s.asked[s.npc!]?.includes(q.id)&&(!q.gift||quantity(s.bag,q.gift)>0)&&(!q.requiresItem||quantity(s.bag,q.requiresItem)>0)&&(!q.requires||s[q.requires])&&hasClues(s,q.requiresClues)&&(q.minTrust===undefined||(s.trust[s.npc!]??0)>=q.minTrust)):[];
- const missingItems=(s:State)=>[...new Set(Object.entries(c.dialogues).flatMap(([npc,rules])=>rules.filter(q=>!s.asked[npc]?.includes(q.id)&&hasClues(s,q.requiresClues)&&(!q.requires||s[q.requires])).flatMap(q=>[...(q.task?.items||[]),...(q.gift&&(q.clue||q.grants)?[q.gift]:[]),...(q.requiresItem?[q.requiresItem]:[])])))].filter(id=>!quantity(s.bag,id)&&itemSourceLocations(w,c,id,s.dossier.map(e=>e.id),e=>s[e]).length);
+ const availableChoices=(s:State)=>{
+  if(!s.npc)return [];
+  const npc=s.npc,choices=dialogueRules(npc).filter(q=>!s.asked[npc]?.includes(q.id)&&(!q.gift||quantity(s.bag,q.gift)>0)&&(!q.requiresItem||quantity(s.bag,q.requiresItem)>0)&&(!q.requires||s[q.requires])&&hasClues(s,q.requiresClues)&&(q.minTrust===undefined||(s.trust[npc]??0)>=q.minTrust));
+  const relevant=choices.some(q=>c.dialogues[npc]?.includes(q)&&!q.confrontWith&&!q.task&&!q.gift&&(q.clue||q.grants||q.id==='request')),previous=s.dossier.some(e=>e.source===npc);
+  return choices.map(q=>q.id.startsWith('case:')&&(relevant||previous)?{...q,answer:caseInterviewReply(w.residents.find(n=>n.id===npc)!,q.id,relevant)}:q);
+ };
+ const missingItems=(s:State)=>[...new Set(Object.entries(c.dialogues).flatMap(([npc,rules])=>rules.filter(q=>!s.asked[npc]?.includes(q.id)&&hasClues(s,q.requiresClues)&&(!q.requires||s[q.requires])&&(s.npc===npc||s.asked[npc]?.includes('request')||q.requiresClues?.some(id=>id!==c.opening?.id))).flatMap(q=>[...(q.task?.items||[]),...(q.gift&&(q.clue||q.grants)?[q.gift]:[]),...(q.requiresItem?[q.requiresItem]:[])])))].filter(id=>!quantity(s.bag,id)&&itemSourceLocations(w,c,id,s.dossier.map(e=>e.id),e=>s[e]).length);
  const context=(s:State,language:'fr'|'en'):DialogueContext|null=>{
   const n=w.residents.find(n=>n.id===s.npc);if(!n)return null;
   return {language,npc:{id:n.id,name:n.name,personality:n.profile?.personality||'neutral'},city:s.city,place:s.place,history:s.messages[n.id]||[],briefing:c.briefing,knownClues:s.clues,inventory:s.bag,visibleChoices:availableChoices(s).map(q=>({id:q.id,question:q.question}))};
  };
  const currentProp=(s:State,id:ObjectId)=>w.props.find(o=>o.id===id&&o.place===s.place);
- const hint=(s:State):Copy=>!c.opening&&c.id!==EXPLORATION_ID&&s.city==='zootown'&&!s.dossier.length&&c.startCity!=='zootown'?copy('Voyage à '+w.cities.find(x=>x.id===c.startCity)!.name.fr+'.','Travel to '+w.cities.find(x=>x.id===c.startCity)!.name.en+'.'):s.difficulty==='expert'&&s.photo&&!usable(s,'photo')?copy('Examine la photo dans ton dossier, depuis un lieu.','Examine the photo in your case file while at a location.'):c.trailHints?.find(h=>!hasClues(s,[h.entry]))?.text||(c.trailHints&&!s.arrested?copy('Accuse le coupable avec une preuve ou un témoignage.','Accuse the culprit with evidence or testimony.'):c.hints.find(h=>!s[h.needs])?.text)||copy('Bravo !','Well done!');
+ const hint=(s:State):Copy=>!c.opening&&c.id!==EXPLORATION_ID&&s.city==='zootown'&&!s.dossier.length&&c.startCity!=='zootown'?copy('Voyage à '+w.cities.find(x=>x.id===c.startCity)!.name.fr+'.','Travel to '+w.cities.find(x=>x.id===c.startCity)!.name.en+'.'):s.difficulty==='expert'&&s.photo&&!usable(s,'photo')?copy('Examine la photo dans ton dossier, depuis un lieu.','Examine the photo in your case file while at a location.'):c.trailHints?.find(h=>!hasClues(s,[h.entry])&&!h.skipIf?.some(id=>hasClues(s,[id])))?.text||(c.trailHints&&!s.arrested?copy('Accuse le coupable avec une preuve ou un témoignage.','Accuse the culprit with evidence or testimony.'):c.hints.find(h=>!s[h.needs])?.text)||copy('Bravo !','Well done!');
  const append=(s:State,n:NpcId,question:Copy,answer:Copy)=>({...s.messages,[n]:[...(s.messages[n]||[]),{speaker:'detective' as const,text:question},{speaker:'npc' as const,text:answer}]});
  function apply(s:State,a:Action):State{
   if(a.type==='reset')return initial(a.difficulty,a.seed);
@@ -97,7 +102,8 @@ export function createEngine(w:World,c:CaseDefinition){
    if(!missingItems(s).includes(a.item))return s;
    const item=itemById[a.item],locations=itemSourceLocations(w,c,a.item,s.dossier.map(e=>e.id),e=>s[e]).sort((a,b)=>Number(b.city.id===s.city)-Number(a.city.id===s.city));
    const question=copy('Savez-vous où trouver : '+item.name.fr+' ?','Do you know where I can find: '+item.name.en+'?');
-   const answer=copy('Essaie ici : '+locations.map(x=>x.city.name.fr+' — '+x.place.name.fr+' ('+x.prop.name.fr+')').join(' ; ')+'.','Try here: '+locations.map(x=>x.city.name.en+' — '+x.place.name.en+' ('+x.prop.name.en+')').join('; ')+'.');
+   const intro=directionReply(wNpc,a.item,locations.some(l=>l.city.id===s.city));
+   const answer=copy(intro.fr+' '+locations.map(x=>x.city.name.fr+' — '+x.place.name.fr+' ('+x.prop.name.fr+')').join(' ; ')+'.',intro.en+' '+locations.map(x=>x.city.name.en+' — '+x.place.name.en+' ('+x.prop.name.en+')').join('; ')+'.');
    return record({...s,messages:append(s,npc,question,answer)},answer,0);
   }
   if(a.type==='gift'){
@@ -137,7 +143,13 @@ export function createEngine(w:World,c:CaseDefinition){
   const q=availableChoices(s).find(x=>a.type==='talk'?x.id===a.id&&!x.confrontWith&&!x.task:a.type==='help'?x.id===a.id&&!!x.task:x.confrontWith?.includes(a.clue));
   const witness=presented&&w.residents.find(n=>n.id===presented.source);
   const challenge=presented?(witness?copy('J’ai un témoignage de '+witness.name.fr+' : « '+presented.text.fr+' » Qu’en dites-vous ?','I have a statement from '+witness.name.en+': “'+presented.text.en+'” What do you say?'):copy('Regardez cet indice : '+presented.text.fr+' Qu’en dites-vous ?','Look at this clue: '+presented.text.en+' What do you say?')):undefined;
-  if(a.type==='confront'&&!q){const response=objectionReply(wNpc,(s.messages[npc]||[]).filter(m=>m.speaker==='detective'&&(m.text.en.startsWith('I have a statement')||m.text.en.startsWith('Look at this clue'))).length);return record({...s,messages:append(s,npc,challenge!,response)},response,0);}
+  if(a.type==='confront'&&!q){
+   const matching= c.dialogues[npc]?.find(r=>r.confrontWith?.includes(a.clue)&&!s.asked[npc]?.includes(r.id));
+   const missing=matching?.requiresClues?.filter(id=>!hasClues(s,[id]))||[];
+   const local=availableChoices(s).find(r=>missing.includes(dialogueId(npc,r.id))&&!r.task&&!r.confrontWith&&!r.gift);
+   const response=local?copy('Avant de répondre à cet indice, laisse-moi expliquer ma version des faits. Demande-moi ce que j’ai fait.','Before I answer that clue, let me explain my side. Ask me what I did.'):matching?copy('Cet indice mérite une explication, mais il manque encore un élément pour tirer une conclusion.','That clue deserves an explanation, but one piece is still missing before we can draw a conclusion.'):objectionReply(wNpc,(s.messages[npc]||[]).filter(m=>m.speaker==='detective'&&(m.text.en.startsWith('I have a statement')||m.text.en.startsWith('Look at this clue'))).length);
+   return record({...s,messages:append(s,npc,challenge!,response)},response,0);
+  }
   if(!q)return s;
   if(a.type==='help'){
    const task=q.task!;if(!Array.isArray(a.items)||a.items.length!==task.items.length||new Set(a.items).size!==task.items.length||!task.items.every(id=>a.items.includes(id)&&quantity(s.bag,id)))return record(s,copy('Essaie une autre combinaison. Tes objets restent dans le sac.','Try another combination. Your items stay in the bag.'),0);

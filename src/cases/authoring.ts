@@ -11,6 +11,7 @@ type DeductionStep=StepBase&{deduction:true;roster:string;candidates:{resident:s
 export type Step=SearchStep|TalkStep|DeductionStep;
 type Header=Omit<CaseDefinition,'dialogues'|'searches'|'trailHints'|'arrestClues'|'opening'|'elimination'|'parallelLeads'|'hints'|'safeInventory'|'requirements'|'arrestEvidence'>&{opening:NonNullable<CaseDefinition['opening']>;arrest:string;parallel?:{opening:string;title:Copy;leads:{key:string;label:Copy}[]};photo?:boolean};
 export const document=(title:Copy,...lines:Copy[]):Omit<ClueSpec,'title'>=>({kind:'proof',visual:'document',artifact:{type:'document',title,lines:lines.map(text=>({text}))}});
+export const documentForm=(style:Extract<NonNullable<ClueSpec['artifact']>,{type:'document'}>['style'],title:Copy,...lines:Copy[]):Omit<ClueSpec,'title'>=>({kind:'proof',visual:'document',artifact:{type:'document',style,title,lines:lines.map(text=>({text}))}});
 export function authoredTrail({arrest,parallel,photo,...header}:Header,steps:Step[]):CaseDefinition{
  const ids=new Map<string,string>([['brief',header.opening.id]]);
  for(const s of steps){if(ids.has(s.key))throw new Error('Duplicate authored step '+s.key);ids.set(s.key,'prop' in s?searchId(s.prop):'npc' in s?dialogueId(s.npc,s.key):'deduction:'+header.id);}
