@@ -1,19 +1,20 @@
 import {eliminationProgress} from './elimination';
 import type {World} from '../world/model';
 import type {CaseDefinition,Difficulty,Evidence} from './model';
-import {createEngine,type State,type Action} from '../engine/game';
-import {collection} from '../engine/inventory';
+import {createEngine,searchUnlocked,type State,type Action} from '../engine/game';
+import {collectionAvailable,itemSourceLocations} from '../engine/inventory';
 import {auditPacing} from './pacingAudit';
 import {inspectCase,type Issue} from './inspector';
 export type SolveResult={status:'solved'|'unsolvable'|'limit';visited:number;actions:Action[];turns:number|null};
 const evidence:Evidence[]=['photo','witness','treasure'];
 // Resource-independent search: only monotonic evidence actions, never gifts or trust gates.
 // A previously executed action remains safe because its evidence cannot be removed.
-export function solveCase(w:World,c:CaseDefinition,difficulty:Difficulty,seed=1,maxStates=20000):SolveResult{
+export type SolveOptions={deferUntil?:{entry:string;until:string}[]};
+export function solveCase(w:World,c:CaseDefinition,difficulty:Difficulty,seed=1,maxStates=20000,options:SolveOptions={}):SolveResult{
  // Travel is direct and free of prerequisites in the current reducer. Only places with
  // case evidence, case dialogue or the culprit can advance the monotonic search.
  const relevantPlaces=w.places.filter(p=>p.residents.some(id=>id===c.culprit||Object.hasOwn(c.dialogues,id))||w.props.some(o=>o.place===p.id&&Object.hasOwn(c.searches,o.id)));
- if(c.opening)return solveTrail(w,c,difficulty,seed,maxStates);
+ if(c.opening)return solveTrail(w,c,difficulty,seed,maxStates,options);
  const relevantCities=new Set([c.startCity,...relevantPlaces.map(p=>p.city)]);
  const e=createEngine(w,c),initial=e.initial(difficulty,seed);
  const start:State={...initial,bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
@@ -53,17 +54,18 @@ export function validateCase(w:World,c:CaseDefinition,seed=1,maxStates=20000):Va
 }
 
 // Trail actions only add discoveries. The proof path never relies on a consumable or trust score.
-function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,maxStates:number):SolveResult{
+function solveTrail(w:World,c:CaseDefinition,difficulty:Difficulty,seed:number,maxStates:number,options:SolveOptions):SolveResult{
  const e=createEngine(w,c);let s:State={...e.initial(difficulty,seed),bag:{},trust:Object.fromEntries(w.residents.map(n=>[n.id,-3]))};
  const actions:Action[]=[];const done=(id:string)=>s.dossier.some(x=>x.id===id),has=(ids:string[]=[])=>ids.every(done);
+ const allowed=(id:string)=>!(options.deferUntil||[]).some(rule=>rule.entry===id&&!done(rule.until));
  const act=(a:Action)=>{const n=e.reduce(s,a);if(n===s)return false;s=n;actions.push(a);return true};
  const go=(place:string,npc?:string)=>{const p=w.places.find(x=>x.id===place)!;if(s.city!==p.city)act({type:'travel',city:p.city});if(s.place!==place)act({type:'visit',place});if(npc&&s.npc!==npc)act({type:'selectNpc',npc})};
- const obtain=(id:string)=>{if(s.bag[id])return true;const eligible=w.props.filter(p=>collection(w,c,p)?.itemId===id&&(!c.searches[p.id]||has(c.searches[p.id].requiresClues)));const prop=eligible.find(p=>c.itemSources?.[p.id]===id)||eligible[0];if(!prop)return false;go(prop.place);act({type:'search',id:prop.id});act({type:'collect',id:prop.id});return !!s.bag[id]};
+ const obtain=(id:string)=>{if(s.bag[id])return true;const eligible=itemSourceLocations(w,c,id,s.dossier.map(e=>e.id),ev=>s[ev]).filter(({prop})=>allowed('search:'+prop.id)&&collectionAvailable(w,c,prop,s.bag,s.collected));const source=eligible.find(({prop})=>c.itemSources?.[prop.id]===id)||eligible[0];if(!source)return false;go(source.place.id);act({type:'search',id:source.prop.id});act({type:'collect',id:source.prop.id});return !!s.bag[id]};
  for(let pass=0;pass<maxStates;pass++){
   const previous=s.dossier.length+s.verified.length;
-  for(const [id,r] of Object.entries(c.searches))if(!s.searched.includes(id)&&has(r.requiresClues)){go(w.props.find(x=>x.id===id)!.place);act({type:'search',id})}
+  for(const [id,r] of Object.entries(c.searches))if(!s.searched.includes(id)&&allowed('search:'+id)&&searchUnlocked(s,r)){go(w.props.find(x=>x.id===id)!.place);act({type:'search',id})}
   for(const [npc,rules] of Object.entries(c.dialogues))for(const q of rules){
-   if(s.asked[npc].includes(q.id)||(!q.clue&&!q.grants)||q.minTrust!==undefined||!has(q.requiresClues)||q.requires&&!s[q.requires])continue;
+   if(!allowed('talk:'+npc+':'+q.id)||s.asked[npc].includes(q.id)||(!q.clue&&!q.grants)||q.minTrust!==undefined||!has(q.requiresClues)||q.requires&&!s[q.requires])continue;
    const clue=q.confrontWith?.find(done);if(q.confrontWith&&!clue)continue;
    if(q.requiresItem&&!s.bag[q.requiresItem])continue;
    if(q.gift&&(!c.safeInventory||![...Object.values(c.dialogues).flat(),...Object.values(c.searches)].some(r=>r.requiresClues?.includes('talk:'+npc+':'+q.id))&&!q.grants||!obtain(q.gift)))continue;
