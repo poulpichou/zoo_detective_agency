@@ -1,4 +1,5 @@
 # Investigation trail — release history and clue vocabulary (P3.41–P3.46)
+**Historical reference, not current requirements.** For current rules see [gameplay.md](gameplay.md), [case_authoring.md](case_authoring.md), [case_review.md](case_review.md) and [case_review_log.md](case_review_log.md). Automated PASS is not semantic review or a family playtest.
 Current authoritative rules: [gameplay.md](gameplay.md); proposed next work: [roadmap.md](../project/roadmap.md). The sections below retain the pilot design and milestone history; later revisions override early notes.
 
 Original P3.41 direction: a mixture of logical deduction and treasure hunt, for children who may not read fluently yet. The aim is to discover a network of clues, places and people, not simply to eliminate a predetermined suspect list. At that milestone the design superseded earlier gameplay assumptions; keep the prior engine and old cases playable.

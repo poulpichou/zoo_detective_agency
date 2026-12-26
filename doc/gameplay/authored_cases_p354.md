@@ -1,4 +1,5 @@
 # P3.54 — five authored family cases
+**Historical reference, not current requirements.** For current rules see [gameplay.md](gameplay.md), [case_authoring.md](case_authoring.md), [case_review.md](case_review.md) and [case_review_log.md](case_review_log.md). Automated PASS is not semantic review or a family playtest.
 Development-only notes; spoilers below. The family requested five long, funny and varied cases and Golden Hat on 2026-12-21. The existing six selectable cases are retained; new IDs are stable. All dialogue, titles, hints, artifacts and endings are authored in FR/EN. No in-game LLM, no additional city assets, no changes to legacy seeded treasure pools. New Hat artwork pending visual review; P3.53 transparent artwork approved.
 | ID / title | Treasure | Playable cities | Discoveries (excluding briefing/arrest) | Solver turns J/E |
 |---|---|---|---:|---:|

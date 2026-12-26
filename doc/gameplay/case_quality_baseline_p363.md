@@ -1,4 +1,5 @@
 # ZDA case quality — developer report
+**Historical reference, not current requirements.** For current rules see [gameplay.md](gameplay.md), [case_authoring.md](case_authoring.md), [case_review.md](case_review.md) and [case_review_log.md](case_review_log.md). Automated PASS is not semantic review or a family playtest.
 
 Tested routes, not shortest travel or wall-clock time. Review findings are advisory.
 
