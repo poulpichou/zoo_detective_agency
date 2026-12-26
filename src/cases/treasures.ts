@@ -16,7 +16,7 @@ export const missionTreasuresV6=[
  treasure('Golden Book','golden-book','Une édition dorée de Genius Raccoon, avec sa couverture en relief.','A golden edition of Genius Raccoon with an embossed cover.'),
  treasure('Golden Serum','golden-serum','Un élégant flacon de sérum entièrement doré.','An elegant all-gold serum bottle.'),
  treasure('Golden Egg','golden-egg','Un œuf de dragon précieux, doré et orné de pois de tailles variées.','A precious golden dragon egg decorated with dots of different sizes.'),
- treasure('Golden Dinosaur Transformer','golden-dinosaur-transformer','Le Dino Transformer Thor, une invention mécanique dorée.','Thor the Dino Transformer, a golden mechanical invention.'),
+ treasure('Golden Dinosaur Transformer','golden-dinosaur-transformer','Un dinosaure transformable, une invention mécanique dorée.','A transformable dinosaur, a golden mechanical invention.'),
  treasure('Golden Knight Bear','golden-knight-bear','Un ours chevalier archer sculpté dans l’or.','A golden sculpture of a knight bear archer.')
 ] as const;
 // Authored catalogue may grow without changing the frozen ZDA5/ZDA6 seed pools.

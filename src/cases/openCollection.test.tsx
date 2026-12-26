@@ -17,15 +17,16 @@ function play(c:typeof goldenThorCase){
  const search=(id:string)=>{visit(world.props.find(p=>p.id===id)!.place);act({type:'search',id})};
  return {e,act,visit,talk,search,state:()=>s};
 }
-test('Thor: early alibis persist, roster resolves automatically, no return to design office required',()=>{
+test('Dinosaur Transformer: specific alibis need context; optional facts can be collected before the roster',()=>{
  const p=play(goldenThorCase),cat=dossierCatalog(world,goldenThorCase),id=dialogueId('ore-sorting-snake','foundry_alibi');
- p.talk('ore-sorting-snake','foundry_alibi');p.talk('crystal-gecko','machinist_alibi');
- expect(potentialClue(cat,p.state().dossier,id)).toBe(true);
- expect(renderToStaticMarkup(<CaseFile state={p.state()} lang="en" atLocation onAction={()=>{}} onRegister={()=>{}}/>)).toContain('Potential');
- p.search('toyforge-design-office-blueprint');expect(p.state().dossier.some(e=>e.id===goldenThorCase.elimination!.conclusion.id)).toBe(true);
- expect(potentialClue(cat,p.state().dossier,id)).toBe(false);
+ p.talk('ore-sorting-snake','foundry_alibi');p.talk('crystal-gecko','machinist_alibi');expect(p.state().dossier.some(e=>e.id===id)).toBe(false);
+ p.search('toyforge-assembly-workshop-prototype');expect(potentialClue(cat,p.state().dossier,searchId('toyforge-assembly-workshop-prototype'))).toBe(true);
+ p.search('toyforge-design-office-blueprint');p.talk('ore-sorting-snake','foundry_alibi');expect(p.state().dossier.some(e=>e.id===id)).toBe(false);
+ p.talk('salamander-foundry-worker','foundry');p.talk('ore-sorting-snake','foundry_alibi');p.talk('lizard-component-machinist','machinist');p.talk('crystal-gecko','machinist_alibi');expect(p.state().dossier.some(e=>e.id===goldenThorCase.elimination!.conclusion.id)).toBe(true);
  p.talk('armadillo-assembler','alibi');p.act({type:'confront',clue:goldenThorCase.elimination!.conclusion.id});
- expect(searchUnlocked(p.state(),goldenThorCase.searches['toyforge-assembly-workshop-finished'])).toBe(true);
+ expect(searchUnlocked(p.state(),goldenThorCase.searches['toyforge-assembly-workshop-finished'])).toBe(false);
+ p.search('toyforge-component-workshop-gears');p.act({type:'collect',id:'toyforge-component-workshop-gears'});p.search('iron-mine-mining-equipment-stall-rope');p.act({type:'collect',id:'iron-mine-mining-equipment-stall-rope'});
+ p.visit('toyforge-assembly-workshop','armadillo-assembler');p.act({type:'help',id:'repair',items:['gear','rope']});
  p.search('toyforge-assembly-workshop-finished');p.act({type:'accuse',suspect:'armadillo-assembler',justification:'confession'});expect(p.e.won(p.state())).toBe(true);
  expect(p.state().dossier.some(e=>e.id===searchId('toyforge-design-office-helmets'))).toBe(false);
 });

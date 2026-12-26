@@ -34,3 +34,11 @@ export function clueArtifact(w:World,c:CaseDefinition,entry:DossierEntry|undefin
 
 // Recomputed from the current definition, so old saves need no migration.
 export function potentialClue(catalog:readonly DossierEntry[],entries:readonly DossierEntry[],id:string){const waits=catalog.find(e=>e.id===id)?.potentialUntil;return !usedClues(entries).has(id)&&!!(catalog.find(e=>e.id===id)?.noteOnly||waits?.some(dep=>!entries.some(e=>e.id===dep)));}
+
+// Presentation only: the same immutable facts power confrontations, saves and mission progression.
+export const collectedInformation=(c:CaseDefinition,entries:readonly DossierEntry[])=>entries.filter(e=>e.id!==c.opening?.id&&e.id!==c.elimination?.conclusion.id&&e.evidence!=='treasure');
+export function notebookEntries(w:World,c:CaseDefinition,entries:readonly DossierEntry[]){
+ const catalogue=dossierCatalog(w,c),missionIds=c.trailHints?new Set(c.trailHints.map(h=>h.entry)):null;
+ return entries.filter(e=>!potentialClue(catalogue,entries,e.id)&&(e.id===c.opening?.id||e.id===c.elimination?.conclusion.id||!missionIds||missionIds.has(e.id)));
+}
+export const informationSymbol=(e:DossierEntry)=>({trace:'🪶',document:'📜',photo:'📷',confession:'💬',motive:'💭',object:'🏆'}[e.visual as Visual]||({geography:'🧭',identity:'👤',time:'🕰️',location:'📍',proof:'🔎',social:'💬'}[e.kind]));

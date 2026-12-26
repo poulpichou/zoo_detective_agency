@@ -1,10 +1,13 @@
-# Roadmap — consolidated through P3.60 (2026-12-25)
-Current code release: P3.60. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
+# Roadmap — consolidated through P3.61 (2026-12-26)
+Current code release: P3.61. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
 ## Completed foundation
 - P1–P2: Snowflake pilot, data-driven world and case model, bilingual deterministic engine, inventory, NPC profiles/trust, save/resume, legacy seeded generator and Inspector/Solver.
 - P3.1–P3.15: 19 playable cities, 101 locations, 86 residents and 290 props in current runtime, free exploration, map interaction, local links, personal screens and local narration, mobile PWA/private preview.
 - P3.16–P3.40: 2.5D experiments then modular 3D atlas with 35 destinations across 10 regions, textured terrain and modular city models, camera/orbit/visibility and mobile performance budget. Existing approved 2D scenes remain; provisional cities on map are not all explorable. Freeze large map changes during gameplay work except fixes/reviewed refinements.
 - P3.41–P3.45: four authored multi-city trails plus original and legacy generated cases; visual documents/trace/silhouette, contextual dialogue and confrontation, static encyclopedia, safe inventory, crafting/repair/food missions, lucidity hint, briefing, immediate victory, Junior guidance, chronological compact notebook and independent travel diary. Family first/second test feedback incorporated; P3.45 164 automated tests, build and PWA verifier passed.
+## P3.61 — Contextual pacing and story audit
+Separate mission progress (notebook) from collected facts (backpack). Supersede the broad early-collection target: context, natural questions and no excessive shortcut are mandatory review criteria. Golden Dinosaur Transformer is the first pacing-audited reference case, with independent contextual alibis and a final repair. Developer-only `case:inspect` includes shortest abstract routes, early availability warnings and `--graph` Mermaid export; actual reducer solver remains authoritative for playable routes. See [case_authoring.md](../gameplay/case_authoring.md). Next: family retest the revised Transformer, audit the remaining authored cases without automatically rewriting them, and review mission graphs for future cases. Existing saves and case IDs stay compatible.
+
 ## Next — small testable milestones
 | Priority | Proposed deliverable | Acceptance |
 |---|---|---|

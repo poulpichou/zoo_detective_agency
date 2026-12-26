@@ -3,6 +3,7 @@ import type {World} from '../world/model';
 import type {CaseDefinition,Difficulty,Evidence} from './model';
 import {createEngine,type State,type Action} from '../engine/game';
 import {collection} from '../engine/inventory';
+import {auditPacing} from './pacingAudit';
 import {inspectCase,type Issue} from './inspector';
 export type SolveResult={status:'solved'|'unsolvable'|'limit';visited:number;actions:Action[];turns:number|null};
 const evidence:Evidence[]=['photo','witness','treasure'];
@@ -47,6 +48,7 @@ export function validateCase(w:World,c:CaseDefinition,seed=1,maxStates=20000):Va
   if(c.opening&&r.turns!==null&&r.turns>c.budgets[d])issues.push({severity:'error',code:'trail-budget',detail:d});
   if(r.status!=='solved')issues.push({severity:'error',code:r.status==='limit'?'solver-limit':'no-recovery-path',detail:d});
  }
+ if(c.pacing&&!issues.some(i=>i.severity==='error'))for(const issue of auditPacing(w,c).issues)issues.push({...issue,severity:'error'});
  return {ok:!issues.some(i=>i.severity==='error'),issues,solutions};
 }
 
