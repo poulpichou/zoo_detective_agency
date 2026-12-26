@@ -94,3 +94,6 @@ An existing document can be inspected on the first visit; a witness can describe
 
 ## P3.61 — Current investigation balance
 The backpack has Items and Collected information tabs; facts are persistent, not consumable physical items. The notebook keeps the briefing and mission trail; optional/context-pending information can still be consulted and later used in dialogue. A mission may need several discoveries, and early facts are not automatic mission completion. Use the case authoring checklist and inspect shortest routes before release. The Golden Dinosaur Transformer retains its stable legacy ID; its specific witness questions require context, the two alibi branches remain independent, and protected recovery now requires a repair. The name Thor is internal/historical only.
+
+## P3.62 — Notebook navigation
+The right page presents only the selected left-side entry. The briefing contains case-wide objective status; an active elimination or parallel mission gets a separate row. No permanent global cards above an individual clue. Specific early dialogues and shortcut gates in five older authored cases were reviewed; see project status.

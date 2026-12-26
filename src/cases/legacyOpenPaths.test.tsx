@@ -26,23 +26,25 @@ function play(c:CaseDefinition,d:'junior'|'expert'){
  return {e,act,go,visitNpc,talk,inspect,obtain,help,confront,finish,s:()=>s,has:(id:string)=>s.dossier.some(x=>x.id===id)};
 }
 for(const d of ['junior','expert'] as const){
- test('Pickle trail: inventor and warehouse first, no forced visit to Maggie or Snowflake ('+d+')',()=>{
-  const p=play(trailCase,d);p.inspect('tropico-workshop-plans');p.talk('monkey-bolt','alibi');p.confront('monkey-bolt','search:tropico-workshop-plans');expect(p.has('talk:monkey-bolt:admit')).toBe(true);
-  p.inspect('tropico-warehouse-ledger');p.talk('banana-bob','alibi');p.confront('banana-bob','search:tropico-warehouse-ledger');
-  expect(p.e.hint(p.s()).en).not.toMatch(/Snowflake|Maggie/);p.finish('tropico-workshop-banana-machine');expect(p.has('search:bench')).toBe(false);expect(p.has('talk:maggie-wings:admit')).toBe(false);
+ test('Pickle trail: early records persist but confession needs the shipment context ('+d+')',()=>{
+  const p=play(trailCase,d);p.inspect('tropico-workshop-plans');p.talk('monkey-bolt','alibi');expect(p.s().photo).toBe(false);p.inspect('tropico-warehouse-ledger');p.inspect('music-wings');
+  p.talk('banana-bob','alibi');p.confront('banana-bob','search:tropico-warehouse-ledger');expect(p.s().witness).toBe(false);
+  p.inspect('bench');p.talk('maggie-wings','alibi');p.confront('maggie-wings','search:music-wings');p.talk('banana-bob','alibi');p.confront('banana-bob','search:tropico-warehouse-ledger');p.talk('monkey-bolt','alibi');p.inspect('tropico-workshop-plans');p.confront('monkey-bolt','search:tropico-workshop-plans');p.finish('tropico-workshop-banana-machine');
  });
- test('Banana: honest witness before photograph; register and booking optional ('+d+')',()=>{
-  const p=play(goldenBananaCase,d);p.talk('sir-longlegs','sighting');expect(p.s().witness).toBe(true);expect(potentialClue(dossierCatalog(world,goldenBananaCase),p.s().dossier,'talk:sir-longlegs:sighting')).toBe(true);
-  p.confront('maestro-peacock','talk:sir-longlegs:sighting');expect(p.s().feedback?.en).toContain('explain my side');p.talk('maestro-peacock','alibi');p.confront('maestro-peacock','talk:sir-longlegs:sighting');p.inspect('tropico-warehouse-ledger');p.finish('music-balconies');expect(p.has('search:music-registration')).toBe(false);expect(p.has('search:music-ticket-booth')).toBe(false);
+ test('Banana: records can precede the picture, but the specific witness interview needs context ('+d+')',()=>{
+  const p=play(goldenBananaCase,d);p.talk('sir-longlegs','sighting');expect(p.s().witness).toBe(false);p.inspect('music-registration');p.inspect('tropico-warehouse-scale');expect(potentialClue(dossierCatalog(world,goldenBananaCase),p.s().dossier,'search:music-registration')).toBe(true);
+  p.inspect('tropico-warehouse-ledger');p.talk('sir-longlegs','sighting');expect(p.s().witness).toBe(true);p.talk('maestro-peacock','alibi');p.confront('maestro-peacock','talk:sir-longlegs:sighting');expect(p.has('talk:maestro-peacock:admit')).toBe(false);
+  p.inspect('music-ticket-booth');p.talk('melody','rehearsal');p.inspect('music-music');p.confront('maestro-peacock','search:music-music');p.finish('music-balconies');
  });
- test('Corn: cook first, without reading the anonymous note or finding architect ('+d+')',()=>{
-  const p=play(stoneCornCase,d);expect(p.e.missingItems(p.s())).toEqual([]);p.talk('bearstone-sacred_cook','request');p.help('bearstone-sacred_cook','soup',['bread','mushroom']);expect(p.s().witness).toBe(true);
-  expect(p.e.hint(p.s()).en).toMatch(/Grand Oracle/);p.talk('bearstone-grand_oracle','alibi');p.confront('bearstone-grand_oracle','talk:bearstone-sacred_cook:soup');p.finish('pilgrim-village-circle-of-five-statues');expect(p.has('search:acropolis-temple-of-the-sun-altar')).toBe(false);
+ test('Corn: generic ledger early, cook needs the anonymous crate route ('+d+')',()=>{
+  const p=play(stoneCornCase,d);p.inspect('stoneworks-architects-pavilion-plan');p.talk('bearstone-sacred_cook','request');p.help('bearstone-sacred_cook','soup',['bread','mushroom']);expect(p.s().witness).toBe(false);
+  p.inspect('acropolis-temple-of-the-sun-altar');p.talk('bearstone-architect','read');p.talk('bearstone-crane_mechanic','load');p.talk('bearstone-sacred_cook','request');p.help('bearstone-sacred_cook','soup',['bread','mushroom']);expect(p.s().witness).toBe(true);
+  p.talk('bearstone-grand_oracle','alibi');p.confront('bearstone-grand_oracle','talk:bearstone-sacred_cook:soup');p.finish('pilgrim-village-circle-of-five-statues');
  });
- test('Wrong Notes: Maggie first, secret club still needs musical pass and gift ('+d+')',()=>{
-  const p=play(harmonicaCase,d);expect(p.e.missingItems(p.s())).toEqual([]);p.talk('pirate-tavern_keeper','invite');expect(p.s().witness).toBe(false);
-  p.talk('maggie-wings','request');expect(p.e.missingItems(p.s())).toContain('harmonica');p.help('maggie-wings','craft',['harmonica','feather']);expect(p.s().bag['flying-harmonica']).toBe(1);
-  p.talk('pirate-tavern_keeper','request');p.obtain('pineapple');p.talk('pirate-tavern_keeper','juice');p.talk('pirate-tavern_keeper','invite');p.talk('pirate-captain','alibi');p.confront('pirate-captain','talk:pirate-tavern_keeper:invite');p.finish('pirate-ship-captains-cabin-map');expect(p.has('talk:finn-highstep:repair')).toBe(false);
+ test('Wrong Notes: club introduction requires Finn, craft, gift and corroboration ('+d+')',()=>{
+  const p=play(harmonicaCase,d);p.talk('maggie-wings','request');p.help('maggie-wings','craft',['harmonica','feather']);expect(p.s().bag['flying-harmonica']).toBeUndefined();
+  p.help('finn-highstep','repair',['thread','needle','scissors']);p.talk('maggie-wings','request');p.help('maggie-wings','craft',['harmonica','feather']);expect(p.s().bag['flying-harmonica']).toBe(1);
+  p.talk('pirate-tavern_keeper','request');p.obtain('pineapple');p.talk('pirate-tavern_keeper','juice');p.talk('pirate-tavern_keeper','invite');p.talk('pirate-captain','alibi');p.confront('pirate-captain','talk:pirate-tavern_keeper:invite');expect(p.has('talk:pirate-captain:admit')).toBe(false);p.talk('pirate-lookout','gulls');p.confront('pirate-captain','talk:pirate-tavern_keeper:invite');p.finish('pirate-ship-captains-cabin-map');
  });
 }
 test('six reusable document forms retain bilingual text and original pickle photo has a reconstructed subject',()=>{

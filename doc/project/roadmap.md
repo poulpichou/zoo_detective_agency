@@ -1,5 +1,5 @@
-# Roadmap — consolidated through P3.61 (2026-12-26)
-Current code release: P3.61. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
+# Roadmap — consolidated through P3.62 (2026-12-26)
+Current code release: P3.62. This roadmap proposes sequence, not approved scope or fixed release numbers/dates. Family feedback overrides it. See [gameplay.md](../gameplay/gameplay.md) for current rules, [handoff.md](handoff.md) for restart instructions and [project_status.md](project_status.md) for release history.
 ## Completed foundation
 - P1–P2: Snowflake pilot, data-driven world and case model, bilingual deterministic engine, inventory, NPC profiles/trust, save/resume, legacy seeded generator and Inspector/Solver.
 - P3.1–P3.15: 19 playable cities, 101 locations, 86 residents and 290 props in current runtime, free exploration, map interaction, local links, personal screens and local narration, mobile PWA/private preview.
@@ -47,3 +47,6 @@ P3.58: public Pages deployment and second phone install confirmed by family. Res
 
 ### P3.60 checkpoint
 The older fixed cases now permit coherent alternative collection routes and skip superseded directions. Six document template styles are implemented; validate their phone rendering and add richer evidence illustrations only when a case genuinely benefits. Next: family retest across several cases, especially alternate routes, clarity of Junior prompts, and audio; then authored storytelling proposals with varied mission structures and humor. 
+
+## P3.62 — Notebook pages and short case revisions
+The briefing owns global objectives; elimination and parallel summaries each have their own selectable notebook row, shown only on that page. The five short authored trails now have contextual prerequisites and audit thresholds: Golden Pickle trail 11, Wrong Notes 8 (plus two assembly tasks and a gift), Five Guardians 9, Golden Banana 10, Golden Book 12 minimum discoveries in both modes. Original Golden Pickle stays a short introduction. Fixed IDs and collected facts are preserved; existing in-progress games may require newly meaningful prerequisites. Retest on phone with fresh investigations.
