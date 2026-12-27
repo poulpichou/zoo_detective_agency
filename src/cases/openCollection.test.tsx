@@ -3,6 +3,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {world} from '../world/content';
 import {goldenThorCase} from './goldenThor';
 import {goldenFishyCase} from './goldenFishy';
+import {goldenHatCase} from './goldenHat';
 import {goldenEggCase} from './goldenEgg';
 import {goldenPickle} from './goldenPickle';
 import {createEngine,searchUnlocked,type Action} from '../engine/game';
@@ -18,6 +19,7 @@ function play(c:typeof goldenThorCase){
  return {e,act,visit,talk,search,state:()=>s};
 }
 test('Dinosaur Transformer: specific alibis need context; optional facts can be collected before the roster',()=>{
+ expect(goldenThorCase.title.en).toBe('Golden Dinosaur Transformer');expect(goldenThorCase.title.fr).toBe('Golden Dinosaur Transformer');
  const p=play(goldenThorCase),cat=dossierCatalog(world,goldenThorCase),id=dialogueId('ore-sorting-snake','foundry_alibi');
  p.talk('ore-sorting-snake','foundry_alibi');p.talk('crystal-gecko','machinist_alibi');expect(p.state().dossier.some(e=>e.id===id)).toBe(false);
  p.search('toyforge-assembly-workshop-prototype');expect(potentialClue(cat,p.state().dossier,searchId('toyforge-assembly-workshop-prototype'))).toBe(true);
@@ -30,13 +32,27 @@ test('Dinosaur Transformer: specific alibis need context; optional facts can be 
  p.search('toyforge-assembly-workshop-finished');p.act({type:'accuse',suspect:'armadillo-assembler',justification:'confession'});expect(p.e.won(p.state())).toBe(true);
  expect(p.state().dossier.some(e=>e.id===searchId('toyforge-design-office-helmets'))).toBe(false);
 });
-test('Fishy: early receipt and denial, missing rope directions from another NPC, nest remains locked',()=>{
+test('Fishy: exact lot questions require context, early nursery sign and advance repair directions are retained',()=>{
  const p=play(goldenFishyCase);
- p.search('pirate-village-shipyard-hull');p.talk('pirate-cargo_handler','denial');p.act({type:'confront',clue:searchId('pirate-village-shipyard-hull')});
+ p.talk('pirate-cartographer','chart');p.talk('pirate-shipwright','weight');p.search('pirate-village-shipyard-hull');p.talk('pirate-cargo_handler','denial');
+ expect(p.state().dossier).toHaveLength(1);
+ p.search('turtle-bay-turtle-nursery-sign');expect(p.state().dossier.some(e=>e.id===searchId('turtle-bay-turtle-nursery-sign'))).toBe(true);
+ p.search('pirate-village-treasure-map-club-model');p.talk('pirate-cartographer','chart');p.search('pirate-village-cartographer-globe');p.talk('pirate-shipwright','weight');p.search('pirate-village-shipyard-hull');
+ expect(p.state().dossier.find(e=>e.id===searchId('pirate-village-shipyard-hull'))?.text.en).toMatch(/plank and rope.*Shipyard and Chandlery/);
+ p.talk('pirate-cargo_handler','denial');p.act({type:'confront',clue:searchId('pirate-village-shipyard-hull')});
  p.talk('pirate-boat_keeper','request');expect(p.e.missingItems(p.state())).toContain('rope');
  p.visit(world.places.find(x=>x.residents.includes('pirate-cartographer'))!.id,'pirate-cartographer');p.act({type:'whereItem',item:'rope'});
  expect(p.state().feedback?.en).toMatch(/Pirate Village.*Chandlery/i);
  expect(searchUnlocked(p.state(),goldenFishyCase.searches['turtle-bay-turtle-nursery-nest'])).toBe(false);
+});
+test('Hat: generic early sources persist but named photo and caretaker questions require their own context',()=>{
+ const p=play(goldenHatCase);
+ p.talk('percy-press','report');p.talk('morris','morris');p.talk('pip','alibi');expect(p.state().dossier).toHaveLength(1);
+ p.search('district-bridge-newspapers');p.talk('percy-press','report');expect(p.state().photo).toBe(true);
+ p.search('bag');p.talk('timus','timus');p.talk('morris','morris');expect(p.state().witness).toBe(true);
+ p.talk('pip','alibi');expect(p.state().dossier.some(e=>e.id===dialogueId('pip','alibi'))).toBe(false);
+ p.search('bench');p.talk('pip','alibi');expect(p.state().dossier.some(e=>e.id===dialogueId('pip','alibi'))).toBe(true);
+ expect(searchUnlocked(p.state(),goldenHatCase.searches.scarf)).toBe(false);
 });
 test('Egg: workshop plans exist from the start and the return tag names banana warehouse',()=>{
  const p=play(goldenEggCase);p.search('tropico-workshop-plans');expect(p.state().dossier.some(x=>x.id===searchId('tropico-workshop-plans'))).toBe(true);
