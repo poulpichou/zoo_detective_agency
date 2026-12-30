@@ -15,7 +15,7 @@ Runtime integration pending: the current repository was not accessible. This pac
 - Compass Works: overly complicated watches, multiple-needle compasses (north and home), telescope calibration, giant impossible clock. Preserve layout of the final hall.
 - Museum: comparative anatomy, T. rex tiny-arm hypotheses, mammoth tusk theories, fossils and ammonite pastry joke, triceratops, mezzanine and fossil restoration. The final workshop is cropped right with a solid wall and no mammoth.
 - Quiet Rock: keep approved overview as future art; mark Coming soon/Bientôt disponible and disable entry and scenario destinations until its scenes are made. No monks generated yet.
-- Character concept sheets are awaiting user approval and clean cutouts; they are not runtime sprites.
+- All 24 character designs are approved. The ringmistress is a female rabbit; the fox is an acrobat. Individual transparent lossless WebP sprites are provided, along with three concept sheets. Proposed scene assignments are in the release manifest; verify against existing runtime IDs.
 ## Runtime integration checklist
 - Map: map existing world IDs to manifest IDs; associate adjacent destinations without duplicating any existing Oasis Town/Dino Valley identities. Quiet Rock remains displayed but not visitable.
 - Wire city overviews, location hotspots, character positions and bilingual names. Exclude Quiet Rock from cases and travel destinations until completed.

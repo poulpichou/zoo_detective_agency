@@ -1,5 +1,5 @@
 {
-  "status": "art-ready; runtime integration pending",
+  "status": "approved art and individual sprites; runtime integration pending",
   "cities": [
     {
       "id": "piou-circus",
@@ -210,6 +210,344 @@
       },
       "overview": "public/assets/cities/quiet-rock.webp",
       "locations": []
+    }
+  ],
+  "characters": [
+    {
+      "id": "highland-cow-mechanic",
+      "role": {
+        "en": "Engine mechanic",
+        "fr": "Mécanicien"
+      },
+      "suggestedCity": "piou-circus",
+      "suggestedLocation": "engine-deck",
+      "image": "public/assets/characters/sand-world/highland-cow-mechanic.webp",
+      "dimensions": [
+        343,
+        448
+      ]
+    },
+    {
+      "id": "lemur-trapeze",
+      "role": {
+        "en": "Trapeze artist",
+        "fr": "Trapéziste"
+      },
+      "suggestedCity": "piou-circus",
+      "suggestedLocation": "acrobat-ship",
+      "image": "public/assets/characters/sand-world/lemur-trapeze.webp",
+      "dimensions": [
+        372,
+        448
+      ]
+    },
+    {
+      "id": "pelican-captain",
+      "role": {
+        "en": "Captain",
+        "fr": "Capitaine"
+      },
+      "suggestedCity": "piou-circus",
+      "suggestedLocation": "captains-bridge",
+      "image": "public/assets/characters/sand-world/pelican-captain.webp",
+      "dimensions": [
+        344,
+        452
+      ]
+    },
+    {
+      "id": "ringmaster-rabbit",
+      "role": {
+        "en": "Ringmistress",
+        "fr": "Maîtresse de cérémonie"
+      },
+      "suggestedCity": "grand-chapiteau",
+      "suggestedLocation": "ringmasters-office",
+      "image": "public/assets/characters/sand-world/ringmaster-rabbit.webp",
+      "dimensions": [
+        280,
+        461
+      ]
+    },
+    {
+      "id": "fox-acrobat",
+      "role": {
+        "en": "Acrobat",
+        "fr": "Acrobate"
+      },
+      "suggestedCity": "grand-chapiteau",
+      "suggestedLocation": "circus-ring",
+      "image": "public/assets/characters/sand-world/fox-acrobat.webp",
+      "dimensions": [
+        330,
+        444
+      ]
+    },
+    {
+      "id": "hippo-clown",
+      "role": {
+        "en": "Clown",
+        "fr": "Clown"
+      },
+      "suggestedCity": "grand-chapiteau",
+      "suggestedLocation": "circus-ring",
+      "image": "public/assets/characters/sand-world/hippo-clown.webp",
+      "dimensions": [
+        406,
+        453
+      ]
+    },
+    {
+      "id": "rabbit-magician",
+      "role": {
+        "en": "Magician",
+        "fr": "Magicien"
+      },
+      "suggestedCity": "grand-chapiteau",
+      "suggestedLocation": "magicians-workshop",
+      "image": "public/assets/characters/sand-world/rabbit-magician.webp",
+      "dimensions": [
+        269,
+        452
+      ]
+    },
+    {
+      "id": "owl-conductor",
+      "role": {
+        "en": "Conductor",
+        "fr": "Chef d’orchestre"
+      },
+      "suggestedCity": "grand-chapiteau",
+      "suggestedLocation": "orchestra",
+      "image": "public/assets/characters/sand-world/owl-conductor.webp",
+      "dimensions": [
+        350,
+        433
+      ]
+    },
+    {
+      "id": "bear-strongman",
+      "role": {
+        "en": "Strongman",
+        "fr": "Homme fort"
+      },
+      "suggestedCity": "grand-chapiteau",
+      "suggestedLocation": "dressing-room",
+      "image": "public/assets/characters/sand-world/bear-strongman.webp",
+      "dimensions": [
+        370,
+        454
+      ]
+    },
+    {
+      "id": "meerkat-happiness-scientist",
+      "role": {
+        "en": "Happiness scientist",
+        "fr": "Scientifique du bonheur"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "happiness-lab",
+      "image": "public/assets/characters/sand-world/meerkat-happiness-scientist.webp",
+      "dimensions": [
+        366,
+        439
+      ]
+    },
+    {
+      "id": "sparrow-telescope-scout",
+      "role": {
+        "en": "Telescope scout",
+        "fr": "Éclaireur"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "telescope-scout",
+      "image": "public/assets/characters/sand-world/sparrow-telescope-scout.webp",
+      "dimensions": [
+        376,
+        363
+      ]
+    },
+    {
+      "id": "fennec-pilot",
+      "role": {
+        "en": "Pilot",
+        "fr": "Pilote"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "fanfare-plane",
+      "image": "public/assets/characters/sand-world/fennec-pilot.webp",
+      "dimensions": [
+        315,
+        443
+      ]
+    },
+    {
+      "id": "capybara-mood-examiner",
+      "role": {
+        "en": "Mood examiner",
+        "fr": "Analyste des humeurs"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "happiness-lab",
+      "image": "public/assets/characters/sand-world/capybara-mood-examiner.webp",
+      "dimensions": [
+        327,
+        433
+      ]
+    },
+    {
+      "id": "red-panda-courier",
+      "role": {
+        "en": "Invitation courier",
+        "fr": "Courrier des invitations"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "invitation-airship",
+      "image": "public/assets/characters/sand-world/red-panda-courier.webp",
+      "dimensions": [
+        398,
+        444
+      ]
+    },
+    {
+      "id": "mouse-fanfare",
+      "role": {
+        "en": "Fanfare musician",
+        "fr": "Musicien de fanfare"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "fanfare-plane",
+      "image": "public/assets/characters/sand-world/mouse-fanfare.webp",
+      "dimensions": [
+        357,
+        446
+      ]
+    },
+    {
+      "id": "tortoise-balloon-technician",
+      "role": {
+        "en": "Balloon technician",
+        "fr": "Technicien de ballon"
+      },
+      "suggestedCity": "little-wings",
+      "suggestedLocation": "happiness-lab",
+      "image": "public/assets/characters/sand-world/tortoise-balloon-technician.webp",
+      "dimensions": [
+        344,
+        439
+      ]
+    },
+    {
+      "id": "fennec-cafe-owner",
+      "role": {
+        "en": "Café owner",
+        "fr": "Cafetière"
+      },
+      "suggestedCity": "belle-dune",
+      "suggestedLocation": "cafe",
+      "image": "public/assets/characters/sand-world/fennec-cafe-owner.webp",
+      "dimensions": [
+        324,
+        457
+      ]
+    },
+    {
+      "id": "rabbit-baker",
+      "role": {
+        "en": "Baker",
+        "fr": "Boulanger"
+      },
+      "suggestedCity": "belle-dune",
+      "suggestedLocation": "bakery",
+      "image": "public/assets/characters/sand-world/rabbit-baker.webp",
+      "dimensions": [
+        273,
+        455
+      ]
+    },
+    {
+      "id": "gazelle-painter",
+      "role": {
+        "en": "Painter",
+        "fr": "Artiste peintre"
+      },
+      "suggestedCity": "belle-dune",
+      "suggestedLocation": "artists-market",
+      "image": "public/assets/characters/sand-world/gazelle-painter.webp",
+      "dimensions": [
+        258,
+        456
+      ]
+    },
+    {
+      "id": "dromedary-news-seller",
+      "role": {
+        "en": "Newspaper seller",
+        "fr": "Vendeur de journaux"
+      },
+      "suggestedCity": "belle-dune",
+      "suggestedLocation": "airship-landing",
+      "image": "public/assets/characters/sand-world/dromedary-news-seller.webp",
+      "dimensions": [
+        256,
+        456
+      ]
+    },
+    {
+      "id": "meerkat-glassblower",
+      "role": {
+        "en": "Glassblower",
+        "fr": "Souffleur de verre"
+      },
+      "suggestedCity": "crystal-works",
+      "suggestedLocation": "glassblowing",
+      "image": "public/assets/characters/sand-world/meerkat-glassblower.webp",
+      "dimensions": [
+        322,
+        455
+      ]
+    },
+    {
+      "id": "mouse-clockmaker",
+      "role": {
+        "en": "Clockmaker",
+        "fr": "Horloger"
+      },
+      "suggestedCity": "compass-works",
+      "suggestedLocation": "watchmaking",
+      "image": "public/assets/characters/sand-world/mouse-clockmaker.webp",
+      "dimensions": [
+        318,
+        437
+      ]
+    },
+    {
+      "id": "owl-paleontologist",
+      "role": {
+        "en": "Palaeontologist",
+        "fr": "Paléontologue"
+      },
+      "suggestedCity": "museum",
+      "suggestedLocation": "paleontologists-workshop",
+      "image": "public/assets/characters/sand-world/owl-paleontologist.webp",
+      "dimensions": [
+        355,
+        459
+      ]
+    },
+    {
+      "id": "tortoise-museum-curator",
+      "role": {
+        "en": "Museum curator",
+        "fr": "Conservateur du musée"
+      },
+      "suggestedCity": "museum",
+      "suggestedLocation": "comparative-anatomy",
+      "image": "public/assets/characters/sand-world/tortoise-museum-curator.webp",
+      "dimensions": [
+        329,
+        445
+      ]
     }
   ]
 }
