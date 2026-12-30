@@ -28,14 +28,14 @@ export const PLACEMENTS:readonly Placement[]=[
  {model:circus,x:35,z:-17,yaw:-8,scale:1.35,altitude:6.8}
 ];
 // Edges are visual navigation only; no change to the existing case engine costs.
-export type Edge=readonly [string,string,('land'|'sea')?];
+export type Edge=readonly [string,string,('land'|'sea'|'air')?];
 export const EDGES:readonly Edge[]=[
  ['penguin-port','snowflake'],['snowflake','iceberg-bay'],['snowflake','snowpeak'],['snowflake','pine-valley'],['pine-valley','marmot-hill'],
  ['pine-valley','woodwork'],['pine-valley','iron-gate'],['toyforge','iron-gate'],['iron-gate','iron-mine'],['iron-gate','music-town'],
  ['woodwork','music-town'],['woodwork','sneaker-city'],['music-town','freiroom'],['freiroom','sneaker-city'],['freiroom','honey-hollow'],['music-town','kangaroo-springs'],['kangaroo-springs','pumpkin-hollow'],['kangaroo-springs','oasis-town'],
  ['sneaker-city','squirrel-park'],['squirrel-park','main-street'],['main-street','zootown'],
  ['freiroom','stoneworks'],['honey-hollow','stoneworks'],['panda-village','tropico'],['tropico','banana-falls'],['banana-falls','canopy-city'],['panda-village','canopy-city'],
- ['pumpkin-hollow','lions-rock'],['lions-rock','dino-valley'],['dino-valley','oasis-town'],['oasis-town','stoneworks'],['tropico','pilgrim-village'],['banana-falls','bearstone-gate'],
+ ['pumpkin-hollow','lions-rock'],['lions-rock','dino-valley'],['dino-valley','oasis-town'],['oasis-town','stoneworks'],['oasis-town','compass-works'],['oasis-town','crystal-works'],['compass-works','crystal-works'],['lions-rock','quiet-rock'],['oasis-town','piou-circus','air'],['piou-circus','grand-chapiteau','air'],['piou-circus','little-wings','air'],['tropico','pilgrim-village'],['banana-falls','bearstone-gate'],
  ['stoneworks','bearstone-gate'],['bearstone-gate','acropolis'],['bearstone-gate','pilgrim-village'],
  ['zootown','pirate-village','sea'],['pirate-village','pirate-ship','sea'],['pirate-ship','turtle-bay','sea'],['turtle-bay','secret-dock'],['secret-dock','spy-turtle-lab'],['turtle-bay','panda-village','sea']
 ];

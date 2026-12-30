@@ -89,7 +89,7 @@ export function assembleWorld(withOverview=false){
  const mesh=makeTerrain(),groups:MeshStat[]=[{id:'base-terrain',triangles:mesh.triangles}];
  // Only land portions receive permanent painted roads; sea crossing appears on selection.
  const before=mesh.triangles,roadPoints:Vec3[]=[];
- for(const edge of EDGES){if(edge[2]==='sea')continue;const points=edgePoints(edge);roadPoints.push(...points);for(let i=1;i<points.length;i++){
+ for(const edge of EDGES){if(edge[2]==='sea'||edge[2]==='air')continue;const points=edgePoints(edge);roadPoints.push(...points);for(let i=1;i<points.length;i++){
   const a=points[i-1],b=points[i],x=(a[0]+b[0])/2,z=(a[2]+b[2])/2,ch=channelAt(x,z);
   if(Math.abs(z-2.8)<.63&&Math.abs(x+32.65)<2.36)continue;
   if(ch&&ch.distance<ch.width+.12&&shore(x,z)<1.5){

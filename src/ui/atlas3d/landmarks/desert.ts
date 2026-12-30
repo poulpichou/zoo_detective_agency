@@ -67,3 +67,21 @@ export const desertsBird:Landmark={id:'lions-rock',reference:draft,parts:[
  },[3.1,2.6],0xbf9e70),
  part('rock-side-house',-1.45,1.1,m=>sandstoneHouse(m,.79,.65,.64),[.84,.78],sand,-12)
 ]};
+
+// Compact provisional atlas miniatures; the approved full-resolution city illustrations are unchanged.
+function workshop(id:string,glass:boolean):Landmark{return {id,reference:'doc/design/sand-world-release-v01.md',parts:[
+ part(id+'-hall',0,0,m=>{
+  m.box(0,0,0,1.55,.74,1.06,cream,MAT.stone);
+  roof(m,0,.74,0,1.65,1.12,.36,0x9badae,MAT.metal);
+  for(const x of [-.49,0,.49])archPanel(m,x,.06,.55,.34,.57,0x6d5140,cream,MAT.carvedStone,.05);
+  if(glass)m.box(.49,.75,-.30,.22,.47,.22,0xb38a65,MAT.carvedStone);
+  else{m.box(0,.75,.38,.42,.37,.12,0xa5845c,MAT.brass);m.ellipsoid(0,.93,.46,.14,.14,.04,0xe5cc98,8,4,undefined,MAT.brass)}
+ },[1.65,1.12],sand)
+]}}
+export const crystalWorks=workshop('crystal-works',true),compassWorks=workshop('compass-works',false);
+export const quietRock:Landmark={id:'quiet-rock',reference:'doc/design/sand-world-release-v01.md',parts:[
+ part('rock-refuge',0,0,m=>{
+  cliff(m,0,-.18,0,2.1,1.55,1.6,0xb99a72,MAT.cliff);
+  archPanel(m,0,0,.70,.48,.67,0x70533b,cream,MAT.carvedStone,.08);
+ },[2.2,1.7],sand)
+]};

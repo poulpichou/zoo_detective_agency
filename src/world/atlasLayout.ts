@@ -7,7 +7,7 @@ const p=(x:number,y:number):AtlasCoordinate=>[x/atlasArtwork.width*100,y/atlasAr
 export const atlasPositions:Record<string,AtlasCoordinate>={
  'snowflake':p(425,246),'penguin-port':p(327,252),'iceberg-bay':p(451,201),'snowpeak':p(608,189),'pine-valley':p(688,293),'marmot-hill':p(600,263),
  'iron-gate':p(865,289),'iron-mine':p(1055,219),'toyforge':p(811,192),'kangaroo-springs':p(1004,236),'pumpkin-hollow':p(1322,236),
- 'oasis-town':p(1195,357),'dino-valley':p(1418,389),'lions-rock':p(1494,305),'tropico':p(1204,660),'banana-falls':p(1293,561),'canopy-city':p(1382,523),'panda-village':p(1476,596),
+ 'oasis-town':p(1195,357),'compass-works':p(1128,352),'crystal-works':p(1280,365),'quiet-rock':p(1480,442),'piou-circus':p(1110,434),'grand-chapiteau':p(1200,446),'little-wings':p(1280,456),'dino-valley':p(1418,389),'lions-rock':p(1494,305),'tropico':p(1204,660),'banana-falls':p(1293,561),'canopy-city':p(1382,523),'panda-village':p(1476,596),
  'freiroom':p(938,438),'sneaker-city':p(687,379),'music-town':p(785,344),'honey-hollow':p(690,481),'woodwork':p(991,345),
  'zootown':p(365,412),'main-street':p(492,404),'squirrel-park':p(598,379),
  'stoneworks':p(1030,574),'bearstone-gate':p(881,613),'acropolis':p(910,518),'pilgrim-village':p(791,556),
@@ -24,10 +24,11 @@ export const atlasRoads:readonly (readonly [string,string])[]=[
  ['@capital','@valleyWest'],['@valleyWest','@valleyNorth'],['@valleyWest','@valleySouth'],['@valleyNorth','@valleySouth'],['@valleyNorth','@savanna'],['@valleySouth','@bear'],['@valleySouth','@savanna'],['@savanna','@dunes'],['@savanna','@jungle'],['@dunes','@jungle'],['@bear','@jungle'],
  ['@capital','@westPort'],['@westPort','@westSea'],['@westSea','@islandSea'],['@islandSea','@southSea'],['@southSea','@eastCoast'],['@eastCoast','@jungle'],['@eastCoast','@bear'],
  ...([
-  ['@ice','snowflake','penguin-port','iceberg-bay'],['@pass','snowpeak','pine-valley','marmot-hill'],['@iron','iron-gate','toyforge','kangaroo-springs'],['@mine','iron-mine'],['@dead','pumpkin-hollow'],['@dunes','oasis-town','dino-valley'],['@rock','lions-rock'],
+  ['@ice','snowflake','penguin-port','iceberg-bay'],['@pass','snowpeak','pine-valley','marmot-hill'],['@iron','iron-gate','toyforge','kangaroo-springs'],['@mine','iron-mine'],['@dead','pumpkin-hollow'],['@dunes','oasis-town','dino-valley','crystal-works','compass-works'],['@rock','lions-rock','quiet-rock'],
   ['@capital','zootown','main-street','squirrel-park'],['@valleyWest','sneaker-city','honey-hollow'],['@valleyNorth','music-town','woodwork'],['@valleySouth','freiroom'],
   ['@bear','stoneworks','bearstone-gate','acropolis','pilgrim-village'],['@jungle','tropico','banana-falls','canopy-city','panda-village'],['@westSea','pirate-village','pirate-ship'],['@islandSea','turtle-bay','secret-dock','spy-turtle-lab']
  ]).flatMap(([hub,...ids])=>ids.map(id=>[hub,id] as const)),
+ ['oasis-town','piou-circus'],['piou-circus','grand-chapiteau'],['piou-circus','little-wings'],['oasis-town','crystal-works'],['oasis-town','compass-works'],['crystal-works','compass-works'],['oasis-town','dino-valley'],
  ['zootown','main-street'],['main-street','squirrel-park'],['iron-gate','iron-mine'],['iron-mine','toyforge'],['stoneworks','bearstone-gate'],['bearstone-gate','acropolis'],['bearstone-gate','pilgrim-village'],['pirate-village','pirate-ship'],['turtle-bay','secret-dock'],['secret-dock','spy-turtle-lab'],['tropico','banana-falls'],['banana-falls','panda-village']
 ];
 // Art-specific ambience only; no terrain displacements. Coordinates are percentages of the master.

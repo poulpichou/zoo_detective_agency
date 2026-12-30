@@ -1,5 +1,5 @@
 # Sand World — art release, 2026-12-30
-Runtime integration pending: the current repository was not accessible. This package does not change map or gameplay code. Runtime keys below are working identifiers to reconcile with actual game data.
+Art release v02 was applied on Git main at 2707769. P3.65 integrates the validated art without modifying its bytes. See [runtime integration](sand-world-runtime.md) for the final catalogue, map IDs and outstanding device checks. The original working art IDs below are preserved.
 ## Approved destinations
 - piou-circus: 5 scenes; approved art.
 - grand-chapiteau: 5 scenes; approved art.
@@ -16,7 +16,7 @@ Runtime integration pending: the current repository was not accessible. This pac
 - Museum: comparative anatomy, T. rex tiny-arm hypotheses, mammoth tusk theories, fossils and ammonite pastry joke, triceratops, mezzanine and fossil restoration. The final workshop is cropped right with a solid wall and no mammoth.
 - Quiet Rock: keep approved overview as future art; mark Coming soon/Bientôt disponible and disable entry and scenario destinations until its scenes are made. No monks generated yet.
 - All 24 character designs are approved. The ringmistress is a female rabbit; the fox is an acrobat. Individual transparent lossless WebP sprites are provided, along with three concept sheets. Proposed scene assignments are in the release manifest; verify against existing runtime IDs.
-## Runtime integration checklist
+## Original runtime integration checklist (implemented in P3.65)
 - Map: map existing world IDs to manifest IDs; associate adjacent destinations without duplicating any existing Oasis Town/Dino Valley identities. Quiet Rock remains displayed but not visitable.
 - Wire city overviews, location hotspots, character positions and bilingual names. Exclude Quiet Rock from cases and travel destinations until completed.
 - Do not modify unrelated world content. Validate travel, exploration and mobile landscape framing.

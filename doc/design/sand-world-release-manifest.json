@@ -1,5 +1,7 @@
 {
-  "status": "approved art and individual sprites; runtime integration pending",
+  "status": "approved art and individual sprites; P3.65 runtime integration",
+  "runtimeIds": {"belle-dune": "oasis-town", "museum": "dino-valley"},
+  "runtimeAssignmentOverrides": {"capybara-mood-examiner": "piou-circus/mood-checkpoint", "tortoise-balloon-technician": "piou-circus/cargo-ship"},
   "cities": [
     {
       "id": "piou-circus",

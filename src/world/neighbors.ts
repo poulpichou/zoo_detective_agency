@@ -19,7 +19,14 @@ export const neighborLinks:readonly Link[]=[
  link(endpoint('bearstone-gate',87,82,'right'),endpoint('pilgrim-village',14,50,'left')),
  link(endpoint('pirate-village',82,18,'right'),endpoint('pirate-ship',14,66,'left')),
  link(endpoint('turtle-bay',86,66,'right'),endpoint('secret-dock',13,43,'up')),
- link(endpoint('secret-dock',72,37,'right'),endpoint('spy-turtle-lab',14,55,'left'))
+ link(endpoint('secret-dock',72,37,'right'),endpoint('spy-turtle-lab',14,55,'left')),
+ link(endpoint('oasis-town',89,66,'right'),endpoint('dino-valley',50,88,'down')),
+ link(endpoint('oasis-town',39,49,'up'),endpoint('compass-works',12,31,'left')),
+ link(endpoint('oasis-town',53,49,'up'),endpoint('crystal-works',12,25,'left')),
+ link(endpoint('compass-works',62,22,'up'),endpoint('crystal-works',12,35,'left')),
+ link(endpoint('oasis-town',88,27,'up'),endpoint('piou-circus',30,72,'down')),
+ link(endpoint('piou-circus',39,59,'down'),endpoint('grand-chapiteau',50,88,'down')),
+ link(endpoint('piou-circus',88,25,'right'),endpoint('little-wings',13,36,'left'))
 ];
 export function cityExits(city:CityId|null,exploring:boolean):CityExit[]{
  if(!city)return [];

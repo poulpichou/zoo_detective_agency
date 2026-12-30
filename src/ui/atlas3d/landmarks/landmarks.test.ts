@@ -5,10 +5,10 @@ import {assembleLandmark,part,type Landmark} from './types';
 import {Mesh,STRIDE,transform} from '../mesh';
 test('city landmarks have separate components and bounded geometry',()=>{
  const landmarks=PLACEMENTS.flatMap(p=>(p.model.landmarks??[]).map(l=>({p,l})));
- expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','banana-falls','bearstone-gate','canopy-city','dino-valley','freiroom','honey-hollow','iceberg-bay','iron-gate','kangaroo-springs','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pilgrim-village','pine-valley','pirate-ship','pirate-village','pumpkin-hollow','secret-dock','sneaker-city','snowflake','snowpeak','spy-turtle-lab','squirrel-park','stoneworks','tropico','turtle-bay','woodwork','zootown']);
+ expect(landmarks.map(({l})=>l.id).sort()).toEqual(['acropolis','banana-falls','bearstone-gate','canopy-city','compass-works','crystal-works','dino-valley','freiroom','honey-hollow','iceberg-bay','iron-gate','kangaroo-springs','lions-rock','main-street','marmot-hill','music-town','oasis-town','panda-village','penguin-port','pilgrim-village','pine-valley','pirate-ship','pirate-village','pumpkin-hollow','quiet-rock','secret-dock','sneaker-city','snowflake','snowpeak','spy-turtle-lab','squirrel-park','stoneworks','tropico','turtle-bay','woodwork','zootown']);
  for(const {p,l} of landmarks){
   const anchor=p.model.nodes.find(n=>n.id===l.id)!;expect(anchor).toBeDefined();
-  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='honey-hollow'?'doc/design/world-identity.md':['banana-falls','pumpkin-hollow','woodwork','freiroom','sneaker-city','kangaroo-springs'].includes(l.id)?'doc/design/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/design/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/design/world-consolidation.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
+  expect(l.reference).toBe(l.id==='zootown'?'assets/cities/district.webp':l.id==='snowflake'?'assets/cities/snowflake-official.webp':l.id==='honey-hollow'?'doc/design/world-identity.md':['banana-falls','pumpkin-hollow','woodwork','freiroom','sneaker-city','kangaroo-springs'].includes(l.id)?'doc/design/world-map.md':['canopy-city','iceberg-bay','marmot-hill','penguin-port','pine-valley','snowpeak'].includes(l.id)?'doc/design/world.md':['dino-valley','lions-rock','oasis-town'].includes(l.id)?'doc/design/world-consolidation.md':['compass-works','crystal-works','quiet-rock'].includes(l.id)?'doc/design/sand-world-release-v01.md':'assets/cities/'+l.id+'.webp');expect(l.parts.length).toBeGreaterThanOrEqual(1);
   expect(new Set(l.parts.map(q=>q.id)).size).toBe(l.parts.length);
   const t={x:p.x,y:0,z:p.z,yaw:p.yaw,scale:p.scale},a=assembleLandmark(l,t,anchor.at,heightAt);
   expect(a.mesh.triangles).toBeLessThan(4500);expect(a.mesh.data.every(Number.isFinite)).toBe(true);
@@ -104,8 +104,8 @@ test('Valley provisional landmarks have three movable parts each and conservativ
  }
 });
 
-test('all visible atlas destinations have modular landmarks, except intentionally hidden mine and forge',()=>{
- const hidden=['toyforge','iron-mine'];
+test('all visible atlas destinations have modular landmarks, except intentionally hidden mine/forge and shared flying fleet',()=>{
+ const hidden=['toyforge','iron-mine','piou-circus','grand-chapiteau','little-wings'];
  for(const p of PLACEMENTS)for(const n of p.model.nodes)expect(!!p.model.landmarks?.some(l=>l.id===n.id)).toBe(!hidden.includes(n.id));
 });
 test('whole-city yaw rotates component offsets and meshes together',()=>{

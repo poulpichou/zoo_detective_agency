@@ -1,21 +1,23 @@
-# Zoo Detective Agency — project status (P3.64, 2026-12-26)
+# Zoo Detective Agency — project status (P3.65, 2026-12-30)
 ## Start here
-Git main P3.63 + documentation commit 7311417 confirmed on 2026-12-26. P3.64 is a guarded ZIP, not yet pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Git main 2707769 confirmed on 2026-12-30 (Sand World art v02, runtime P3.64). P3.65 is a guarded integration ZIP, not yet applied/pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Contextual pacing and story review
 Separate mission progress (notebook) from collected facts (backpack). Supersede the broad early-collection target: context, natural questions and no excessive shortcut are mandatory review criteria. Golden Dinosaur Transformer is the first pacing-audited reference case, with independent contextual alibis and a final repair. Developer-only `case:inspect` includes shortest abstract routes, early availability warnings and `--graph` Mermaid export; actual reducer solver remains authoritative for playable routes. See [case_authoring.md](../gameplay/case_authoring.md). Next: assistant-led semantic review of the revised Transformer and remaining cases, then family phone retests. Review mission graphs for future cases. Existing saves and case IDs stay compatible.
 
 ## Current creative direction
 Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor is approved. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; new general case generation inside the game is not planned; existing Surprise mode is retained as an optional legacy provider. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
-| Area | Status through P3.64 (catalogue counts from prior verified runtime) |
+| Area | Status through P3.65 |
 |---|---|
-| World | Atlas has 35 destinations / 10 regions; 19 playable cities, 101 locations, 86 residents, 290 props (runtime catalogue counts). |
+| World | Atlas has 41 destinations / 10 regions; 26 playable cities, 137 locations, 110 residents, 362 props. Quiet Rock is coming soon. |
 | Map | Modular textured full 3D atlas with 2D fallback, orbit/zoom, route animation, optional labels; approved illustrated city/scene backgrounds. |
 | Cases | Eleven selectable authored cases (see gameplay.md), ZDA6 optional parallel mission pilot and legacy ZDA1–ZDA5 surprise cases, separate free exploration. |
 | Gameplay | Protected clues, honest witnesses/liars, tasks/gifts/crafting, visual artifacts, confession/recovery/accusation, no failure timer, Junior/Expert. |
 | UI | Chief Baxter briefing, compact HUD, backpack, backpack Items/Collected information tabs, briefing and chronological mission notebook with separate selected pages, encyclopedia, diary, illustrated victory with Baxter debrief, fictional handwritten diary, scoped alibi card, voiced dialogues/inspection and audition studio. |
 | Mobile | Installable offline-first PWA, private HTTPS preview via Tailscale, landscape gate, local autosave with separate case/exploration sessions. |
 | Validation | P3.64: 232 automated tests, all 11 cases pass technical checks; first three narrative source walkthroughs and explicit reducer routes verified in both modes. Remaining eight semantic reviews and family phone retests pending. Real audio, installed UI and 3D performance are not proven by tests. |
+## P3.65 — Sand World runtime
+Seven approved cities now connected for exploration, 36 scene views, 24 individual residents and 72 inspectable props. Existing artwork is unchanged. No authored cases added or altered; procedural pools frozen. See [runtime integration](../design/sand-world-runtime.md). The 3D miniatures and placements are provisional, real phone review pending.
 ## Latest family feedback / outstanding
 Oscar and Basile like ZDA. After family testing, prioritize varied and contextual conversations; next-action highlights for Junior; make Wrong Notes club question explicit; smooth confession-to-search-to-accuse-to-victory; notebook in chronological order with many visible rows; independent two-page diary; audible events and better voices. P3.45 implements these changes and automated regressions; waiting for real family retest. Sound set to max device utterance volume but actual loudness unresolved. Baxter slower and preferably British/US; prefer Young/Lively voices, additional UK/US profiles, rare strong accents. Confirm phone map 3D available, responsiveness, labels/gestures and cold offline load.
 ## Current constraints and next action
