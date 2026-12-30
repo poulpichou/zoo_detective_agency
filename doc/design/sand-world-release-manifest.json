@@ -1,0 +1,215 @@
+{
+  "status": "art-ready; runtime integration pending",
+  "cities": [
+    {
+      "id": "piou-circus",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/piou-circus.webp",
+      "locations": [
+        {
+          "id": "acrobat-ship",
+          "image": "public/assets/locations/piou-circus/acrobat-ship.webp"
+        },
+        {
+          "id": "captains-bridge",
+          "image": "public/assets/locations/piou-circus/captains-bridge.webp"
+        },
+        {
+          "id": "cargo-ship",
+          "image": "public/assets/locations/piou-circus/cargo-ship.webp"
+        },
+        {
+          "id": "engine-deck",
+          "image": "public/assets/locations/piou-circus/engine-deck.webp"
+        },
+        {
+          "id": "mood-checkpoint",
+          "image": "public/assets/locations/piou-circus/mood-checkpoint.webp"
+        }
+      ]
+    },
+    {
+      "id": "grand-chapiteau",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/grand-chapiteau.webp",
+      "locations": [
+        {
+          "id": "circus-ring",
+          "image": "public/assets/locations/grand-chapiteau/circus-ring.webp"
+        },
+        {
+          "id": "dressing-room",
+          "image": "public/assets/locations/grand-chapiteau/dressing-room.webp"
+        },
+        {
+          "id": "magicians-workshop",
+          "image": "public/assets/locations/grand-chapiteau/magicians-workshop.webp"
+        },
+        {
+          "id": "orchestra",
+          "image": "public/assets/locations/grand-chapiteau/orchestra.webp"
+        },
+        {
+          "id": "ringmasters-office",
+          "image": "public/assets/locations/grand-chapiteau/ringmasters-office.webp"
+        }
+      ]
+    },
+    {
+      "id": "little-wings",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/little-wings.webp",
+      "locations": [
+        {
+          "id": "fanfare-plane",
+          "image": "public/assets/locations/little-wings/fanfare-plane.webp"
+        },
+        {
+          "id": "happiness-lab",
+          "image": "public/assets/locations/little-wings/happiness-lab.webp"
+        },
+        {
+          "id": "invitation-airship",
+          "image": "public/assets/locations/little-wings/invitation-airship.webp"
+        },
+        {
+          "id": "telescope-scout",
+          "image": "public/assets/locations/little-wings/telescope-scout.webp"
+        }
+      ]
+    },
+    {
+      "id": "belle-dune",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/belle-dune.webp",
+      "locations": [
+        {
+          "id": "airship-landing",
+          "image": "public/assets/locations/belle-dune/airship-landing.webp"
+        },
+        {
+          "id": "artists-market",
+          "image": "public/assets/locations/belle-dune/artists-market.webp"
+        },
+        {
+          "id": "bakery",
+          "image": "public/assets/locations/belle-dune/bakery.webp"
+        },
+        {
+          "id": "cafe",
+          "image": "public/assets/locations/belle-dune/cafe.webp"
+        },
+        {
+          "id": "covered-gallery",
+          "image": "public/assets/locations/belle-dune/covered-gallery.webp"
+        },
+        {
+          "id": "fountain",
+          "image": "public/assets/locations/belle-dune/fountain.webp"
+        }
+      ]
+    },
+    {
+      "id": "crystal-works",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/crystal-works.webp",
+      "locations": [
+        {
+          "id": "glass-dinosaurs",
+          "image": "public/assets/locations/crystal-works/glass-dinosaurs.webp"
+        },
+        {
+          "id": "glassblowing",
+          "image": "public/assets/locations/crystal-works/glassblowing.webp"
+        },
+        {
+          "id": "inventory",
+          "image": "public/assets/locations/crystal-works/inventory.webp"
+        },
+        {
+          "id": "lens-polishing",
+          "image": "public/assets/locations/crystal-works/lens-polishing.webp"
+        },
+        {
+          "id": "molds",
+          "image": "public/assets/locations/crystal-works/molds.webp"
+        }
+      ]
+    },
+    {
+      "id": "compass-works",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/compass-works.webp",
+      "locations": [
+        {
+          "id": "compass-calibration",
+          "image": "public/assets/locations/compass-works/compass-calibration.webp"
+        },
+        {
+          "id": "great-clock",
+          "image": "public/assets/locations/compass-works/great-clock.webp"
+        },
+        {
+          "id": "navigation",
+          "image": "public/assets/locations/compass-works/navigation.webp"
+        },
+        {
+          "id": "precision-engineering",
+          "image": "public/assets/locations/compass-works/precision-engineering.webp"
+        },
+        {
+          "id": "watchmaking",
+          "image": "public/assets/locations/compass-works/watchmaking.webp"
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "artStatus": "approved",
+      "mapLabel": null,
+      "overview": "public/assets/cities/museum.webp",
+      "locations": [
+        {
+          "id": "comparative-anatomy",
+          "image": "public/assets/locations/museum/comparative-anatomy.webp"
+        },
+        {
+          "id": "fossil-collection",
+          "image": "public/assets/locations/museum/fossil-collection.webp"
+        },
+        {
+          "id": "great-dinosaur",
+          "image": "public/assets/locations/museum/great-dinosaur.webp"
+        },
+        {
+          "id": "mammoth",
+          "image": "public/assets/locations/museum/mammoth.webp"
+        },
+        {
+          "id": "paleontologists-workshop",
+          "image": "public/assets/locations/museum/paleontologists-workshop.webp"
+        },
+        {
+          "id": "triceratops",
+          "image": "public/assets/locations/museum/triceratops.webp"
+        }
+      ]
+    },
+    {
+      "id": "quiet-rock",
+      "artStatus": "coming-soon",
+      "mapLabel": {
+        "en": "Coming soon",
+        "fr": "Bientôt disponible"
+      },
+      "overview": "public/assets/cities/quiet-rock.webp",
+      "locations": []
+    }
+  ]
+}
