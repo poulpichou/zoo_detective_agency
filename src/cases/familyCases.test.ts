@@ -38,7 +38,7 @@ function play(c:CaseDefinition,difficulty:Difficulty){
  return {act,complete,go,has,state:()=>s,reload:()=>{s=JSON.parse(JSON.stringify(s)) as State},e};
 }
 describe('five authored family investigations',()=>{
- test('stable legacy treasure codes and new catalogue',()=>{expect(missionTreasuresV6).toHaveLength(12);expect(authoredTreasures).toHaveLength(13);expect(authoredTreasures.at(-1)?.name).toBe('Golden Hat');expect(authoredCases).toHaveLength(11)});
+ test('stable legacy treasure codes and new catalogue',()=>{expect(missionTreasuresV6).toHaveLength(12);expect(authoredTreasures).toHaveLength(16);expect(authoredTreasures[12]?.name).toBe('Golden Hat');expect(authoredTreasures.slice(13).map(t=>t.name)).toEqual(['Emerald Wind-up Turtle','Ivory Dinosaur','Precious Reindeer Herd']);expect(authoredTreasures.slice(13).every(t=>t.description.fr&&t.description.en&&t.image.endsWith('.webp'))).toBe(true);expect(authoredCases).toHaveLength(11)});
  for(const c of cases)test(c.id+' validates and solves in both modes from an empty bag',()=>{
   const result=validateCase(world,c,42);expect(result.issues).toEqual([]);expect(result.ok).toBe(true);expect(resolveCase(c.id)).toBe(c);
   const catalogue=dossierCatalog(world,c);expect(catalogue.length).toBeGreaterThanOrEqual(12);expect(catalogue.every(x=>x.title?.fr&&x.title.en&&x.text.fr&&x.text.en)).toBe(true);

@@ -21,4 +21,7 @@ export const missionTreasuresV6=[
 ] as const;
 // Authored catalogue may grow without changing the frozen ZDA5/ZDA6 seed pools.
 export const goldenHat=treasure('Golden Hat','golden-hat','Une casquette snapback entièrement dorée, à visière plate et deux longues oreilles pointues.','An all-gold snapback cap with a flat brim and two long pointed animal ears.');
-export const authoredTreasures=[...missionTreasuresV6,goldenHat] as const;
+export const emeraldWindupTurtle=treasure('Emerald Wind-up Turtle','emerald-wind-up-turtle','Une tortue mécanique en émail vert émeraude et or, avec une petite manivelle sur le flanc.','A mechanical turtle in emerald-green enamel and gold, with a small winding knob on its side.');
+export const ivoryDinosaur=treasure('Ivory Dinosaur','ivory-dinosaur','Un étrange dinosaure sculpté en ivoire, aux dents triangulaires, aux boutons arrondis sur le dos et aux pieds bordés d’or.','An unusual carved ivory dinosaur with triangular teeth, rounded studs along its back and gold-trimmed feet.');
+export const preciousReindeerHerd=treasure('Precious Reindeer Herd','precious-reindeer-herd','Un troupeau de sept petits rennes sculptés : trois en or, trois en argent et un en cuivre.','A herd of seven small sculpted reindeer: three gold, three silver and one copper.');
+export const authoredTreasures=[...missionTreasuresV6,goldenHat,emeraldWindupTurtle,ivoryDinosaur,preciousReindeerHerd] as const;
