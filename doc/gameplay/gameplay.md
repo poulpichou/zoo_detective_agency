@@ -60,7 +60,7 @@ Two modes, Junior and Expert, chosen at start. Both always solvable and may use 
 - Junior: actively highlight meaningful available dialogue, relevant clues/items and final accusation. Clear icon and brief spoken wording; free hints provide concrete next steps. Expert: no correct-choice outline, configured proof analysis, future additional corroboration/branches when tested; no arbitrary guessing or unmarked hidden pixels.
 - Authored trails: final confession must be collected, mandatory evidence usable and treasure recovered as required; at culprit location only, accuse with relevant proof/testimony or explicit Confession option. Confession does not waive evidence requirements. Present a local recovery shortcut after confession; return from search directly to conversation. If a legacy save arrested early, remaining objectives are still collectible. Original and legacy generated cases preserve reducer behavior, with UI gating on objective evidence.
 - Full-screen immediate victory: proud illustrated raccoon, culprit and treasure portraits, medal, Baxter voiced summary of confession/recovery, thanks and humor; compact checklist of resolved leads. No empty dialogue dead end. Later enrich route and missed-clue reconstruction, cosmetic detective grades/badges and family-selectable detectives (nine family species, equal abilities); not implemented yet. No loss for low medal.
-## 7. Runtime cases (P3.63; no solution spoilers)
+## 7. Runtime cases (P3.66; no solution spoilers)
 | Selectable authored case | Stable ID | Main gameplay mechanics |
 |---|---|---|
 | Original Golden Pickle | golden-pickle-01 | Legacy Snowflake single-city evidence/accusation |
@@ -74,6 +74,10 @@ Two modes, Junior and Expert, chosen at start. Both always solvable and may use 
 | Golden Dinosaur Transformer | golden-thor-01 | Contextual alibis, elimination, repair |
 | Golden Book | golden-book-01 | Authored trail |
 | Golden Egg | golden-egg-01 | Authored trail |
+| The Treasure That Went Round in Circles | windup-turtle-01 | Symbol matching, confidential surveillance record, shipping receipt |
+| Seven Is Not Five | reindeer-herd-01 | Counting, old text interpretation, custody ledger |
+| The Impossible Dinosaur | ivory-dinosaur-01 | Material and shape comparison, provenance, receipt |
+| The Village That Refused to Smile | grumpy-village-01 | Time-of-day comparison, sampling bias, dispatch slip |
 Legacy surprise cases ZDA5 use a versioned two-branch mission graph (independent proof/document and testimony, both must be collected for confrontation); either order works. Legacy seeded surprise cases ZDA1–ZDA4 (eight hexadecimal digits after the prefix and hyphen) remain available/replayable. Cases are validated in both difficulties before starting; unknown/invalid cases cannot begin, and a child can choose another case. Do not silently change historical code outcomes. Authored trails have actual cases in src/cases, with real illustrated locations and dedicated treasure artwork. Magic Guitar has its own authored case and is excluded from the new random pool. Detailed authored progression and historical releases are in [gameplay-trail.md](gameplay-trail.md).
 ## 8. Authored investigations and reusable mission graph (G9 — current direction)
 Family decision: new investigations are written offline by the family and a powerful development-time LLM, then reviewed, implemented and tested. The installed game executes fixed, validated, bilingual cases; it does not invent crimes, clues or dialogue. The existing ZDA1–ZDA6 seeded generators are retained as legacy/experimental modes with stable codes, not the primary content production strategy. No new general procedural generator, runtime LLM or arbitrary random mission pairing is planned.

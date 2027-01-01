@@ -1,17 +1,17 @@
-# Zoo Detective Agency — project status (P3.65, 2026-12-30)
+# Zoo Detective Agency — project status (P3.66, 2027-01-01)
 ## Start here
-Git main 2707769 confirmed on 2026-12-30 (Sand World art v02, runtime P3.64). P3.65 is a guarded integration ZIP, not yet applied/pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
+Git main 5eb0bb6 confirmed on 2027-01-01 (three approved treasure images and definitions, runtime P3.65). P3.66 is a guarded investigation ZIP, not yet applied/pushed. The game is already a playable bilingual landscape PWA; the family has tested cases on Android. Read [handoff.md](handoff.md), [gameplay.md](../gameplay/gameplay.md), then [roadmap.md](roadmap.md). Current rules override historical descriptions below. Repository: https://github.com/poulpichou/zoo_detective_agency. Windows / PowerShell ZIP workflow, no direct assistant push.
 ## Contextual pacing and story review
 Separate mission progress (notebook) from collected facts (backpack). Supersede the broad early-collection target: context, natural questions and no excessive shortcut are mandatory review criteria. Golden Dinosaur Transformer is the first pacing-audited reference case, with independent contextual alibis and a final repair. Developer-only `case:inspect` includes shortest abstract routes, early availability warnings and `--graph` Mermaid export; actual reducer solver remains authoritative for playable routes. See [case_authoring.md](../gameplay/case_authoring.md). Next: assistant-led semantic review of the revised Transformer and remaining cases, then family phone retests. Review mission graphs for future cases. Existing saves and case IDs stay compatible.
 
 ## Current creative direction
 Family approves Golden Book, Golden Egg, cylindrical Golden Serum and Golden Knight Bear; final direct-STL Thor is approved. New cases will be written by the family with a development-time LLM, reviewed and packaged as fixed validated bilingual data. Prior procedural-generator expansion proposals are superseded. Existing ZDA1–ZDA6 remain supported; new general case generation inside the game is not planned; existing Surprise mode is retained as an optional legacy provider. See [case authoring guide](../gameplay/case_authoring.md).
 ## Current implementation
-| Area | Status through P3.65 |
+| Area | Status through P3.66 |
 |---|---|
 | World | Atlas has 41 destinations / 10 regions; 26 playable cities, 137 locations, 110 residents, 362 props. Quiet Rock is coming soon. |
 | Map | Modular textured full 3D atlas with 2D fallback, orbit/zoom, route animation, optional labels; approved illustrated city/scene backgrounds. |
-| Cases | Eleven selectable authored cases (see gameplay.md), ZDA6 optional parallel mission pilot and legacy ZDA1–ZDA5 surprise cases, separate free exploration. |
+| Cases | Fifteen selectable authored cases (see gameplay.md), ZDA6 optional parallel mission pilot and legacy ZDA1–ZDA5 surprise cases, separate free exploration. |
 | Gameplay | Protected clues, honest witnesses/liars, tasks/gifts/crafting, visual artifacts, confession/recovery/accusation, no failure timer, Junior/Expert. |
 | UI | Chief Baxter briefing, compact HUD, backpack, backpack Items/Collected information tabs, briefing and chronological mission notebook with separate selected pages, encyclopedia, diary, illustrated victory with Baxter debrief, fictional handwritten diary, scoped alibi card, voiced dialogues/inspection and audition studio. |
 | Mobile | Installable offline-first PWA, private HTTPS preview via Tailscale, landscape gate, local autosave with separate case/exploration sessions. |
@@ -230,3 +230,6 @@ Run the developer-only `npm run case:quality -- --all` or a single case ID. Repo
 
 ## P3.64 — First narrative review batch
 Golden Dinosaur Transformer is the exact public treasure and case title; stable internal case, clue IDs and asset paths unchanged. Reviewed and refined the Transformer’s anonymized optional clues, exact locations and alibi questions; Golden Hat’s required source context and pocket-lining logic; Golden Fishy’s lot trail, contextual questions and advance repair supplies. Abstract minimum discoveries: 10, 11, 13 respectively (previously 10, 8, 9). Tested optimized narrative paths in both difficulties; no new engine or world change. See [case review log](../gameplay/case_review_log.md) for source review and actual coverage. Fresh phone tests still pending. Local typecheck/Vite build and 232 tests pass; full beta asset verifier cannot complete in the partial development checkout because public/icons assets are absent locally (confirmed present in GitHub main). No artwork changed.
+
+## P3.66 — Four new authored investigations
+Four fixed bilingual cases use the existing Pirate, Spy Turtle Lab, Bearstone, Museum, Crystal Works and Piou Circus worlds. Illustrated evidence sheets and Expert witness analysis, no artwork replacements or procedural changes. Review and family phone testing pending; see [case review log](../gameplay/case_review_log.md).
