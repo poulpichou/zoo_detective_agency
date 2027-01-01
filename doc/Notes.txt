@@ -6,7 +6,7 @@ Monde de maman.
 On pourrait imaginer un univers autour d'un cirque ambulant volant avec 3 dirigeables inspiration steampunk, dont le principle, a des touches d'un dinosaure. C'est un cirque ambulant traditionnel, avec comme but de divertir.
 On peut faire une identite visuelle forte, on reste simple, le style dirigeable un peu steampunk et une couleur bien choisie, pas encore vraiment prise dans les autres mondes.
 Ce cirque s'implante a la base dans le monde du sable et du soleil, les tonalites colores iront bien avec le style.
-Il faudra une narration: ce cirque ambulant doit avoir une histoire, une raison, des traditions, le tout amusant, il faut de l'humour et de l'absurde.
+Il faudra une narration: ce cirque ambulant doit avoir une histoire, une raison (rendre les gens heureux), des traditions, le tout amusant, il faut de l'humour et de l'absurde (trouve des choses absurdes, et propose les pour que je valide).
 Il s'appelera le piou circus.
 En terme de vue d'ensemble, on aura
 1/ la vue des trois dirigeables dans le ciel, dont le plus gros devant.
@@ -14,16 +14,21 @@ En terme de vue d'ensemble, on aura
 3/ une vue de quelques plus petits aeronefs qui accompagne la flotte.
 Chaque vue d'ensemble donnera lieu a 4/5 vues rapprochees.
 Le logo du circus sera une petite feuille qui tourne sur elle meme avec un contour rond elegant.
-Les habitants de ce monde seront un maitre de ceremonie facon greatest showman et des acrobates etc. Evitons juste d'avoir trop de couleurs differentes, on fixe une couleur et un theme et on s'y tient.
+Les habitants de ce monde seront un maitre de ceremonie facon greatest showman et des acrobates etc. Evitons juste d'avoir trop de couleurs differentes, on fixe une couleur et un theme et on s'y tient (je te laisse faire des propositions sur la couleur a retenir).
 Ce monde de "3 villes" sera connecte, ou en tout cas tres proche du monde du "sable" qui est d'inspiration Paris.
+Il faut que les 3 mondes volants soient proches de la ville d'inspiration Paris qui comprend:
 
-## Monde du sable.
-Inspiration Paris.
+- une ville avec cafe, etc. (type paris, mais adapte pour le desert). Inspiration Paris.
 Musee avec un dinosaure et un mamouth facon la galarie d'anatomie du jardin des plantes.
 Reference au prestique de Paris dans une ville.
+- le musee (doit etre une vue a part entiere), j'aimerais aussi une vue interieure de type galerie d'anatomie comparee a Paris (mon musee prefere)
+- une ville "sietch" facon Dune, dans une montagne au milieu du sable. Des habitant reclus comme des moines peut-etre ? Ils vivent de manière simple et refusent le progres.
+J'aimerais que tu fasses d'abord des croquis/descriptions tres schematiques de l'ensemble des 6 villes (3 villes aeriennes, 3 villes terrestres) connectees, que tu decrives l'univers, je vois si c'est OK, puis on poursuit apres si c'est bien.
+
+## Monde du sable.
 
 Attache a cette ville, une ville un peu rocheuse, comme dans dune (sietch).
-Des habitant reclus comme des moines peut-etre ? Ils vivent de manière simple et refusent le progres.
+
 
 ## Ice land and moutains
 On rajoute une ville mitoyenne a la SnowFlakes: School High (ecole qu'on voit déjà).
